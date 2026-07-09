@@ -1,0 +1,350 @@
+{
+  "LOCO_Brown_Spot": {
+    "ResNet50__SoftMax_MSP": {
+      "best_auroc_mean": 0.6941756543001935,
+      "best_auroc_std": 0.03863367700534101,
+      "best_aurocs": [
+        0.6950423991345784,
+        0.6551158975842205,
+        0.7323686661817812
+      ],
+      "best_epochs": [
+        4,
+        1,
+        3
+      ]
+    },
+    "ResNet50__Feature_Prototype": {
+      "best_auroc_mean": 0.7725602952414574,
+      "best_auroc_std": 0.0522365717499006,
+      "best_aurocs": [
+        0.8228607967152545,
+        0.7185820356972216,
+        0.7762380533118962
+      ],
+      "best_epochs": [
+        4,
+        1,
+        3
+      ]
+    },
+    "EfficientNetB0__SoftMax_MSP": {
+      "best_auroc_mean": 0.7655370155338255,
+      "best_auroc_std": 0.054261284059729915,
+      "best_aurocs": [
+        0.8144064900945811,
+        0.7750598663587217,
+        0.7071446901481737
+      ],
+      "best_epochs": [
+        1,
+        1,
+        1
+      ]
+    },
+    "EfficientNetB0__Feature_Prototype": {
+      "best_auroc_mean": 0.8265796708165501,
+      "best_auroc_std": 0.01045232506410742,
+      "best_aurocs": [
+        0.8350892714097552,
+        0.8297370984275244,
+        0.8149126426123707
+      ],
+      "best_epochs": [
+        1,
+        1,
+        4
+      ]
+    }
+  },
+  "LOCO_Leaf_Blast": {
+    "ResNet50__SoftMax_MSP": {
+      "best_auroc_mean": 0.8561435906614006,
+      "best_auroc_std": 0.01599969034856423,
+      "best_aurocs": [
+        0.8402231197994416,
+        0.8722213409152847,
+        0.8559863112694751
+      ],
+      "best_epochs": [
+        1,
+        5,
+        2
+      ]
+    },
+    "ResNet50__Feature_Prototype": {
+      "best_auroc_mean": 0.8415520854659831,
+      "best_auroc_std": 0.0018059781782878747,
+      "best_aurocs": [
+        0.8417904902913872,
+        0.8396387455070293,
+        0.8432270205995327
+      ],
+      "best_epochs": [
+        4,
+        4,
+        4
+      ]
+    },
+    "EfficientNetB0__SoftMax_MSP": {
+      "best_auroc_mean": 0.8621019034873992,
+      "best_auroc_std": 0.007182114616712717,
+      "best_aurocs": [
+        0.8611453464959914,
+        0.869714361642268,
+        0.8554460023239385
+      ],
+      "best_epochs": [
+        4,
+        4,
+        5
+      ]
+    },
+    "EfficientNetB0__Feature_Prototype": {
+      "best_auroc_mean": 0.8395192041301206,
+      "best_auroc_std": 0.0170958559875635,
+      "best_aurocs": [
+        0.8557653066066836,
+        0.8411078163790218,
+        0.8216844894046568
+      ],
+      "best_epochs": [
+        5,
+        5,
+        5
+      ]
+    }
+  },
+  "LOCO_Neck_Blast": {
+    "ResNet50__SoftMax_MSP": {
+      "best_auroc_mean": 0.9916307550644566,
+      "best_auroc_std": 0.0029340740331001386,
+      "best_aurocs": [
+        0.9888232044198895,
+        0.9946767955801105,
+        0.9913922651933701
+      ],
+      "best_epochs": [
+        4,
+        3,
+        2
+      ]
+    },
+    "ResNet50__Feature_Prototype": {
+      "best_auroc_mean": 0.9944051565377533,
+      "best_auroc_std": 0.00144871879891814,
+      "best_aurocs": [
+        0.9948563535911602,
+        0.9927845303867402,
+        0.995574585635359
+      ],
+      "best_epochs": [
+        4,
+        5,
+        4
+      ]
+    },
+    "EfficientNetB0__SoftMax_MSP": {
+      "best_auroc_mean": 0.9702716390423572,
+      "best_auroc_std": 0.003783421555242328,
+      "best_aurocs": [
+        0.974328729281768,
+        0.9696464088397792,
+        0.9668397790055249
+      ],
+      "best_epochs": [
+        5,
+        4,
+        5
+      ]
+    },
+    "EfficientNetB0__Feature_Prototype": {
+      "best_auroc_mean": 0.9793029465930018,
+      "best_auroc_std": 0.002512528257728064,
+      "best_aurocs": [
+        0.9821022099447514,
+        0.9772430939226519,
+        0.9785635359116022
+      ],
+      "best_epochs": [
+        4,
+        4,
+        5
+      ]
+    }
+  },
+  "LOCO_Bacterial_Blight": {
+    "ResNet50__SoftMax_MSP": {
+      "best_auroc_mean": 0.9175098012842547,
+      "best_auroc_std": 0.015022714179595466,
+      "best_aurocs": [
+        0.9031970618564404,
+        0.916178470551313,
+        0.9331538714450106
+      ],
+      "best_epochs": [
+        3,
+        4,
+        5
+      ]
+    },
+    "ResNet50__Feature_Prototype": {
+      "best_auroc_mean": 0.9682790837854128,
+      "best_auroc_std": 0.006622479865951135,
+      "best_aurocs": [
+        0.9620365250399773,
+        0.9752252925440498,
+        0.9675754337722118
+      ],
+      "best_epochs": [
+        3,
+        4,
+        5
+      ]
+    },
+    "EfficientNetB0__SoftMax_MSP": {
+      "best_auroc_mean": 0.9086724552777486,
+      "best_auroc_std": 0.005297944919469064,
+      "best_aurocs": [
+        0.9108712058942208,
+        0.9125169996861596,
+        0.9026291602528657
+      ],
+      "best_epochs": [
+        5,
+        4,
+        4
+      ]
+    },
+    "EfficientNetB0__Feature_Prototype": {
+      "best_auroc_mean": 0.9454671239769054,
+      "best_auroc_std": 0.005130266943965453,
+      "best_aurocs": [
+        0.9475494298566796,
+        0.9492288494014615,
+        0.9396230926725748
+      ],
+      "best_epochs": [
+        5,
+        4,
+        5
+      ]
+    }
+  },
+  "LOCO_Tungro": {
+    "ResNet50__SoftMax_MSP": {
+      "best_auroc_mean": 0.9360904643923512,
+      "best_auroc_std": 0.01859559155995529,
+      "best_aurocs": [
+        0.9197855808135574,
+        0.9563428691600454,
+        0.9321429432034506
+      ],
+      "best_epochs": [
+        5,
+        5,
+        5
+      ]
+    },
+    "ResNet50__Feature_Prototype": {
+      "best_auroc_mean": 0.9438701334168695,
+      "best_auroc_std": 0.015180521960139656,
+      "best_aurocs": [
+        0.9360860831257709,
+        0.9613638006611331,
+        0.9341605164637045
+      ],
+      "best_epochs": [
+        5,
+        5,
+        5
+      ]
+    },
+    "EfficientNetB0__SoftMax_MSP": {
+      "best_auroc_mean": 0.8450667303410743,
+      "best_auroc_std": 0.029127323070861015,
+      "best_aurocs": [
+        0.8692980553748282,
+        0.8127512382554672,
+        0.8531508973929273
+      ],
+      "best_epochs": [
+        4,
+        4,
+        5
+      ]
+    },
+    "EfficientNetB0__Feature_Prototype": {
+      "best_auroc_mean": 0.9023459491904515,
+      "best_auroc_std": 0.014340955193360228,
+      "best_aurocs": [
+        0.9008300309536484,
+        0.8888231698901836,
+        0.9173846467275225
+      ],
+      "best_epochs": [
+        4,
+        4,
+        5
+      ]
+    }
+  },
+  "LOCO_Healthy": {
+    "ResNet50__SoftMax_MSP": {
+      "best_auroc_mean": 0.9412625312605853,
+      "best_auroc_std": 0.0054331097732399315,
+      "best_aurocs": [
+        0.9350382596150255,
+        0.9436945835077768,
+        0.9450547506589537
+      ],
+      "best_epochs": [
+        5,
+        4,
+        5
+      ]
+    },
+    "ResNet50__Feature_Prototype": {
+      "best_auroc_mean": 0.9059329102138988,
+      "best_auroc_std": 0.022783558567218743,
+      "best_aurocs": [
+        0.8920534396307893,
+        0.9322275095771884,
+        0.8935177814337184
+      ],
+      "best_epochs": [
+        5,
+        4,
+        5
+      ]
+    },
+    "EfficientNetB0__SoftMax_MSP": {
+      "best_auroc_mean": 0.88638935243333,
+      "best_auroc_std": 0.018804604531040162,
+      "best_aurocs": [
+        0.8712578204697293,
+        0.8804684321321798,
+        0.9074418046980803
+      ],
+      "best_epochs": [
+        5,
+        5,
+        5
+      ]
+    },
+    "EfficientNetB0__Feature_Prototype": {
+      "best_auroc_mean": 0.8481041851347358,
+      "best_auroc_std": 0.041157868696778586,
+      "best_aurocs": [
+        0.8195419853329953,
+        0.8952808882756343,
+        0.8294896817955779
+      ],
+      "best_epochs": [
+        4,
+        5,
+        5
+      ]
+    }
+  }
+}
