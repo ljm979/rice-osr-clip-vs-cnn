@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local data (never commit the image dataset)
+data/
+图片/
+*.jpg
+*.jpeg
+!figures/*.png
+
+# Run artifacts / scratch
+*.log
+*.bak
+*.bak2
+*_checkpoint.json
+_*.py
+_*.txt
+
+# Environments
+.venv/
+venv/
+env/

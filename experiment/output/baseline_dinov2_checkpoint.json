@@ -1,0 +1,1622 @@
+{
+  "dinov2__LOCO_Bacterial_Blight__seed42": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Bacterial_Blight",
+    "seed": 42,
+    "elapsed_seconds": 6326,
+    "best_epoch": 5,
+    "best_auroc": 0.868716,
+    "best_aupr": 0.532697,
+    "best_fpr_at_tpr95": 0.636076,
+    "best_osrc_at_05": 0.360759,
+    "best_osrc_at_10": 0.601266,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.724915,
+        "aupr": 0.291174,
+        "fpr_at_tpr95": 0.85443,
+        "osrc_at_05": 0.14557,
+        "osrc_at_10": 0.234177
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.829316,
+        "aupr": 0.411375,
+        "fpr_at_tpr95": 0.737342,
+        "osrc_at_05": 0.262658,
+        "osrc_at_10": 0.481013
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.853377,
+        "aupr": 0.484192,
+        "fpr_at_tpr95": 0.674051,
+        "osrc_at_05": 0.325949,
+        "osrc_at_10": 0.537975
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.862062,
+        "aupr": 0.512637,
+        "fpr_at_tpr95": 0.658228,
+        "osrc_at_05": 0.341772,
+        "osrc_at_10": 0.594937
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.868716,
+        "aupr": 0.532697,
+        "fpr_at_tpr95": 0.636076,
+        "osrc_at_05": 0.360759,
+        "osrc_at_10": 0.601266
+      }
+    ]
+  },
+  "dinov2__LOCO_Brown_Spot__seed42": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Brown_Spot",
+    "seed": 42,
+    "elapsed_seconds": 9104,
+    "best_epoch": 5,
+    "best_auroc": 0.596748,
+    "best_aupr": 0.245645,
+    "best_fpr_at_tpr95": 0.988962,
+    "best_osrc_at_05": 0.011038,
+    "best_osrc_at_10": 0.066225,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.474931,
+        "aupr": 0.199868,
+        "fpr_at_tpr95": 0.977925,
+        "osrc_at_05": 0.022075,
+        "osrc_at_10": 0.046358
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.535854,
+        "aupr": 0.221053,
+        "fpr_at_tpr95": 0.97351,
+        "osrc_at_05": 0.02649,
+        "osrc_at_10": 0.059603
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.569183,
+        "aupr": 0.233789,
+        "fpr_at_tpr95": 0.980132,
+        "osrc_at_05": 0.019868,
+        "osrc_at_10": 0.066225
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.587244,
+        "aupr": 0.241334,
+        "fpr_at_tpr95": 0.986755,
+        "osrc_at_05": 0.013245,
+        "osrc_at_10": 0.059603
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.596748,
+        "aupr": 0.245645,
+        "fpr_at_tpr95": 0.988962,
+        "osrc_at_05": 0.011038,
+        "osrc_at_10": 0.066225
+      }
+    ]
+  },
+  "dinov2__LOCO_Healthy__seed42": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Healthy",
+    "seed": 42,
+    "elapsed_seconds": 12318,
+    "best_epoch": 1,
+    "best_auroc": 0.788366,
+    "best_aupr": 0.310204,
+    "best_fpr_at_tpr95": 0.861953,
+    "best_osrc_at_05": 0.13468,
+    "best_osrc_at_10": 0.353535,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.788366,
+        "aupr": 0.310204,
+        "fpr_at_tpr95": 0.861953,
+        "osrc_at_05": 0.13468,
+        "osrc_at_10": 0.353535
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.784366,
+        "aupr": 0.3492,
+        "fpr_at_tpr95": 0.760943,
+        "osrc_at_05": 0.239057,
+        "osrc_at_10": 0.397306
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.753128,
+        "aupr": 0.300149,
+        "fpr_at_tpr95": 0.845118,
+        "osrc_at_05": 0.151515,
+        "osrc_at_10": 0.286195
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.75116,
+        "aupr": 0.290287,
+        "fpr_at_tpr95": 0.858586,
+        "osrc_at_05": 0.141414,
+        "osrc_at_10": 0.286195
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.748939,
+        "aupr": 0.279023,
+        "fpr_at_tpr95": 0.86532,
+        "osrc_at_05": 0.131313,
+        "osrc_at_10": 0.262626
+      }
+    ]
+  },
+  "dinov2__LOCO_Leaf_Blast__seed42": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Leaf_Blast",
+    "seed": 42,
+    "elapsed_seconds": 10642,
+    "best_epoch": 5,
+    "best_auroc": 0.68579,
+    "best_aupr": 0.397943,
+    "best_fpr_at_tpr95": 0.850932,
+    "best_osrc_at_05": 0.149068,
+    "best_osrc_at_10": 0.21118,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.600718,
+        "aupr": 0.288466,
+        "fpr_at_tpr95": 0.935818,
+        "osrc_at_05": 0.062112,
+        "osrc_at_10": 0.130435
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.650057,
+        "aupr": 0.341908,
+        "fpr_at_tpr95": 0.898551,
+        "osrc_at_05": 0.095238,
+        "osrc_at_10": 0.200828
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.66849,
+        "aupr": 0.373001,
+        "fpr_at_tpr95": 0.853002,
+        "osrc_at_05": 0.146998,
+        "osrc_at_10": 0.215321
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.67526,
+        "aupr": 0.385824,
+        "fpr_at_tpr95": 0.850932,
+        "osrc_at_05": 0.149068,
+        "osrc_at_10": 0.217391
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.68579,
+        "aupr": 0.397943,
+        "fpr_at_tpr95": 0.850932,
+        "osrc_at_05": 0.149068,
+        "osrc_at_10": 0.21118
+      }
+    ]
+  },
+  "dinov2__LOCO_Neck_Blast__seed42": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Neck_Blast",
+    "seed": 42,
+    "elapsed_seconds": 7670,
+    "best_epoch": 2,
+    "best_auroc": 0.931022,
+    "best_aupr": 0.435896,
+    "best_fpr_at_tpr95": 0.525,
+    "best_osrc_at_05": 0.475,
+    "best_osrc_at_10": 0.785,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.886122,
+        "aupr": 0.30091,
+        "fpr_at_tpr95": 0.93,
+        "osrc_at_05": 0.07,
+        "osrc_at_10": 0.46
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.931022,
+        "aupr": 0.435896,
+        "fpr_at_tpr95": 0.525,
+        "osrc_at_05": 0.475,
+        "osrc_at_10": 0.785
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.915749,
+        "aupr": 0.391106,
+        "fpr_at_tpr95": 0.67,
+        "osrc_at_05": 0.325,
+        "osrc_at_10": 0.735
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.89389,
+        "aupr": 0.341549,
+        "fpr_at_tpr95": 0.785,
+        "osrc_at_05": 0.215,
+        "osrc_at_10": 0.615
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.87755,
+        "aupr": 0.313733,
+        "fpr_at_tpr95": 0.8,
+        "osrc_at_05": 0.195,
+        "osrc_at_10": 0.56
+      }
+    ]
+  },
+  "dinov2__LOCO_Tungro__seed42": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Tungro",
+    "seed": 42,
+    "elapsed_seconds": 7494,
+    "best_epoch": 5,
+    "best_auroc": 0.98359,
+    "best_aupr": 0.917258,
+    "best_fpr_at_tpr95": 0.084291,
+    "best_osrc_at_05": 0.915709,
+    "best_osrc_at_10": 0.954023,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.700742,
+        "aupr": 0.229316,
+        "fpr_at_tpr95": 0.900383,
+        "osrc_at_05": 0.095785,
+        "osrc_at_10": 0.252874
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.907005,
+        "aupr": 0.639159,
+        "fpr_at_tpr95": 0.45977,
+        "osrc_at_05": 0.54023,
+        "osrc_at_10": 0.754789
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.960674,
+        "aupr": 0.801749,
+        "fpr_at_tpr95": 0.252874,
+        "osrc_at_05": 0.747126,
+        "osrc_at_10": 0.91954
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.977662,
+        "aupr": 0.882692,
+        "fpr_at_tpr95": 0.118774,
+        "osrc_at_05": 0.877395,
+        "osrc_at_10": 0.950192
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.98359,
+        "aupr": 0.917258,
+        "fpr_at_tpr95": 0.084291,
+        "osrc_at_05": 0.915709,
+        "osrc_at_10": 0.954023
+      }
+    ]
+  },
+  "dinov2__LOCO_Bacterial_Blight__seed142": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Bacterial_Blight",
+    "seed": 142,
+    "elapsed_seconds": 7682,
+    "best_epoch": 3,
+    "best_auroc": 0.90276,
+    "best_aupr": 0.589236,
+    "best_fpr_at_tpr95": 0.664557,
+    "best_osrc_at_05": 0.335443,
+    "best_osrc_at_10": 0.68038,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.874251,
+        "aupr": 0.493708,
+        "fpr_at_tpr95": 0.677215,
+        "osrc_at_05": 0.322785,
+        "osrc_at_10": 0.572785
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.902175,
+        "aupr": 0.570072,
+        "fpr_at_tpr95": 0.620253,
+        "osrc_at_05": 0.379747,
+        "osrc_at_10": 0.664557
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.90276,
+        "aupr": 0.589236,
+        "fpr_at_tpr95": 0.664557,
+        "osrc_at_05": 0.335443,
+        "osrc_at_10": 0.68038
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.902356,
+        "aupr": 0.600595,
+        "fpr_at_tpr95": 0.64557,
+        "osrc_at_05": 0.35443,
+        "osrc_at_10": 0.705696
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.899407,
+        "aupr": 0.600561,
+        "fpr_at_tpr95": 0.658228,
+        "osrc_at_05": 0.341772,
+        "osrc_at_10": 0.683544
+      }
+    ]
+  },
+  "dinov2__LOCO_Brown_Spot__seed142": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Brown_Spot",
+    "seed": 142,
+    "elapsed_seconds": 7252,
+    "best_epoch": 2,
+    "best_auroc": 0.447975,
+    "best_aupr": 0.212794,
+    "best_fpr_at_tpr95": 0.958057,
+    "best_osrc_at_05": 0.041943,
+    "best_osrc_at_10": 0.07064,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.433995,
+        "aupr": 0.205805,
+        "fpr_at_tpr95": 0.958057,
+        "osrc_at_05": 0.041943,
+        "osrc_at_10": 0.075055
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.447975,
+        "aupr": 0.212794,
+        "fpr_at_tpr95": 0.958057,
+        "osrc_at_05": 0.041943,
+        "osrc_at_10": 0.07064
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.443427,
+        "aupr": 0.212082,
+        "fpr_at_tpr95": 0.962472,
+        "osrc_at_05": 0.037528,
+        "osrc_at_10": 0.077263
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.446833,
+        "aupr": 0.211834,
+        "fpr_at_tpr95": 0.958057,
+        "osrc_at_05": 0.039735,
+        "osrc_at_10": 0.086093
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.445832,
+        "aupr": 0.208593,
+        "fpr_at_tpr95": 0.962472,
+        "osrc_at_05": 0.037528,
+        "osrc_at_10": 0.07947
+      }
+    ]
+  },
+  "dinov2__LOCO_Healthy__seed142": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Healthy",
+    "seed": 142,
+    "elapsed_seconds": 7719,
+    "best_epoch": 5,
+    "best_auroc": 0.734276,
+    "best_aupr": 0.274637,
+    "best_fpr_at_tpr95": 0.875421,
+    "best_osrc_at_05": 0.124579,
+    "best_osrc_at_10": 0.228956,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.57393,
+        "aupr": 0.170043,
+        "fpr_at_tpr95": 0.962963,
+        "osrc_at_05": 0.037037,
+        "osrc_at_10": 0.114478
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.6504,
+        "aupr": 0.216967,
+        "fpr_at_tpr95": 0.892256,
+        "osrc_at_05": 0.107744,
+        "osrc_at_10": 0.161616
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.692754,
+        "aupr": 0.243412,
+        "fpr_at_tpr95": 0.885522,
+        "osrc_at_05": 0.114478,
+        "osrc_at_10": 0.198653
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.717634,
+        "aupr": 0.261157,
+        "fpr_at_tpr95": 0.872054,
+        "osrc_at_05": 0.127946,
+        "osrc_at_10": 0.222222
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.734276,
+        "aupr": 0.274637,
+        "fpr_at_tpr95": 0.875421,
+        "osrc_at_05": 0.124579,
+        "osrc_at_10": 0.228956
+      }
+    ]
+  },
+  "dinov2__LOCO_Leaf_Blast__seed142": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Leaf_Blast",
+    "seed": 142,
+    "elapsed_seconds": 7073,
+    "best_epoch": 5,
+    "best_auroc": 0.69335,
+    "best_aupr": 0.361549,
+    "best_fpr_at_tpr95": 0.902692,
+    "best_osrc_at_05": 0.093168,
+    "best_osrc_at_10": 0.192547,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.592766,
+        "aupr": 0.268281,
+        "fpr_at_tpr95": 0.960663,
+        "osrc_at_05": 0.037267,
+        "osrc_at_10": 0.084886
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.65231,
+        "aupr": 0.308365,
+        "fpr_at_tpr95": 0.960663,
+        "osrc_at_05": 0.039337,
+        "osrc_at_10": 0.113872
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.675278,
+        "aupr": 0.33257,
+        "fpr_at_tpr95": 0.944099,
+        "osrc_at_05": 0.055901,
+        "osrc_at_10": 0.142857
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.68647,
+        "aupr": 0.349285,
+        "fpr_at_tpr95": 0.921325,
+        "osrc_at_05": 0.078675,
+        "osrc_at_10": 0.15528
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.69335,
+        "aupr": 0.361549,
+        "fpr_at_tpr95": 0.902692,
+        "osrc_at_05": 0.093168,
+        "osrc_at_10": 0.192547
+      }
+    ]
+  },
+  "dinov2__LOCO_Neck_Blast__seed142": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Neck_Blast",
+    "seed": 142,
+    "elapsed_seconds": 7619,
+    "best_epoch": 5,
+    "best_auroc": 0.744975,
+    "best_aupr": 0.194729,
+    "best_fpr_at_tpr95": 0.865,
+    "best_osrc_at_05": 0.13,
+    "best_osrc_at_10": 0.255,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.578417,
+        "aupr": 0.105753,
+        "fpr_at_tpr95": 0.995,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.005
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.623453,
+        "aupr": 0.12189,
+        "fpr_at_tpr95": 0.975,
+        "osrc_at_05": 0.02,
+        "osrc_at_10": 0.065
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.704135,
+        "aupr": 0.164894,
+        "fpr_at_tpr95": 0.935,
+        "osrc_at_05": 0.065,
+        "osrc_at_10": 0.22
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.73413,
+        "aupr": 0.184289,
+        "fpr_at_tpr95": 0.895,
+        "osrc_at_05": 0.095,
+        "osrc_at_10": 0.25
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.744975,
+        "aupr": 0.194729,
+        "fpr_at_tpr95": 0.865,
+        "osrc_at_05": 0.13,
+        "osrc_at_10": 0.255
+      }
+    ]
+  },
+  "dinov2__LOCO_Tungro__seed142": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Tungro",
+    "seed": 142,
+    "elapsed_seconds": 7692,
+    "best_epoch": 5,
+    "best_auroc": 0.948943,
+    "best_aupr": 0.733988,
+    "best_fpr_at_tpr95": 0.222222,
+    "best_osrc_at_05": 0.773946,
+    "best_osrc_at_10": 0.885057,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.639016,
+        "aupr": 0.167134,
+        "fpr_at_tpr95": 0.950192,
+        "osrc_at_05": 0.049808,
+        "osrc_at_10": 0.103448
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.858511,
+        "aupr": 0.387367,
+        "fpr_at_tpr95": 0.747126,
+        "osrc_at_05": 0.252874,
+        "osrc_at_10": 0.455939
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.915737,
+        "aupr": 0.555552,
+        "fpr_at_tpr95": 0.494253,
+        "osrc_at_05": 0.505747,
+        "osrc_at_10": 0.770115
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.937304,
+        "aupr": 0.660392,
+        "fpr_at_tpr95": 0.314176,
+        "osrc_at_05": 0.685824,
+        "osrc_at_10": 0.846743
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.948943,
+        "aupr": 0.733988,
+        "fpr_at_tpr95": 0.222222,
+        "osrc_at_05": 0.773946,
+        "osrc_at_10": 0.885057
+      }
+    ]
+  },
+  "dinov2__LOCO_Bacterial_Blight__seed242": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Bacterial_Blight",
+    "seed": 242,
+    "elapsed_seconds": 9990,
+    "best_epoch": 5,
+    "best_auroc": 0.858101,
+    "best_aupr": 0.57019,
+    "best_fpr_at_tpr95": 0.585443,
+    "best_osrc_at_05": 0.414557,
+    "best_osrc_at_10": 0.588608,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.656597,
+        "aupr": 0.254766,
+        "fpr_at_tpr95": 0.882911,
+        "osrc_at_05": 0.117089,
+        "osrc_at_10": 0.202532
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.789049,
+        "aupr": 0.489525,
+        "fpr_at_tpr95": 0.670886,
+        "osrc_at_05": 0.329114,
+        "osrc_at_10": 0.446203
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.83092,
+        "aupr": 0.545049,
+        "fpr_at_tpr95": 0.607595,
+        "osrc_at_05": 0.392405,
+        "osrc_at_10": 0.512658
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.846091,
+        "aupr": 0.558033,
+        "fpr_at_tpr95": 0.591772,
+        "osrc_at_05": 0.405063,
+        "osrc_at_10": 0.550633
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.858101,
+        "aupr": 0.57019,
+        "fpr_at_tpr95": 0.585443,
+        "osrc_at_05": 0.414557,
+        "osrc_at_10": 0.588608
+      }
+    ]
+  },
+  "dinov2__LOCO_Brown_Spot__seed242": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Brown_Spot",
+    "seed": 242,
+    "elapsed_seconds": 7230,
+    "best_epoch": 1,
+    "best_auroc": 0.710818,
+    "best_aupr": 0.398224,
+    "best_fpr_at_tpr95": 0.818985,
+    "best_osrc_at_05": 0.1766,
+    "best_osrc_at_10": 0.313466,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.710818,
+        "aupr": 0.398224,
+        "fpr_at_tpr95": 0.818985,
+        "osrc_at_05": 0.1766,
+        "osrc_at_10": 0.313466
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.691394,
+        "aupr": 0.36399,
+        "fpr_at_tpr95": 0.883002,
+        "osrc_at_05": 0.11479,
+        "osrc_at_10": 0.220751
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.663494,
+        "aupr": 0.310427,
+        "fpr_at_tpr95": 0.92936,
+        "osrc_at_05": 0.07064,
+        "osrc_at_10": 0.13245
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.642387,
+        "aupr": 0.282983,
+        "fpr_at_tpr95": 0.95585,
+        "osrc_at_05": 0.04415,
+        "osrc_at_10": 0.125828
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.631759,
+        "aupr": 0.275692,
+        "fpr_at_tpr95": 0.97351,
+        "osrc_at_05": 0.02649,
+        "osrc_at_10": 0.116998
+      }
+    ]
+  },
+  "dinov2__LOCO_Healthy__seed242": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Healthy",
+    "seed": 242,
+    "elapsed_seconds": 7972,
+    "best_epoch": 5,
+    "best_auroc": 0.823917,
+    "best_aupr": 0.364195,
+    "best_fpr_at_tpr95": 0.784512,
+    "best_osrc_at_05": 0.212121,
+    "best_osrc_at_10": 0.40404,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.638066,
+        "aupr": 0.190528,
+        "fpr_at_tpr95": 0.952862,
+        "osrc_at_05": 0.043771,
+        "osrc_at_10": 0.104377
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.780451,
+        "aupr": 0.305137,
+        "fpr_at_tpr95": 0.86532,
+        "osrc_at_05": 0.131313,
+        "osrc_at_10": 0.299663
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.81397,
+        "aupr": 0.344592,
+        "fpr_at_tpr95": 0.811448,
+        "osrc_at_05": 0.171717,
+        "osrc_at_10": 0.373737
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.820454,
+        "aupr": 0.353444,
+        "fpr_at_tpr95": 0.808081,
+        "osrc_at_05": 0.188552,
+        "osrc_at_10": 0.407407
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.823917,
+        "aupr": 0.364195,
+        "fpr_at_tpr95": 0.784512,
+        "osrc_at_05": 0.212121,
+        "osrc_at_10": 0.40404
+      }
+    ]
+  },
+  "dinov2__LOCO_Leaf_Blast__seed242": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Leaf_Blast",
+    "seed": 242,
+    "elapsed_seconds": 7279,
+    "best_epoch": 5,
+    "best_auroc": 0.720875,
+    "best_aupr": 0.423806,
+    "best_fpr_at_tpr95": 0.84472,
+    "best_osrc_at_05": 0.15528,
+    "best_osrc_at_10": 0.258799,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.670039,
+        "aupr": 0.378212,
+        "fpr_at_tpr95": 0.855072,
+        "osrc_at_05": 0.144928,
+        "osrc_at_10": 0.225673
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.698146,
+        "aupr": 0.405309,
+        "fpr_at_tpr95": 0.867495,
+        "osrc_at_05": 0.132505,
+        "osrc_at_10": 0.21118
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.708582,
+        "aupr": 0.397579,
+        "fpr_at_tpr95": 0.89234,
+        "osrc_at_05": 0.10766,
+        "osrc_at_10": 0.250518
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.71596,
+        "aupr": 0.413058,
+        "fpr_at_tpr95": 0.857143,
+        "osrc_at_05": 0.140787,
+        "osrc_at_10": 0.246377
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.720875,
+        "aupr": 0.423806,
+        "fpr_at_tpr95": 0.84472,
+        "osrc_at_05": 0.15528,
+        "osrc_at_10": 0.258799
+      }
+    ]
+  },
+  "dinov2__LOCO_Neck_Blast__seed242": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Neck_Blast",
+    "seed": 242,
+    "elapsed_seconds": 8447,
+    "best_epoch": 2,
+    "best_auroc": 0.981729,
+    "best_aupr": 0.772295,
+    "best_fpr_at_tpr95": 0.075,
+    "best_osrc_at_05": 0.925,
+    "best_osrc_at_10": 0.985,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.970649,
+        "aupr": 0.667563,
+        "fpr_at_tpr95": 0.125,
+        "osrc_at_05": 0.865,
+        "osrc_at_10": 0.945
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.981729,
+        "aupr": 0.772295,
+        "fpr_at_tpr95": 0.075,
+        "osrc_at_05": 0.925,
+        "osrc_at_10": 0.985
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.979785,
+        "aupr": 0.769443,
+        "fpr_at_tpr95": 0.075,
+        "osrc_at_05": 0.925,
+        "osrc_at_10": 0.97
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.975619,
+        "aupr": 0.742412,
+        "fpr_at_tpr95": 0.115,
+        "osrc_at_05": 0.885,
+        "osrc_at_10": 0.965
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.968025,
+        "aupr": 0.673629,
+        "fpr_at_tpr95": 0.13,
+        "osrc_at_05": 0.87,
+        "osrc_at_10": 0.96
+      }
+    ]
+  },
+  "dinov2__LOCO_Tungro__seed242": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Tungro",
+    "seed": 242,
+    "elapsed_seconds": 4698,
+    "best_epoch": 5,
+    "best_auroc": 0.935457,
+    "best_aupr": 0.606514,
+    "best_fpr_at_tpr95": 0.32567,
+    "best_osrc_at_05": 0.67433,
+    "best_osrc_at_10": 0.827586,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.828995,
+        "aupr": 0.31691,
+        "fpr_at_tpr95": 0.808429,
+        "osrc_at_05": 0.176245,
+        "osrc_at_10": 0.367816
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.893877,
+        "aupr": 0.422332,
+        "fpr_at_tpr95": 0.708812,
+        "osrc_at_05": 0.291188,
+        "osrc_at_10": 0.624521
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.92161,
+        "aupr": 0.520496,
+        "fpr_at_tpr95": 0.490421,
+        "osrc_at_05": 0.509579,
+        "osrc_at_10": 0.796935
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.932993,
+        "aupr": 0.577907,
+        "fpr_at_tpr95": 0.371648,
+        "osrc_at_05": 0.628352,
+        "osrc_at_10": 0.83908
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.935457,
+        "aupr": 0.606514,
+        "fpr_at_tpr95": 0.32567,
+        "osrc_at_05": 0.67433,
+        "osrc_at_10": 0.827586
+      }
+    ]
+  },
+  "dinov2__LOCO_Bacterial_Blight__seed342": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Bacterial_Blight",
+    "seed": 342,
+    "elapsed_seconds": 3888,
+    "best_epoch": 5,
+    "best_auroc": 0.863745,
+    "best_aupr": 0.628421,
+    "best_fpr_at_tpr95": 0.471519,
+    "best_osrc_at_05": 0.528481,
+    "best_osrc_at_10": 0.636076,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.77277,
+        "aupr": 0.471448,
+        "fpr_at_tpr95": 0.658228,
+        "osrc_at_05": 0.341772,
+        "osrc_at_10": 0.449367
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.842676,
+        "aupr": 0.597507,
+        "fpr_at_tpr95": 0.468354,
+        "osrc_at_05": 0.525316,
+        "osrc_at_10": 0.613924
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.857679,
+        "aupr": 0.620674,
+        "fpr_at_tpr95": 0.468354,
+        "osrc_at_05": 0.522152,
+        "osrc_at_10": 0.64557
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.862844,
+        "aupr": 0.628751,
+        "fpr_at_tpr95": 0.468354,
+        "osrc_at_05": 0.531646,
+        "osrc_at_10": 0.648734
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.863745,
+        "aupr": 0.628421,
+        "fpr_at_tpr95": 0.471519,
+        "osrc_at_05": 0.528481,
+        "osrc_at_10": 0.636076
+      }
+    ]
+  },
+  "dinov2__LOCO_Brown_Spot__seed342": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Brown_Spot",
+    "seed": 342,
+    "elapsed_seconds": 5125,
+    "best_epoch": 5,
+    "best_auroc": 0.548211,
+    "best_aupr": 0.235816,
+    "best_fpr_at_tpr95": 0.971302,
+    "best_osrc_at_05": 0.024283,
+    "best_osrc_at_10": 0.0883,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.463559,
+        "aupr": 0.193837,
+        "fpr_at_tpr95": 0.99117,
+        "osrc_at_05": 0.006623,
+        "osrc_at_10": 0.011038
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.505702,
+        "aupr": 0.215346,
+        "fpr_at_tpr95": 0.986755,
+        "osrc_at_05": 0.013245,
+        "osrc_at_10": 0.041943
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.52771,
+        "aupr": 0.225055,
+        "fpr_at_tpr95": 0.97351,
+        "osrc_at_05": 0.024283,
+        "osrc_at_10": 0.066225
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.538044,
+        "aupr": 0.230011,
+        "fpr_at_tpr95": 0.969095,
+        "osrc_at_05": 0.030905,
+        "osrc_at_10": 0.07064
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.548211,
+        "aupr": 0.235816,
+        "fpr_at_tpr95": 0.971302,
+        "osrc_at_05": 0.024283,
+        "osrc_at_10": 0.0883
+      }
+    ]
+  },
+  "dinov2__LOCO_Healthy__seed342": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Healthy",
+    "seed": 342,
+    "elapsed_seconds": 5609,
+    "best_epoch": 3,
+    "best_auroc": 0.756868,
+    "best_aupr": 0.297275,
+    "best_fpr_at_tpr95": 0.838384,
+    "best_osrc_at_05": 0.161616,
+    "best_osrc_at_10": 0.309764,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.64273,
+        "aupr": 0.1979,
+        "fpr_at_tpr95": 0.949495,
+        "osrc_at_05": 0.050505,
+        "osrc_at_10": 0.148148
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.744068,
+        "aupr": 0.302787,
+        "fpr_at_tpr95": 0.835017,
+        "osrc_at_05": 0.164983,
+        "osrc_at_10": 0.30303
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.756868,
+        "aupr": 0.297275,
+        "fpr_at_tpr95": 0.838384,
+        "osrc_at_05": 0.161616,
+        "osrc_at_10": 0.309764
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.756208,
+        "aupr": 0.290958,
+        "fpr_at_tpr95": 0.845118,
+        "osrc_at_05": 0.141414,
+        "osrc_at_10": 0.309764
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.756357,
+        "aupr": 0.287619,
+        "fpr_at_tpr95": 0.851852,
+        "osrc_at_05": 0.144781,
+        "osrc_at_10": 0.296296
+      }
+    ]
+  },
+  "dinov2__LOCO_Leaf_Blast__seed342": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Leaf_Blast",
+    "seed": 342,
+    "elapsed_seconds": 5134,
+    "best_epoch": 5,
+    "best_auroc": 0.645949,
+    "best_aupr": 0.333364,
+    "best_fpr_at_tpr95": 0.910973,
+    "best_osrc_at_05": 0.089027,
+    "best_osrc_at_10": 0.165631,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.480135,
+        "aupr": 0.215108,
+        "fpr_at_tpr95": 0.989648,
+        "osrc_at_05": 0.008282,
+        "osrc_at_10": 0.028986
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.561658,
+        "aupr": 0.257443,
+        "fpr_at_tpr95": 0.966874,
+        "osrc_at_05": 0.033126,
+        "osrc_at_10": 0.068323
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.609239,
+        "aupr": 0.291536,
+        "fpr_at_tpr95": 0.952381,
+        "osrc_at_05": 0.045549,
+        "osrc_at_10": 0.122153
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.631069,
+        "aupr": 0.314543,
+        "fpr_at_tpr95": 0.925466,
+        "osrc_at_05": 0.074534,
+        "osrc_at_10": 0.146998
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.645949,
+        "aupr": 0.333364,
+        "fpr_at_tpr95": 0.910973,
+        "osrc_at_05": 0.089027,
+        "osrc_at_10": 0.165631
+      }
+    ]
+  },
+  "dinov2__LOCO_Neck_Blast__seed342": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Neck_Blast",
+    "seed": 342,
+    "elapsed_seconds": 3929,
+    "best_epoch": 1,
+    "best_auroc": 0.829367,
+    "best_aupr": 0.254001,
+    "best_fpr_at_tpr95": 0.875,
+    "best_osrc_at_05": 0.125,
+    "best_osrc_at_10": 0.405,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.829367,
+        "aupr": 0.254001,
+        "fpr_at_tpr95": 0.875,
+        "osrc_at_05": 0.125,
+        "osrc_at_10": 0.405
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.774558,
+        "aupr": 0.210582,
+        "fpr_at_tpr95": 0.925,
+        "osrc_at_05": 0.075,
+        "osrc_at_10": 0.315
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.74592,
+        "aupr": 0.18302,
+        "fpr_at_tpr95": 0.945,
+        "osrc_at_05": 0.055,
+        "osrc_at_10": 0.195
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.741831,
+        "aupr": 0.175434,
+        "fpr_at_tpr95": 0.95,
+        "osrc_at_05": 0.05,
+        "osrc_at_10": 0.17
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.754257,
+        "aupr": 0.181563,
+        "fpr_at_tpr95": 0.95,
+        "osrc_at_05": 0.045,
+        "osrc_at_10": 0.2
+      }
+    ]
+  },
+  "dinov2__LOCO_Tungro__seed342": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Tungro",
+    "seed": 342,
+    "elapsed_seconds": 3721,
+    "best_epoch": 5,
+    "best_auroc": 0.833854,
+    "best_aupr": 0.356681,
+    "best_fpr_at_tpr95": 0.793103,
+    "best_osrc_at_05": 0.206897,
+    "best_osrc_at_10": 0.475096,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.690376,
+        "aupr": 0.182359,
+        "fpr_at_tpr95": 0.996169,
+        "osrc_at_05": 0.003831,
+        "osrc_at_10": 0.057471
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.701977,
+        "aupr": 0.20142,
+        "fpr_at_tpr95": 0.969349,
+        "osrc_at_05": 0.030651,
+        "osrc_at_10": 0.1341
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.757685,
+        "aupr": 0.254018,
+        "fpr_at_tpr95": 0.91954,
+        "osrc_at_05": 0.08046,
+        "osrc_at_10": 0.295019
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.804387,
+        "aupr": 0.312553,
+        "fpr_at_tpr95": 0.831418,
+        "osrc_at_05": 0.168582,
+        "osrc_at_10": 0.440613
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.833854,
+        "aupr": 0.356681,
+        "fpr_at_tpr95": 0.793103,
+        "osrc_at_05": 0.206897,
+        "osrc_at_10": 0.475096
+      }
+    ]
+  },
+  "dinov2__LOCO_Bacterial_Blight__seed442": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Bacterial_Blight",
+    "seed": 442,
+    "elapsed_seconds": 3741,
+    "best_epoch": 5,
+    "best_auroc": 0.870606,
+    "best_aupr": 0.630217,
+    "best_fpr_at_tpr95": 0.414557,
+    "best_osrc_at_05": 0.585443,
+    "best_osrc_at_10": 0.689873,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.793502,
+        "aupr": 0.481809,
+        "fpr_at_tpr95": 0.60443,
+        "osrc_at_05": 0.39557,
+        "osrc_at_10": 0.518987
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.847612,
+        "aupr": 0.580909,
+        "fpr_at_tpr95": 0.5,
+        "osrc_at_05": 0.5,
+        "osrc_at_10": 0.648734
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.860642,
+        "aupr": 0.610692,
+        "fpr_at_tpr95": 0.449367,
+        "osrc_at_05": 0.550633,
+        "osrc_at_10": 0.683544
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.867017,
+        "aupr": 0.626608,
+        "fpr_at_tpr95": 0.436709,
+        "osrc_at_05": 0.550633,
+        "osrc_at_10": 0.689873
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.870606,
+        "aupr": 0.630217,
+        "fpr_at_tpr95": 0.414557,
+        "osrc_at_05": 0.585443,
+        "osrc_at_10": 0.689873
+      }
+    ]
+  },
+  "dinov2__LOCO_Brown_Spot__seed442": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Brown_Spot",
+    "seed": 442,
+    "elapsed_seconds": 3714,
+    "best_epoch": 5,
+    "best_auroc": 0.530042,
+    "best_aupr": 0.241102,
+    "best_fpr_at_tpr95": 0.953642,
+    "best_osrc_at_05": 0.046358,
+    "best_osrc_at_10": 0.099338,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.450986,
+        "aupr": 0.21668,
+        "fpr_at_tpr95": 0.944812,
+        "osrc_at_05": 0.05298,
+        "osrc_at_10": 0.081678
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.509126,
+        "aupr": 0.241145,
+        "fpr_at_tpr95": 0.922737,
+        "osrc_at_05": 0.072848,
+        "osrc_at_10": 0.090508
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.523963,
+        "aupr": 0.245204,
+        "fpr_at_tpr95": 0.93819,
+        "osrc_at_05": 0.059603,
+        "osrc_at_10": 0.092715
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.527545,
+        "aupr": 0.241213,
+        "fpr_at_tpr95": 0.94702,
+        "osrc_at_05": 0.050773,
+        "osrc_at_10": 0.0883
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.530042,
+        "aupr": 0.241102,
+        "fpr_at_tpr95": 0.953642,
+        "osrc_at_05": 0.046358,
+        "osrc_at_10": 0.099338
+      }
+    ]
+  },
+  "dinov2__LOCO_Healthy__seed442": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Healthy",
+    "seed": 442,
+    "elapsed_seconds": 0,
+    "best_epoch": 4,
+    "best_auroc": 0.737203,
+    "best_aupr": 0.277167,
+    "best_fpr_at_tpr95": 0.855219,
+    "best_osrc_at_05": 0.13468,
+    "best_osrc_at_10": 0.23569,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.676555,
+        "aupr": 0.283898,
+        "fpr_at_tpr95": 0.821549,
+        "osrc_at_05": 0.178451,
+        "osrc_at_10": 0.252525
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.723232,
+        "aupr": 0.289433,
+        "fpr_at_tpr95": 0.861953,
+        "osrc_at_05": 0.138047,
+        "osrc_at_10": 0.259259
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.734083,
+        "aupr": 0.280962,
+        "fpr_at_tpr95": 0.855219,
+        "osrc_at_05": 0.141414,
+        "osrc_at_10": 0.242424
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.737203,
+        "aupr": 0.277167,
+        "fpr_at_tpr95": 0.855219,
+        "osrc_at_05": 0.13468,
+        "osrc_at_10": 0.23569
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.736796,
+        "aupr": 0.269849,
+        "fpr_at_tpr95": 0.885522,
+        "osrc_at_05": 0.111111,
+        "osrc_at_10": 0.228956
+      }
+    ]
+  },
+  "dinov2__LOCO_Leaf_Blast__seed442": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Leaf_Blast",
+    "seed": 442,
+    "elapsed_seconds": 0,
+    "best_epoch": 5,
+    "best_auroc": 0.648078,
+    "best_aupr": 0.333056,
+    "best_fpr_at_tpr95": 0.908903,
+    "best_osrc_at_05": 0.091097,
+    "best_osrc_at_10": 0.165631,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.530148,
+        "aupr": 0.263834,
+        "fpr_at_tpr95": 0.927536,
+        "osrc_at_05": 0.070393,
+        "osrc_at_10": 0.136646
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.57475,
+        "aupr": 0.29588,
+        "fpr_at_tpr95": 0.89441,
+        "osrc_at_05": 0.10559,
+        "osrc_at_10": 0.169772
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.610167,
+        "aupr": 0.309974,
+        "fpr_at_tpr95": 0.919255,
+        "osrc_at_05": 0.080745,
+        "osrc_at_10": 0.163561
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.633848,
+        "aupr": 0.323856,
+        "fpr_at_tpr95": 0.908903,
+        "osrc_at_05": 0.089027,
+        "osrc_at_10": 0.163561
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.648078,
+        "aupr": 0.333056,
+        "fpr_at_tpr95": 0.908903,
+        "osrc_at_05": 0.091097,
+        "osrc_at_10": 0.165631
+      }
+    ]
+  },
+  "dinov2__LOCO_Neck_Blast__seed442": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Neck_Blast",
+    "seed": 442,
+    "elapsed_seconds": 0,
+    "best_epoch": 3,
+    "best_auroc": 0.783972,
+    "best_aupr": 0.305933,
+    "best_fpr_at_tpr95": 0.76,
+    "best_osrc_at_05": 0.24,
+    "best_osrc_at_10": 0.395,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.680519,
+        "aupr": 0.168563,
+        "fpr_at_tpr95": 0.94,
+        "osrc_at_05": 0.06,
+        "osrc_at_10": 0.215
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.777442,
+        "aupr": 0.277671,
+        "fpr_at_tpr95": 0.76,
+        "osrc_at_05": 0.235,
+        "osrc_at_10": 0.385
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.783972,
+        "aupr": 0.305933,
+        "fpr_at_tpr95": 0.76,
+        "osrc_at_05": 0.24,
+        "osrc_at_10": 0.395
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.754831,
+        "aupr": 0.265244,
+        "fpr_at_tpr95": 0.81,
+        "osrc_at_05": 0.19,
+        "osrc_at_10": 0.375
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.733729,
+        "aupr": 0.235817,
+        "fpr_at_tpr95": 0.84,
+        "osrc_at_05": 0.16,
+        "osrc_at_10": 0.335
+      }
+    ]
+  },
+  "dinov2__LOCO_Tungro__seed442": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Tungro",
+    "seed": 442,
+    "elapsed_seconds": 0,
+    "best_epoch": 5,
+    "best_auroc": 0.939854,
+    "best_aupr": 0.674777,
+    "best_fpr_at_tpr95": 0.35249,
+    "best_osrc_at_05": 0.64751,
+    "best_osrc_at_10": 0.804598,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "auroc": 0.776893,
+        "aupr": 0.269141,
+        "fpr_at_tpr95": 0.896552,
+        "osrc_at_05": 0.103448,
+        "osrc_at_10": 0.268199
+      },
+      {
+        "epoch": 2,
+        "auroc": 0.876361,
+        "aupr": 0.420092,
+        "fpr_at_tpr95": 0.747126,
+        "osrc_at_05": 0.252874,
+        "osrc_at_10": 0.563218
+      },
+      {
+        "epoch": 3,
+        "auroc": 0.912193,
+        "aupr": 0.536828,
+        "fpr_at_tpr95": 0.555556,
+        "osrc_at_05": 0.444444,
+        "osrc_at_10": 0.716475
+      },
+      {
+        "epoch": 4,
+        "auroc": 0.92928,
+        "aupr": 0.615471,
+        "fpr_at_tpr95": 0.440613,
+        "osrc_at_05": 0.559387,
+        "osrc_at_10": 0.781609
+      },
+      {
+        "epoch": 5,
+        "auroc": 0.939854,
+        "aupr": 0.674777,
+        "fpr_at_tpr95": 0.35249,
+        "osrc_at_05": 0.64751,
+        "osrc_at_10": 0.804598
+      }
+    ]
+  }
+}

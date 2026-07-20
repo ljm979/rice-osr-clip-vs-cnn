@@ -1,0 +1,72 @@
+{
+  "config": "SVM (RBF kernel) + handcrafted features (colour + texture + spatial)",
+  "per_loco": {
+    "Bacterial_Blight": {
+      "unknown_class": "Bacterial_Blight",
+      "config": "svm_rbf",
+      "elapsed_seconds": 551,
+      "best_auroc": 0.770829,
+      "best_aupr": 0.51761,
+      "best_fpr_at_tpr95": 0.601266,
+      "best_osrc_at_05": 0.398734,
+      "best_osrc_at_10": 0.509494
+    },
+    "Brown_Spot": {
+      "unknown_class": "Brown_Spot",
+      "config": "svm_rbf",
+      "elapsed_seconds": 3208,
+      "best_auroc": 0.868105,
+      "best_aupr": 0.733659,
+      "best_fpr_at_tpr95": 0.395143,
+      "best_osrc_at_05": 0.591611,
+      "best_osrc_at_10": 0.708609
+    },
+    "Healthy": {
+      "unknown_class": "Healthy",
+      "config": "svm_rbf",
+      "elapsed_seconds": 668,
+      "best_auroc": 0.646866,
+      "best_aupr": 0.235002,
+      "best_fpr_at_tpr95": 0.814815,
+      "best_osrc_at_05": 0.185185,
+      "best_osrc_at_10": 0.228956
+    },
+    "Leaf_Blast": {
+      "unknown_class": "Leaf_Blast",
+      "config": "svm_rbf",
+      "elapsed_seconds": 1519,
+      "best_auroc": 0.74819,
+      "best_aupr": 0.603625,
+      "best_fpr_at_tpr95": 0.536232,
+      "best_osrc_at_05": 0.459627,
+      "best_osrc_at_10": 0.478261
+    },
+    "Neck_Blast": {
+      "unknown_class": "Neck_Blast",
+      "config": "svm_rbf",
+      "elapsed_seconds": 700,
+      "best_auroc": 0.938812,
+      "best_aupr": 0.637117,
+      "best_fpr_at_tpr95": 0.45,
+      "best_osrc_at_05": 0.545,
+      "best_osrc_at_10": 0.815
+    },
+    "Tungro": {
+      "unknown_class": "Tungro",
+      "config": "svm_rbf",
+      "elapsed_seconds": 790,
+      "best_auroc": 0.863447,
+      "best_aupr": 0.402429,
+      "best_fpr_at_tpr95": 0.789272,
+      "best_osrc_at_05": 0.210728,
+      "best_osrc_at_10": 0.64751
+    }
+  },
+  "grand_mean": {
+    "auroc": 0.8060415000000001,
+    "aupr": 0.5215736666666667,
+    "fpr_at_tpr95": 0.5977880000000001,
+    "osrc_at_05": 0.39848083333333334,
+    "osrc_at_10": 0.5646383333333334
+  }
+}
