@@ -57,10 +57,29 @@ Five publication-quality figures are provided in `experiment/figures/`:
 4. **fig4_difficulty_heatmap.png** — 4×6 AUROC heatmap (methods × disease classes)
 5. **fig5_grand_mean_ranking.png** — Horizontal ranking bar chart of grand mean AUROC
 
+## Data Availability
+
+The dataset is **not** redistributed here. It was compiled from two public sources with harmonized class labels (see `config.py` → `CLASS_MERGE_MAP`):
+
+- **Rice Leaf Disease Image Samples** (Sethy et al., 2020), Mendeley Data, https://doi.org/10.17632/fwcj7stb8r.1 — contributes Bacterial Blight, Leaf Blast (labeled "Blast"), Brown Spot, and Tungro.
+- A four-class rice-leaf disease dataset (Brown Spot, Leaf Blast, Neck Blast, Healthy), obtained from **Baidu AI Studio**, https://aistudio.baidu.com/datasetdetail/254694 (accessed 2026-06-18) — contributes Neck Blast and Healthy.
+
+The merged dataset comprises **10,030 images across six classes**, split 70/10/20 (train/val/test) with `RANDOM_SEED = 42`.
+
+## Setup
+
+```bash
+# Python 3.9+
+pip install -r code_release/requirements.txt
+```
+
+**Before running anything, edit the paths at the top of `config.py`** to point to your local machine.
+
 ## Reproducibility
 
 - All experiments use fixed seeds: 42, 142, 242, 342, 442
-- Dependencies: PyTorch, OpenCLIP, scikit-learn, timm, matplotlib
+- All experiments were run **CPU-only**
+- Results are seed-controlled (`random`, `numpy`, `torch.manual_seed`)
 - See `code_release/requirements.txt` for the full dependency list
 
 ## Citation
@@ -79,4 +98,4 @@ If you use this code or data, please cite our paper:
 
 ## License
 
-MIT License — see [LICENSE](code_release/LICENSE) for details.
+Code is released under the MIT License (see `code_release/LICENSE`). The datasets remain under the licenses of their original providers (Mendeley / Baidu AI Studio).

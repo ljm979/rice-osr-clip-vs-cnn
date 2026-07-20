@@ -1,0 +1,257 @@
+{
+  "all_results": {
+    "G1_coarse__LOCO_Brown_Spot": {
+      "auroc": 0.36448723347241896,
+      "auroc_std": 0.0,
+      "aupr": 0.1715229883309452,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9823399558498898,
+      "fpr_at_tpr95_std": 1.1102230246251565e-16,
+      "osrc_at_05": 0.01545253863134658,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.03532008830022075,
+      "osrc_at_10_std": 0.0
+    },
+    "G1_coarse__LOCO_Leaf_Blast": {
+      "auroc": 0.42565904810715616,
+      "auroc_std": 5.551115123125783e-17,
+      "aupr": 0.20498074340355882,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9668737060041408,
+      "fpr_at_tpr95_std": 0.0,
+      "osrc_at_05": 0.033126293995859216,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.057971014492753624,
+      "osrc_at_10_std": 0.0
+    },
+    "G1_coarse__LOCO_Neck_Blast": {
+      "auroc": 0.6076395027624311,
+      "auroc_std": 0.0,
+      "aupr": 0.1343510919256508,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9200000000000002,
+      "fpr_at_tpr95_std": 1.1102230246251565e-16,
+      "osrc_at_05": 0.08,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.17,
+      "osrc_at_10_std": 0.0
+    },
+    "G1_coarse__LOCO_Bacterial_Blight": {
+      "auroc": 0.7074727631401969,
+      "auroc_std": 0.0,
+      "aupr": 0.33870066129751397,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.8544303797468353,
+      "fpr_at_tpr95_std": 1.1102230246251565e-16,
+      "osrc_at_05": 0.14556962025316456,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.2911392405063291,
+      "osrc_at_10_std": 0.0
+    },
+    "G1_coarse__LOCO_Tungro": {
+      "auroc": 0.5178295643487576,
+      "auroc_std": 0.0,
+      "aupr": 0.12224447681201071,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9885057471264368,
+      "fpr_at_tpr95_std": 0.0,
+      "osrc_at_05": 0.007662835249042145,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.034482758620689655,
+      "osrc_at_10_std": 0.0
+    },
+    "G1_coarse__LOCO_Healthy": {
+      "auroc": 0.3273550842143954,
+      "auroc_std": 0.0,
+      "aupr": 0.10245774464066804,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9932659932659933,
+      "fpr_at_tpr95_std": 0.0,
+      "osrc_at_05": 0.006734006734006734,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.006734006734006734,
+      "osrc_at_10_std": 0.0
+    },
+    "G2_medium__LOCO_Healthy": {
+      "auroc": 0.5110297369491765,
+      "auroc_std": 0.0,
+      "aupr": 0.13491368785562813,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9932659932659933,
+      "fpr_at_tpr95_std": 0.0,
+      "osrc_at_05": 0.006734006734006734,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.010101010101010102,
+      "osrc_at_10_std": 0.0
+    },
+    "G3_fine__LOCO_Healthy": {
+      "auroc": 0.562418306434652,
+      "auroc_std": 0.0,
+      "aupr": 0.15887537387588202,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9865319865319865,
+      "fpr_at_tpr95_std": 0.0,
+      "osrc_at_05": 0.010101010101010102,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.05050505050505051,
+      "osrc_at_10_std": 6.938893903907228e-18
+    },
+    "G2_medium__LOCO_Brown_Spot": {
+      "auroc": 0.3414126333967088,
+      "auroc_std": 0.0,
+      "aupr": 0.16385132509963024,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9867549668874173,
+      "fpr_at_tpr95_std": 0.0,
+      "osrc_at_05": 0.013245033112582783,
+      "osrc_at_05_std": 1.734723475976807e-18,
+      "osrc_at_10": 0.02869757174392936,
+      "osrc_at_10_std": 0.0
+    },
+    "G2_medium__LOCO_Leaf_Blast": {
+      "auroc": 0.43997147277236115,
+      "auroc_std": 0.0,
+      "aupr": 0.1986009997299769,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9875776397515528,
+      "fpr_at_tpr95_std": 0.0,
+      "osrc_at_05": 0.010351966873706004,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.020703933747412008,
+      "osrc_at_10_std": 0.0
+    },
+    "G2_medium__LOCO_Neck_Blast": {
+      "auroc": 0.7334737569060774,
+      "auroc_std": 0.0,
+      "aupr": 0.21041792343570304,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.8299999999999998,
+      "fpr_at_tpr95_std": 1.1102230246251565e-16,
+      "osrc_at_05": 0.165,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.26,
+      "osrc_at_10_std": 0.0
+    },
+    "G2_medium__LOCO_Bacterial_Blight": {
+      "auroc": 0.5667480534425299,
+      "auroc_std": 0.0,
+      "aupr": 0.1750148877918997,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9620253164556962,
+      "fpr_at_tpr95_std": 0.0,
+      "osrc_at_05": 0.0379746835443038,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.0949367088607595,
+      "osrc_at_10_std": 0.0
+    },
+    "G2_medium__LOCO_Tungro": {
+      "auroc": 0.7235103145968468,
+      "auroc_std": 0.0,
+      "aupr": 0.2555862697986279,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.8582375478927202,
+      "fpr_at_tpr95_std": 1.1102230246251565e-16,
+      "osrc_at_05": 0.1417624521072797,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.22222222222222224,
+      "osrc_at_10_std": 2.7755575615628914e-17
+    },
+    "G3_fine__LOCO_Brown_Spot": {
+      "auroc": 0.5569265625155071,
+      "auroc_std": 0.0,
+      "aupr": 0.2431724131936444,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9536423841059601,
+      "fpr_at_tpr95_std": 1.1102230246251565e-16,
+      "osrc_at_05": 0.04415011037527594,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.09713024282560706,
+      "osrc_at_10_std": 0.0
+    },
+    "G3_fine__LOCO_Leaf_Blast": {
+      "auroc": 0.5704747261508174,
+      "auroc_std": 0.0,
+      "aupr": 0.27465173285659417,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9296066252587993,
+      "fpr_at_tpr95_std": 1.1102230246251565e-16,
+      "osrc_at_05": 0.06625258799171843,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.13457556935817805,
+      "osrc_at_10_std": 0.0
+    },
+    "G3_fine__LOCO_Neck_Blast": {
+      "auroc": 0.6446629834254144,
+      "auroc_std": 0.0,
+      "aupr": 0.1462556707088853,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9,
+      "fpr_at_tpr95_std": 0.0,
+      "osrc_at_05": 0.095,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.15,
+      "osrc_at_10_std": 0.0
+    },
+    "G3_fine__LOCO_Bacterial_Blight": {
+      "auroc": 0.6673292185375039,
+      "auroc_std": 0.0,
+      "aupr": 0.2222411902644851,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 0.9208860759493671,
+      "fpr_at_tpr95_std": 0.0,
+      "osrc_at_05": 0.07911392405063292,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.17088607594936708,
+      "osrc_at_10_std": 0.0
+    },
+    "G3_fine__LOCO_Tungro": {
+      "auroc": 0.48940171614211964,
+      "auroc_std": 5.551115123125783e-17,
+      "aupr": 0.11447684975098549,
+      "aupr_std": 0.0,
+      "fpr_at_tpr95": 1.0,
+      "fpr_at_tpr95_std": 0.0,
+      "osrc_at_05": 0.0,
+      "osrc_at_05_std": 0.0,
+      "osrc_at_10": 0.0038314176245210726,
+      "osrc_at_10_std": 0.0
+    }
+  },
+  "summary": {
+    "G1_coarse": {
+      "mean_auroc": 0.49174053267422596,
+      "std_auroc": 0.13431079909964816,
+      "n": 6
+    },
+    "G2_medium": {
+      "mean_auroc": 0.5526909946772834,
+      "std_auroc": 0.14209101838689606,
+      "n": 6
+    },
+    "G3_fine": {
+      "mean_auroc": 0.5818689188676691,
+      "std_auroc": 0.059057903839247104,
+      "n": 6
+    }
+  },
+  "config": {
+    "model": "ViT-B/32",
+    "known_classes": [
+      "Brown_Spot",
+      "Leaf_Blast",
+      "Neck_Blast",
+      "Bacterial_Blight",
+      "Tungro",
+      "Healthy"
+    ],
+    "num_repeats": 5,
+    "loco_configs": [
+      "LOCO_Brown_Spot",
+      "LOCO_Leaf_Blast",
+      "LOCO_Neck_Blast",
+      "LOCO_Bacterial_Blight",
+      "LOCO_Tungro",
+      "LOCO_Healthy"
+    ]
+  }
+}

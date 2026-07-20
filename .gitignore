@@ -9,10 +9,18 @@ experiment_log.txt
 __pycache__/
 *.pyc
 *.pyo
+*.egg-info/
+.ipynb_checkpoints/
 
 # Checkpoint backups
 *.bak
 *.bak2
+*_checkpoint.json
+
+# Scratch / internal scripts
+_*.py
+_*.txt
+_*.bat
 
 # Planning documents (not for release)
 *.docx
@@ -27,8 +35,19 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 
-# Nested git repos (code_release has its own)
+# Nested git repos
 code_release/.git/
+
+# Local data (never commit the image dataset)
+data/
+图片/
+*.jpg
+*.jpeg
+
+# Environments
+.venv/
+venv/
+env/
 
 # Data (governed separately)
 数据合规声明.html

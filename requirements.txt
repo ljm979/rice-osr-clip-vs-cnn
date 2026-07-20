@@ -1,0 +1,14 @@
+# Core deep-learning stack (CPU build is sufficient; see PyTorch install docs)
+torch>=2.0
+torchvision>=0.15
+
+# CLIP backbone
+open-clip-torch>=2.20
+
+# Scientific / metrics / plotting
+numpy>=1.23
+scipy>=1.10
+scikit-learn>=1.2
+matplotlib>=3.6
+Pillow>=9.0
+tqdm>=4.64
