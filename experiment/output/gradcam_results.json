@@ -1,0 +1,26 @@
+{
+  "Bacterial_Blight": {
+    "checkpoint": "D:\\水稻数据集\\文章\\experiment\\output\\cnn_checkpoints\\cnn_Bacterial_Blight_seed42.pth",
+    "gradcam": "D:\\水稻数据集\\文章\\experiment\\output\\gradcam\\gradcam_Bacterial_Blight.png"
+  },
+  "Brown_Spot": {
+    "checkpoint": "D:\\水稻数据集\\文章\\experiment\\output\\cnn_checkpoints\\cnn_Brown_Spot_seed42.pth",
+    "gradcam": "D:\\水稻数据集\\文章\\experiment\\output\\gradcam\\gradcam_Brown_Spot.png"
+  },
+  "Leaf_Blast": {
+    "checkpoint": "D:\\水稻数据集\\文章\\experiment\\output\\cnn_checkpoints\\cnn_Leaf_Blast_seed42.pth",
+    "gradcam": "D:\\水稻数据集\\文章\\experiment\\output\\gradcam\\gradcam_Leaf_Blast.png"
+  },
+  "Neck_Blast": {
+    "checkpoint": "D:\\水稻数据集\\文章\\experiment\\output\\cnn_checkpoints\\cnn_Neck_Blast_seed42.pth",
+    "gradcam": "D:\\水稻数据集\\文章\\experiment\\output\\gradcam\\gradcam_Neck_Blast.png"
+  },
+  "Tungro": {
+    "checkpoint": "D:\\水稻数据集\\文章\\experiment\\output\\cnn_checkpoints\\cnn_Tungro_seed42.pth",
+    "gradcam": "D:\\水稻数据集\\文章\\experiment\\output\\gradcam\\gradcam_Tungro.png"
+  },
+  "Healthy": {
+    "checkpoint": "D:\\水稻数据集\\文章\\experiment\\output\\cnn_checkpoints\\cnn_Healthy_seed42.pth",
+    "gradcam": "D:\\水稻数据集\\文章\\experiment\\output\\gradcam\\gradcam_Healthy.png"
+  }
+}

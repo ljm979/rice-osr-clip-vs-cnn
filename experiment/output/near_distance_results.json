@@ -1,0 +1,179 @@
+{
+  "description": "Near-distance unknown class test: 4 Kaggle-extra rice diseases as unknowns",
+  "known_classes": [
+    "Bacterial_Blight",
+    "Brown_Spot",
+    "Leaf_Blast",
+    "Neck_Blast",
+    "Tungro",
+    "Healthy"
+  ],
+  "unknown_classes": [
+    "Leaf_Scald",
+    "Narrow_Brown_Spot",
+    "Rice_Hispa",
+    "Sheath_Blight"
+  ],
+  "timestamp": "2026-07-29T10:54:50",
+  "device": "cuda",
+  "CNN": {
+    "Leaf_Scald": {
+      "auroc": 0.8399228855721393,
+      "aupr": 0.9831761738495126,
+      "fpr_at_tpr95": 0.98,
+      "osrc_at_05": 0.7424999999999999
+    },
+    "Narrow_Brown_Spot": {
+      "auroc": 0.8901592039800994,
+      "aupr": 0.9888646172903196,
+      "fpr_at_tpr95": 0.81,
+      "osrc_at_05": 0.75
+    },
+    "Rice_Hispa": {
+      "auroc": 0.5396741293532339,
+      "aupr": 0.9249662625429187,
+      "fpr_at_tpr95": 0.995,
+      "osrc_at_05": 0.56
+    },
+    "Sheath_Blight": {
+      "auroc": 0.536179104477612,
+      "aupr": 0.9317515605943822,
+      "fpr_at_tpr95": 0.995,
+      "osrc_at_05": 0.5325
+    },
+    "ALL_POOLED": {
+      "auroc": 0.7014838308457712,
+      "aupr": 0.8485381285548969,
+      "fpr_at_tpr95": 0.945,
+      "osrc_at_05": 0.64625
+    }
+  },
+  "CLIP_Frozen": {
+    "Leaf_Scald": {
+      "auroc": 0.6098905472636815,
+      "aupr": 0.938994952963256,
+      "fpr_at_tpr95": 0.93,
+      "osrc_at_05": 0.5900000000000001
+    },
+    "Narrow_Brown_Spot": {
+      "auroc": 0.6090597014925373,
+      "aupr": 0.9357864600600503,
+      "fpr_at_tpr95": 0.91,
+      "osrc_at_05": 0.5725
+    },
+    "Rice_Hispa": {
+      "auroc": 0.5330124378109453,
+      "aupr": 0.9214188066735134,
+      "fpr_at_tpr95": 0.985,
+      "osrc_at_05": 0.5225
+    },
+    "Sheath_Blight": {
+      "auroc": 0.5532363184079602,
+      "aupr": 0.9333978214595079,
+      "fpr_at_tpr95": 0.95,
+      "osrc_at_05": 0.5375
+    },
+    "ALL_POOLED": {
+      "auroc": 0.5762997512437811,
+      "aupr": 0.7770392231207897,
+      "fpr_at_tpr95": 0.94375,
+      "osrc_at_05": 0.555625
+    }
+  },
+  "CLIP_FineTuned": {
+    "Leaf_Scald": {
+      "auroc": 0.9138905472636816,
+      "aupr": 0.9909924229347353,
+      "fpr_at_tpr95": 0.535,
+      "osrc_at_05": 0.7507462686567163
+    },
+    "Narrow_Brown_Spot": {
+      "auroc": 0.8925111940298507,
+      "aupr": 0.9887877786130321,
+      "fpr_at_tpr95": 0.71,
+      "osrc_at_05": 0.7457462686567164
+    },
+    "Rice_Hispa": {
+      "auroc": 0.8009999999999999,
+      "aupr": 0.9752910695993128,
+      "fpr_at_tpr95": 0.82,
+      "osrc_at_05": 0.7157462686567164
+    },
+    "Sheath_Blight": {
+      "auroc": 0.7720758706467663,
+      "aupr": 0.9722615130080423,
+      "fpr_at_tpr95": 0.84,
+      "osrc_at_05": 0.7107462686567164
+    },
+    "ALL_POOLED": {
+      "auroc": 0.8448694029850747,
+      "aupr": 0.9353830630688446,
+      "fpr_at_tpr95": 0.72625,
+      "osrc_at_05": 0.7307462686567163
+    }
+  },
+  "SVM": {
+    "Leaf_Scald": {
+      "auroc": 0.9982125,
+      "aupr": 0.9997418200796531,
+      "fpr_at_tpr95": 0.0,
+      "osrc_at_05": 0.75
+    },
+    "Narrow_Brown_Spot": {
+      "auroc": 0.9980499999999999,
+      "aupr": 0.9997152908445153,
+      "fpr_at_tpr95": 0.0,
+      "osrc_at_05": 0.75
+    },
+    "Rice_Hispa": {
+      "auroc": 0.9357041666666666,
+      "aupr": 0.9887540151320213,
+      "fpr_at_tpr95": 0.435,
+      "osrc_at_05": 0.7424999999999999
+    },
+    "Sheath_Blight": {
+      "auroc": 0.9426416666666668,
+      "aupr": 0.9898050977345539,
+      "fpr_at_tpr95": 0.255,
+      "osrc_at_05": 0.7475
+    },
+    "ALL_POOLED": {
+      "auroc": 0.9686520833333334,
+      "aupr": 0.9794883879195615,
+      "fpr_at_tpr95": 0.1725,
+      "osrc_at_05": 0.7475
+    }
+  },
+  "DINOv2": {
+    "Leaf_Scald": {
+      "auroc": 0.8855958333333332,
+      "aupr": 0.9805084622198148,
+      "fpr_at_tpr95": 0.76,
+      "osrc_at_05": 0.75
+    },
+    "Narrow_Brown_Spot": {
+      "auroc": 0.8772375,
+      "aupr": 0.9793850638627745,
+      "fpr_at_tpr95": 0.8,
+      "osrc_at_05": 0.75
+    },
+    "Rice_Hispa": {
+      "auroc": 0.77603125,
+      "aupr": 0.9598325573343955,
+      "fpr_at_tpr95": 0.955,
+      "osrc_at_05": 0.7375
+    },
+    "Sheath_Blight": {
+      "auroc": 0.8023250000000001,
+      "aupr": 0.9640491341736365,
+      "fpr_at_tpr95": 0.79,
+      "osrc_at_05": 0.74
+    },
+    "ALL_POOLED": {
+      "auroc": 0.8352973958333334,
+      "aupr": 0.9064840002211115,
+      "fpr_at_tpr95": 0.82625,
+      "osrc_at_05": 0.744375
+    }
+  }
+}

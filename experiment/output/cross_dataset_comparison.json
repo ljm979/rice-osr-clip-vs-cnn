@@ -1,0 +1,284 @@
+{
+  "original": {
+    "CNN": {
+      "per_class": {
+        "Bacterial_Blight": {
+          "mean": 0.9614876000000001,
+          "std": 0.01275711144029088
+        },
+        "Brown_Spot": {
+          "mean": 0.7821526000000001,
+          "std": 0.02225823762789853
+        },
+        "Leaf_Blast": {
+          "mean": 0.8438356,
+          "std": 0.0054839012846695364
+        },
+        "Neck_Blast": {
+          "mean": 0.9942504,
+          "std": 0.0023740672484156987
+        },
+        "Tungro": {
+          "mean": 0.9272047999999999,
+          "std": 0.019818288843893646
+        },
+        "Healthy": {
+          "mean": 0.891379,
+          "std": 0.018563841291607725
+        }
+      },
+      "grand_mean": 0.9000516666666666
+    },
+    "CLIP": {
+      "per_class": {
+        "Bacterial_Blight": {
+          "mean": 0.9340490000000001,
+          "std": 0.00608181609389827
+        },
+        "Brown_Spot": {
+          "mean": 0.7356168000000001,
+          "std": 0.021812471528921268
+        },
+        "Leaf_Blast": {
+          "mean": 0.792226,
+          "std": 0.0215818328577533
+        },
+        "Neck_Blast": {
+          "mean": 0.9621938,
+          "std": 0.007392576357400744
+        },
+        "Tungro": {
+          "mean": 0.9314194,
+          "std": 0.0039441982455247215
+        },
+        "Healthy": {
+          "mean": 0.8854654,
+          "std": 0.014710347932662909
+        }
+      },
+      "grand_mean": 0.8734950666666667
+    },
+    "SVM": {
+      "per_class": {
+        "Bacterial_Blight": {
+          "mean": 0.770829,
+          "std": 0.0
+        },
+        "Brown_Spot": {
+          "mean": 0.868105,
+          "std": 0.0
+        },
+        "Leaf_Blast": {
+          "mean": 0.74819,
+          "std": 0.0
+        },
+        "Neck_Blast": {
+          "mean": 0.938812,
+          "std": 0.0
+        },
+        "Tungro": {
+          "mean": 0.863447,
+          "std": 0.0
+        },
+        "Healthy": {
+          "mean": 0.646866,
+          "std": 0.0
+        }
+      },
+      "grand_mean": 0.8060415000000001
+    },
+    "DINOv2": {
+      "per_class": {
+        "Bacterial_Blight": {
+          "mean": 0.872786,
+          "std": 0.017444
+        },
+        "Brown_Spot": {
+          "mean": 0.566759,
+          "std": 0.096765
+        },
+        "Leaf_Blast": {
+          "mean": 0.678808,
+          "std": 0.031835
+        },
+        "Neck_Blast": {
+          "mean": 0.854213,
+          "std": 0.099554
+        },
+        "Tungro": {
+          "mean": 0.92834,
+          "std": 0.056098
+        },
+        "Healthy": {
+          "mean": 0.768126,
+          "std": 0.037918
+        }
+      },
+      "grand_mean": 0.778172
+    }
+  },
+  "kaggle_extra": {
+    "CNN": {
+      "per_class": {
+        "Bacterial_Blight": {
+          "mean": 0.7610316666666667,
+          "std": 0.006174388408759392
+        },
+        "Brown_Spot": {
+          "mean": 0.6322375,
+          "std": 0.012874320532232638
+        },
+        "Leaf_Blast": {
+          "mean": 0.648635,
+          "std": 0.02498687955707953
+        },
+        "Neck_Blast": {
+          "mean": 0.7560383333333333,
+          "std": 0.01097612661896516
+        },
+        "Tungro": {
+          "mean": 0.8869466666666668,
+          "std": 0.001620747427029351
+        },
+        "Healthy": {
+          "mean": 0.7663633333333334,
+          "std": 0.033661049778968874
+        }
+      },
+      "grand_mean": 0.7418754166666667
+    },
+    "CLIP": {
+      "per_class": {
+        "Bacterial_Blight": {
+          "mean": 0.706545,
+          "std": 0.0
+        },
+        "Brown_Spot": {
+          "mean": 0.458765,
+          "std": 0.0
+        },
+        "Leaf_Blast": {
+          "mean": 0.40533,
+          "std": 0.0
+        },
+        "Neck_Blast": {
+          "mean": 0.7547824999999999,
+          "std": 0.0
+        },
+        "Tungro": {
+          "mean": 0.64968,
+          "std": 0.0
+        },
+        "Healthy": {
+          "mean": 0.5211575,
+          "std": 0.0
+        }
+      },
+      "grand_mean": 0.58271
+    },
+    "SVM": {
+      "per_class": {
+        "Bacterial_Blight": {
+          "mean": 0.635985,
+          "std": 0.0
+        },
+        "Brown_Spot": {
+          "mean": 0.69533,
+          "std": 0.0
+        },
+        "Leaf_Blast": {
+          "mean": 0.77614,
+          "std": 0.0
+        },
+        "Neck_Blast": {
+          "mean": 0.978975,
+          "std": 0.0
+        },
+        "Tungro": {
+          "mean": 0.9667899999999999,
+          "std": 0.0
+        },
+        "Healthy": {
+          "mean": 0.45552,
+          "std": 0.0
+        }
+      },
+      "grand_mean": 0.7514566666666666
+    },
+    "DINOv2": {
+      "per_class": {
+        "Bacterial_Blight": {
+          "mean": 0.8568124999999999,
+          "std": 1.1102230246251565e-16
+        },
+        "Brown_Spot": {
+          "mean": 0.7275950000000003,
+          "std": 1.1102230246251565e-16
+        },
+        "Leaf_Blast": {
+          "mean": 0.8013724999999999,
+          "std": 1.1102230246251565e-16
+        },
+        "Neck_Blast": {
+          "mean": 0.86897,
+          "std": 0.0
+        },
+        "Tungro": {
+          "mean": 0.8058375,
+          "std": 0.0
+        },
+        "Healthy": {
+          "mean": 0.88102,
+          "std": 0.0
+        }
+      },
+      "grand_mean": 0.8236012500000002
+    }
+  },
+  "generalization_gap": {
+    "CNN": {
+      "per_class": {
+        "Bacterial_Blight": 0.20045593333333345,
+        "Brown_Spot": 0.14991510000000008,
+        "Leaf_Blast": 0.19520060000000006,
+        "Neck_Blast": 0.23821206666666672,
+        "Tungro": 0.04025813333333317,
+        "Healthy": 0.12501566666666664
+      },
+      "grand_mean_gap": 0.1581762499999999
+    },
+    "CLIP": {
+      "per_class": {
+        "Bacterial_Blight": 0.22750400000000015,
+        "Brown_Spot": 0.2768518000000001,
+        "Leaf_Blast": 0.38689599999999996,
+        "Neck_Blast": 0.20741130000000008,
+        "Tungro": 0.2817394,
+        "Healthy": 0.3643078999999999
+      },
+      "grand_mean_gap": 0.2907850666666667
+    },
+    "SVM": {
+      "per_class": {
+        "Bacterial_Blight": 0.13484399999999996,
+        "Brown_Spot": 0.172775,
+        "Leaf_Blast": -0.02795000000000003,
+        "Neck_Blast": -0.04016300000000006,
+        "Tungro": -0.10334299999999996,
+        "Healthy": 0.19134600000000007
+      },
+      "grand_mean_gap": 0.05458483333333353
+    },
+    "DINOv2": {
+      "per_class": {
+        "Bacterial_Blight": 0.015973500000000085,
+        "Brown_Spot": -0.1608360000000003,
+        "Leaf_Blast": -0.12256449999999997,
+        "Neck_Blast": -0.01475700000000002,
+        "Tungro": 0.12250250000000007,
+        "Healthy": -0.11289400000000005
+      },
+      "grand_mean_gap": -0.0454292500000002
+    }
+  }
+}

@@ -1,8 +1,30 @@
 % ==============================================================================
 % References for: "Open-Set Recognition of Rice Leaf Diseases:
 %   A Comparative Study of Vision-Language and Convolutional Architectures"
-% Auto-generated: 2026-07-07
+% Auto-generated: 2026-07-07 — Revised: 2026-07-20
 % ==============================================================================
+
+% ── Explainability Tools ──────────────────────────────────────────────────────
+
+@inproceedings{selvaraju2017gradcam,
+  author    = {Selvaraju, Ramprasaath R. and Cogswell, Michael and Das, Abhishek and Vedantam, Ramakrishna and Parikh, Devi and Batra, Dhruv},
+  title     = {{Grad-CAM}: Visual Explanations from Deep Networks via Gradient-Based Localization},
+  booktitle = {Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+  pages     = {618--626},
+  year      = {2017},
+  doi       = {10.1109/ICCV.2017.74},
+}
+
+@article{mcinnes2018umap,
+  author    = {McInnes, Leland and Healy, John and Saul, Nathaniel and Gro\ss{}berger, Lukas},
+  title     = {{UMAP}: Uniform Manifold Approximation and Projection},
+  journal   = {Journal of Open Source Software},
+  volume    = {3},
+  number    = {29},
+  pages     = {861},
+  year      = {2018},
+  doi       = {10.21105/joss.00861},
+}
 
 % ── OSR Methods ──────────────────────────────────────────────────────────────
 
@@ -57,6 +79,15 @@
   url       = {https://openreview.net/forum?id=Hkg4TI9xl},
 }
 
+@inproceedings{ge2017generative,
+  author    = {Ge, ZongYuan and Demyanov, Sergey and Chen, Zetao and Garnavi, Rahil},
+  title     = {Generative {OpenMax} for Multi-Class Open Set Classification},
+  booktitle = {Proceedings of the British Machine Vision Conference (BMVC)},
+  year      = {2017},
+  publisher = {BMVA Press},
+  doi       = {10.5244/C.31.42},
+}
+
 % ── Vision-Language Models ────────────────────────────────────────────────────
 
 @inproceedings{radford2021learning,
@@ -68,6 +99,7 @@
   pages     = {8748--8763},
   year      = {2021},
   publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v139/radford21a.html},
 }
 
 @inproceedings{ming2022delving,
@@ -75,6 +107,7 @@
   title     = {Delving into Out-of-Distribution Detection with Vision-Language Representations},
   booktitle = {Advances in Neural Information Processing Systems 35 (NeurIPS)},
   year      = {2022},
+  url       = {https://papers.nips.cc/paper_files/paper/2022/hash/e43a33994a28f746dcfd53eb51ed3c2d-Abstract-Conference.html},
 }
 
 @inproceedings{dosovitskiy2021image,
@@ -82,6 +115,7 @@
   title     = {An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2021},
+  url       = {https://openreview.net/forum?id=YicbFdNTTy},
 }
 
 @inproceedings{snell2017prototypical,
@@ -90,6 +124,58 @@
   booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS)},
   pages     = {4080--4090},
   year      = {2017},
+  url       = {https://papers.nips.cc/paper/6996-prototypical-networks-for-few-shot-learning},
+}
+
+@article{zhou2022learning,
+  author    = {Zhou, Kaiyang and Yang, Jingkang and Loy, Chen Change and Liu, Ziwei},
+  title     = {Learning to Prompt for Vision-Language Models},
+  journal   = {International Journal of Computer Vision},
+  volume    = {130},
+  number    = {9},
+  pages     = {2337--2348},
+  year      = {2022},
+  doi       = {10.1007/s11263-022-01653-1},
+}
+
+@inproceedings{zhou2022conditional,
+  author    = {Zhou, Kaiyang and Yang, Jingkang and Loy, Chen Change and Liu, Ziwei},
+  title     = {Conditional Prompt Learning for Vision-Language Models},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {16795--16804},
+  year      = {2022},
+  doi       = {10.1109/CVPR52688.2022.01631},
+}
+
+% ── Deep Learning Architectures ──────────────────────────────────────────────
+
+@inproceedings{he2016deep,
+  author    = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title     = {Deep Residual Learning for Image Recognition},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {770--778},
+  year      = {2016},
+  doi       = {10.1109/CVPR.2016.90},
+}
+
+@inproceedings{tan2019efficientnet,
+  author    = {Tan, Mingxing and Le, Quoc V.},
+  title     = {{EfficientNet}: Rethinking Model Scaling for Convolutional Neural Networks},
+  booktitle = {Proceedings of the 36th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {97},
+  pages     = {6105--6114},
+  year      = {2019},
+  publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v97/tan19a.html},
+}
+
+@article{oquab2024dinov2,
+  author    = {Oquab, Maxime and Darcet, Timoth{\'e}e and Moutakanni, Th{\'e}o and Vo, Huy V. and Szafraniec, Marc and Khalidov, Vasil and Fernandez, Pierre and Haziza, Daniel and Massa, Francisco and El-Nouby, Alaaeldin and Assran, Mahmoud and Ballas, Nicolas and Galuba, Wojciech and Howes, Russell and Huang, Po-Yao and Li, Shang-Wen and Misra, Ishan and Rabbat, Michael and Sharma, Vasu and Synnaeve, Gabriel and Xu, Hu and Jegou, Herv{\'e} and Mairal, Julien and Labatut, Patrick and Joulin, Armand and Bojanowski, Piotr},
+  title     = {{DINOv2}: Learning Robust Visual Features without Supervision},
+  journal   = {Transactions on Machine Learning Research},
+  year      = {2024},
+  url       = {https://openreview.net/forum?id=a68SUt6zFt},
 }
 
 % ── Plant Disease Deep Learning ──────────────────────────────────────────────
@@ -153,4 +239,154 @@
   number    = {18},
   pages     = {6109},
   doi       = {10.3390/s24186109},
+}
+
+@article{chen2020detection,
+  author    = {Chen, Junde and Zhang, Defu and Nanehkaran, Yaser A. and Li, Deleli},
+  title     = {Detection of Rice Plant Diseases Based on Deep Transfer Learning},
+  journal   = {Journal of the Science of Food and Agriculture},
+  volume    = {100},
+  number    = {7},
+  pages     = {3246--3256},
+  year      = {2020},
+  doi       = {10.1002/jsfa.10365},
+}
+
+@article{savary2019global,
+  author    = {Savary, Serge and Willocquet, Laetitia and Pethybridge, Sarah J. and Esker, Paul and McRoberts, Neil and Nelson, Andy},
+  title     = {The Global Burden of Pathogens and Pests on Major Food Crops},
+  journal   = {Nature Ecology \& Evolution},
+  volume    = {3},
+  number    = {3},
+  pages     = {430--439},
+  year      = {2019},
+  doi       = {10.1038/s41559-018-0793-y},
+}
+
+@article{sethy2020deep,
+  author    = {Sethy, Prabira Kumar and Barpanda, Nalini Kanta and Rath, Amiya Kumar and Behera, Santi Kumari},
+  title     = {Deep Feature Based Rice Leaf Disease Identification Using Support Vector Machine},
+  journal   = {Computers and Electronics in Agriculture},
+  volume    = {175},
+  pages     = {105527},
+  year      = {2020},
+  doi       = {10.1016/j.compag.2020.105527},
+}
+
+@misc{sethy2020rice,
+  author    = {Sethy, Prabira Kumar},
+  title     = {Rice Leaf Disease Image Samples},
+  howpublished = {Mendeley Data},
+  year      = {2020},
+  doi       = {10.17632/fwcj7stb8r.1},
+}
+
+@misc{kaggle_rice_leaf,
+  author    = {{Shivas86}},
+  title     = {Rice Leaf Disease Dataset (10 classes)},
+  howpublished = {Kaggle},
+  year      = {2024},
+  url       = {https://www.kaggle.com/datasets/shivas86/rice-leaf-disease-dataset},
+}
+
+@techreport{krizhevsky2009learning,
+  author    = {Krizhevsky, Alex and Hinton, Geoffrey},
+  title     = {Learning Multiple Layers of Features from Tiny Images},
+  institution = {University of Toronto},
+  year      = {2009},
+  url       = {https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf},
+}
+
+@article{meng2023known,
+  author    = {Meng, Y. and Xu, M. and Kim, H. and Yoon, S. and Jeong, Y. and Park, D. S.},
+  title     = {Known and Unknown Class Recognition on Plant Species and Diseases},
+  journal   = {Computers and Electronics in Agriculture},
+  volume    = {215},
+  pages     = {108408},
+  year      = {2023},
+  doi       = {10.1016/j.compag.2023.108408},
+}
+
+@article{dong2024impact,
+  author    = {Dong, Jiuqing and Fuentes, Alvaro and Zhou, Heng and Jeong, Yongchae and Yoon, Sook and Park, Dong Sun},
+  title     = {The Impact of Fine-Tuning Paradigms on Unknown Plant Diseases Recognition},
+  journal   = {Scientific Reports},
+  volume    = {14},
+  pages     = {17900},
+  year      = {2024},
+  doi       = {10.1038/s41598-024-66958-2},
+}
+
+@article{dong2023new,
+  author    = {Dong, Jiuqing and Fuentes, Alvaro and Yoon, Sook and Kim, Hyongsuk and Jeong, Yongchae and Park, Dong Sun},
+  title     = {A New Deep Learning-Based Dynamic Paradigm Towards Open-World Plant Disease Detection},
+  journal   = {Frontiers in Plant Science},
+  volume    = {14},
+  pages     = {1243822},
+  year      = {2023},
+  doi       = {10.3389/fpls.2023.1243822},
+}
+
+% ── Agricultural OSR (2025) ─────────────────────────────────────────────────
+
+@article{dong2025enhancing,
+  author    = {Dong, Jiuqing and Zhou, Heng and Fuentes, Alvaro and Yoon, Sook and Park, Dong Sun},
+  title     = {Enhancing Anomaly Detection in Plant Disease Recognition with Knowledge Ensemble},
+  journal   = {Frontiers in Plant Science},
+  volume    = {16},
+  pages     = {1623907},
+  year      = {2025},
+  doi       = {10.3389/fpls.2025.1623907},
+}
+
+@article{dong2025harnessing,
+  author    = {Dong, Jiuqing and Jin, Wei and Fuentes, Alvaro and Lee, Jaehwan and Jeong, Yongchae and Yoon, Sook and Park, Dong Sun},
+  title     = {Harnessing Prototype Networks for Novel Plant Species and Disease Classification in Open-World Scenarios},
+  journal   = {Engineering Applications of Artificial Intelligence},
+  volume    = {156},
+  pages     = {111016},
+  year      = {2025},
+  doi       = {10.1016/j.engappai.2025.111016},
+}
+
+% ── CEA 2024 Recent Papers (cited in manuscript) ─────────────────────────
+
+@article{rezaei2024fewshot,
+  author    = {Rezaei, Masoud and Diepeveen, Dean and Laga, Hamid and Jones, Michael G. K. and Sohel, Ferdous},
+  title     = {Plant Disease Recognition in a Low Data Scenario Using Few-Shot Learning},
+  journal   = {Computers and Electronics in Agriculture},
+  volume    = {219},
+  pages     = {108812},
+  year      = {2024},
+  doi       = {10.1016/j.compag.2024.108812},
+}
+
+@article{tunio2024advancing,
+  author    = {Tunio, Muhammad Hanif and Li, Jian ping and Zeng, Xiaoyang and Ahmed, Awais and Shah, Syed Attique and Shaikh, Hisam-Uddin and Mallah, Ghulam Ali and Yahya, Imam Abdullahi},
+  title     = {Advancing Plant Disease Classification: A Robust and Generalized Approach with Transformer-Fused Convolution and {Wasserstein} Domain Adaptation},
+  journal   = {Computers and Electronics in Agriculture},
+  volume    = {227},
+  pages     = {109574},
+  year      = {2024},
+  doi       = {10.1016/j.compag.2024.109574},
+}
+
+@article{wang2024pdtr,
+  author    = {Wang, Hanxiang and Nguyen, Tri-Hai and Nguyen, Tan N. and Dang, Minh},
+  title     = {{PD-TR}: End-to-End Plant Diseases Detection Using a Transformer},
+  journal   = {Computers and Electronics in Agriculture},
+  volume    = {224},
+  pages     = {109123},
+  year      = {2024},
+  doi       = {10.1016/j.compag.2024.109123},
+}
+
+@article{pan2024outlier,
+  author    = {Pan, Yining and Ye, Wei and Xie, Dejin and Wang, Jiaoyu and Wang, Hongkai and Qiu, Haiping},
+  title     = {Outlier Classification for Microbiological Open Set Recognition},
+  journal   = {Computers and Electronics in Agriculture},
+  volume    = {224},
+  pages     = {109104},
+  year      = {2024},
+  doi       = {10.1016/j.compag.2024.109104},
 }

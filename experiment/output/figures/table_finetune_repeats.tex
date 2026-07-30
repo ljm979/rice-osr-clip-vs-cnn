@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Frozen vs Fine-tuned CLIP (ViT-B/32) OSR performance. Fine-tuned values are mean$\pm$std across 3 independent repeats.}
+\label{tab:finetune_repeats}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{G1 (Coarse)} & \multicolumn{2}{c}{G2 (Medium)} & \multicolumn{2}{c}{G3 (Fine)} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Held-out & Frozen & FT (mean$\pm$std) & Frozen & FT (mean$\pm$std) & Frozen & FT (mean$\pm$std) \\
+\midrule
+Brown Spot & 0.364 & $0.846_{\pm0.008}$ & 0.341 & $0.724_{\pm0.018}$ & 0.557 & $0.825_{\pm0.005}$ \\
+Leaf Blast & 0.426 & $0.794_{\pm0.001}$ & 0.440 & $0.805_{\pm0.017}$ & 0.570 & $0.794_{\pm0.019}$ \\
+Neck Blast & 0.608 & $0.933_{\pm0.008}$ & 0.733 & $0.959_{\pm0.015}$ & 0.645 & $0.948_{\pm0.013}$ \\
+Bacterial Blight & 0.707 & $0.908_{\pm0.087}$ & 0.567 & $0.856_{\pm0.075}$ & 0.667 & $0.764_{\pm0.147}$ \\
+Tungro & 0.518 & $0.947_{\pm0.091}$ & 0.724 & $0.977_{\pm0.040}$ & 0.489 & $0.960_{\pm0.069}$ \\
+Healthy & 0.327 & $0.787_{\pm0.019}$ & 0.511 & $0.927_{\pm0.031}$ & 0.562 & $0.871_{\pm0.033}$ \\
+\midrule
+\textbf{Mean} & \textbf{0.492} & \textbf{$0.869_{\pm0.070}$} & \textbf{0.553} & \textbf{$0.875_{\pm0.098}$} & \textbf{0.582} & \textbf{$0.860_{\pm0.081}$} \\
+$\Delta$ (FT $-$ Frozen) & \multicolumn{2}{c}{\textbf{+0.378$\pm$0.104}} & \multicolumn{2}{c}{\textbf{+0.322$\pm$0.077}} & \multicolumn{2}{c}{\textbf{+0.278$\pm$0.122}} \\
+\bottomrule
+\end{tabular}
+\end{table}

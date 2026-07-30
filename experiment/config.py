@@ -22,7 +22,6 @@ CLASS_MERGE_MAP = {
     "Blast":        "Leaf_Blast",       # Mendeley "Blast" 即叶瘟 → 合并
     "Neck_Blast":   "Neck_Blast",
     "Bacterialblight": "Bacterial_Blight",
-    "Bacterialblight": "Bacterial_Blight",
     "Tungro":       "Tungro",
     "Healthy":      "Healthy",
 }

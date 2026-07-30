@@ -1,0 +1,120 @@
+{
+  "dataset": "Kaggle-extra 10-class rice diseases",
+  "protocol": "LOCO (6 overlapping classes only)",
+  "methods": {
+    "CNN_ResNet50_Proto": {},
+    "CLIP_ViT-B32_G2": {},
+    "SVM_RBF_Handcrafted": {},
+    "DINOv2_ViT-B14": {}
+  },
+  "cnn_seed_detail": {
+    "CNN__LOCO_Bacterial_Blight__seed42": {
+      "seed": 42,
+      "unknown": "Bacterial_Blight",
+      "best_epoch": 3,
+      "best_auroc": 0.75337
+    },
+    "CNN__LOCO_Bacterial_Blight__seed142": {
+      "seed": 142,
+      "unknown": "Bacterial_Blight",
+      "best_epoch": 1,
+      "best_auroc": 0.76849
+    },
+    "CNN__LOCO_Bacterial_Blight__seed242": {
+      "seed": 242,
+      "unknown": "Bacterial_Blight",
+      "best_epoch": 2,
+      "best_auroc": 0.761235
+    },
+    "CNN__LOCO_Brown_Spot__seed42": {
+      "seed": 42,
+      "unknown": "Brown_Spot",
+      "best_epoch": 3,
+      "best_auroc": 0.6268624999999999
+    },
+    "CNN__LOCO_Brown_Spot__seed142": {
+      "seed": 142,
+      "unknown": "Brown_Spot",
+      "best_epoch": 3,
+      "best_auroc": 0.64999
+    },
+    "CNN__LOCO_Brown_Spot__seed242": {
+      "seed": 242,
+      "unknown": "Brown_Spot",
+      "best_epoch": 2,
+      "best_auroc": 0.61986
+    },
+    "CNN__LOCO_Leaf_Blast__seed42": {
+      "seed": 42,
+      "unknown": "Leaf_Blast",
+      "best_epoch": 2,
+      "best_auroc": 0.68397
+    },
+    "CNN__LOCO_Leaf_Blast__seed142": {
+      "seed": 142,
+      "unknown": "Leaf_Blast",
+      "best_epoch": 1,
+      "best_auroc": 0.63066
+    },
+    "CNN__LOCO_Leaf_Blast__seed242": {
+      "seed": 242,
+      "unknown": "Leaf_Blast",
+      "best_epoch": 3,
+      "best_auroc": 0.631275
+    },
+    "CNN__LOCO_Neck_Blast__seed42": {
+      "seed": 42,
+      "unknown": "Neck_Blast",
+      "best_epoch": 3,
+      "best_auroc": 0.768185
+    },
+    "CNN__LOCO_Neck_Blast__seed142": {
+      "seed": 142,
+      "unknown": "Neck_Blast",
+      "best_epoch": 3,
+      "best_auroc": 0.758335
+    },
+    "CNN__LOCO_Neck_Blast__seed242": {
+      "seed": 242,
+      "unknown": "Neck_Blast",
+      "best_epoch": 3,
+      "best_auroc": 0.741595
+    },
+    "CNN__LOCO_Tungro__seed42": {
+      "seed": 42,
+      "unknown": "Tungro",
+      "best_epoch": 2,
+      "best_auroc": 0.88893
+    },
+    "CNN__LOCO_Tungro__seed142": {
+      "seed": 142,
+      "unknown": "Tungro",
+      "best_epoch": 3,
+      "best_auroc": 0.8869500000000001
+    },
+    "CNN__LOCO_Tungro__seed242": {
+      "seed": 242,
+      "unknown": "Tungro",
+      "best_epoch": 2,
+      "best_auroc": 0.88496
+    },
+    "CNN__LOCO_Healthy__seed42": {
+      "seed": 42,
+      "unknown": "Healthy",
+      "best_epoch": 3,
+      "best_auroc": 0.7499950000000001
+    },
+    "CNN__LOCO_Healthy__seed142": {
+      "seed": 142,
+      "unknown": "Healthy",
+      "best_epoch": 3,
+      "best_auroc": 0.81326
+    },
+    "CNN__LOCO_Healthy__seed242": {
+      "seed": 242,
+      "unknown": "Healthy",
+      "best_epoch": 3,
+      "best_auroc": 0.735835
+    }
+  }
+}

@@ -1,0 +1,1076 @@
+{
+  "CNN__LOCO_Bacterial_Blight__seed42": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Bacterial_Blight",
+    "seed": 42,
+    "best_epoch": 3,
+    "best_auroc": 0.75337,
+    "best_aupr": 0.2629505024422807,
+    "best_fpr_at_tpr95": 1.0,
+    "best_osrc_at_05": 0.0,
+    "best_osrc_at_10": 0.0,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.2106139666933957,
+        "train_acc": 0.616891064871481,
+        "auroc": 0.72862,
+        "aupr": 0.2464446882453841,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.572095308740107,
+        "train_acc": 0.8229294165646674,
+        "auroc": 0.7381349999999999,
+        "aupr": 0.2522044686667989,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.005
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.34915557067791136,
+        "train_acc": 0.8984088127294981,
+        "auroc": 0.75337,
+        "aupr": 0.2629505024422807,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      }
+    ]
+  },
+  "CNN__LOCO_Bacterial_Blight__seed142": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Bacterial_Blight",
+    "seed": 142,
+    "best_epoch": 1,
+    "best_auroc": 0.76849,
+    "best_aupr": 0.27692750958901463,
+    "best_fpr_at_tpr95": 0.98,
+    "best_osrc_at_05": 0.02,
+    "best_osrc_at_10": 0.11,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.2029427858286126,
+        "train_acc": 0.6156670746634026,
+        "auroc": 0.76849,
+        "aupr": 0.27692750958901463,
+        "fpr_at_tpr95": 0.98,
+        "osrc_at_05": 0.02,
+        "osrc_at_10": 0.11
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.6103516218614597,
+        "train_acc": 0.8123215014279885,
+        "auroc": 0.745455,
+        "aupr": 0.256000649297603,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.005
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3540334754704408,
+        "train_acc": 0.8849449204406364,
+        "auroc": 0.75959,
+        "aupr": 0.26713767987845266,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.03
+      }
+    ]
+  },
+  "CNN__LOCO_Bacterial_Blight__seed242": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Bacterial_Blight",
+    "seed": 242,
+    "best_epoch": 2,
+    "best_auroc": 0.761235,
+    "best_aupr": 0.26854117814199496,
+    "best_fpr_at_tpr95": 0.995,
+    "best_osrc_at_05": 0.005,
+    "best_osrc_at_10": 0.005,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.243913568875489,
+        "train_acc": 0.5581395348837209,
+        "auroc": 0.751485,
+        "aupr": 0.2594170317985642,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.02
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.6138318300624129,
+        "train_acc": 0.8082415340677275,
+        "auroc": 0.761235,
+        "aupr": 0.26854117814199496,
+        "fpr_at_tpr95": 0.995,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.005
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3549123047347557,
+        "train_acc": 0.9012647898816809,
+        "auroc": 0.758575,
+        "aupr": 0.26582282211272135,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.01
+      }
+    ]
+  },
+  "CNN__LOCO_Brown_Spot__seed42": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Brown_Spot",
+    "seed": 42,
+    "best_epoch": 3,
+    "best_auroc": 0.6268624999999999,
+    "best_aupr": 0.19879642089119956,
+    "best_fpr_at_tpr95": 1.0,
+    "best_osrc_at_05": 0.0,
+    "best_osrc_at_10": 0.0,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.133861806103292,
+        "train_acc": 0.6525508502834279,
+        "auroc": 0.5971599999999999,
+        "aupr": 0.1812742374013099,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.015
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4032432911430013,
+        "train_acc": 0.8879626542180727,
+        "auroc": 0.625715,
+        "aupr": 0.19392276721700383,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.21615211394276668,
+        "train_acc": 0.9469823274424808,
+        "auroc": 0.6268624999999999,
+        "aupr": 0.19879642089119956,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      }
+    ]
+  },
+  "CNN__LOCO_Brown_Spot__seed142": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Brown_Spot",
+    "seed": 142,
+    "best_epoch": 3,
+    "best_auroc": 0.64999,
+    "best_aupr": 0.2049876371019976,
+    "best_fpr_at_tpr95": 1.0,
+    "best_osrc_at_05": 0.0,
+    "best_osrc_at_10": 0.0,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.1423157230839407,
+        "train_acc": 0.6382127375791931,
+        "auroc": 0.6325399999999999,
+        "aupr": 0.19726869037144798,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.43464932845866294,
+        "train_acc": 0.8772924308102701,
+        "auroc": 0.6412500000000001,
+        "aupr": 0.1986779060580185,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.23762231092948483,
+        "train_acc": 0.9423141047015672,
+        "auroc": 0.64999,
+        "aupr": 0.2049876371019976,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      }
+    ]
+  },
+  "CNN__LOCO_Brown_Spot__seed242": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Brown_Spot",
+    "seed": 242,
+    "best_epoch": 2,
+    "best_auroc": 0.61986,
+    "best_aupr": 0.1992552011268432,
+    "best_fpr_at_tpr95": 1.0,
+    "best_osrc_at_05": 0.0,
+    "best_osrc_at_10": 0.0,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.1291091308747978,
+        "train_acc": 0.6505501833944648,
+        "auroc": 0.614715,
+        "aupr": 0.1899142899923514,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4179337523112439,
+        "train_acc": 0.8822940980326776,
+        "auroc": 0.61986,
+        "aupr": 0.1992552011268432,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.22305365502970959,
+        "train_acc": 0.946648882960987,
+        "auroc": 0.60993,
+        "aupr": 0.19114166909587277,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      }
+    ]
+  },
+  "CNN__LOCO_Leaf_Blast__seed42": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Leaf_Blast",
+    "seed": 42,
+    "best_epoch": 2,
+    "best_auroc": 0.68397,
+    "best_aupr": 0.22284563181159717,
+    "best_fpr_at_tpr95": 1.0,
+    "best_osrc_at_05": 0.0,
+    "best_osrc_at_10": 0.0,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.1110457238011515,
+        "train_acc": 0.6898417985012489,
+        "auroc": 0.64407,
+        "aupr": 0.20250188278642484,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.45252922870882545,
+        "train_acc": 0.8792672772689425,
+        "auroc": 0.68397,
+        "aupr": 0.22284563181159717,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.24227289808797747,
+        "train_acc": 0.9446294754371357,
+        "auroc": 0.654275,
+        "aupr": 0.22441889049076125,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      }
+    ]
+  },
+  "CNN__LOCO_Leaf_Blast__seed142": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Leaf_Blast",
+    "seed": 142,
+    "best_epoch": 1,
+    "best_auroc": 0.63066,
+    "best_aupr": 0.19787823266689444,
+    "best_fpr_at_tpr95": 1.0,
+    "best_osrc_at_05": 0.0,
+    "best_osrc_at_10": 0.01,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.147206236430747,
+        "train_acc": 0.6294754371357202,
+        "auroc": 0.63066,
+        "aupr": 0.19787823266689444,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.01
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4855373989384339,
+        "train_acc": 0.8734388009991674,
+        "auroc": 0.59183,
+        "aupr": 0.19185728802364077,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.24462410797683723,
+        "train_acc": 0.9446294754371357,
+        "auroc": 0.608155,
+        "aupr": 0.19872052075032023,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      }
+    ]
+  },
+  "CNN__LOCO_Leaf_Blast__seed242": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Leaf_Blast",
+    "seed": 242,
+    "best_epoch": 3,
+    "best_auroc": 0.631275,
+    "best_aupr": 0.21130203058187244,
+    "best_fpr_at_tpr95": 1.0,
+    "best_osrc_at_05": 0.0,
+    "best_osrc_at_10": 0.0,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.1119638843947306,
+        "train_acc": 0.6715237302248127,
+        "auroc": 0.6015900000000001,
+        "aupr": 0.18621139594266378,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.47637285119066825,
+        "train_acc": 0.8676103247293921,
+        "auroc": 0.6190699999999999,
+        "aupr": 0.19699497780971686,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.24965665327054723,
+        "train_acc": 0.9421315570358035,
+        "auroc": 0.631275,
+        "aupr": 0.21130203058187244,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.0
+      }
+    ]
+  },
+  "CNN__LOCO_Neck_Blast__seed42": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Neck_Blast",
+    "seed": 42,
+    "best_epoch": 3,
+    "best_auroc": 0.768185,
+    "best_aupr": 0.2857626388325726,
+    "best_fpr_at_tpr95": 0.945,
+    "best_osrc_at_05": 0.055,
+    "best_osrc_at_10": 0.145,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.1852579843686382,
+        "train_acc": 0.6265664160401002,
+        "auroc": 0.75363,
+        "aupr": 0.26243935626087816,
+        "fpr_at_tpr95": 0.985,
+        "osrc_at_05": 0.015,
+        "osrc_at_10": 0.08
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5593836823864475,
+        "train_acc": 0.8220551378446115,
+        "auroc": 0.7539450000000001,
+        "aupr": 0.26238491769534833,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.015
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.33739468123999883,
+        "train_acc": 0.8979591836734694,
+        "auroc": 0.768185,
+        "aupr": 0.2857626388325726,
+        "fpr_at_tpr95": 0.945,
+        "osrc_at_05": 0.055,
+        "osrc_at_10": 0.145
+      }
+    ]
+  },
+  "CNN__LOCO_Neck_Blast__seed142": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Neck_Blast",
+    "seed": 142,
+    "best_epoch": 3,
+    "best_auroc": 0.758335,
+    "best_aupr": 0.26522909255388505,
+    "best_fpr_at_tpr95": 1.0,
+    "best_osrc_at_05": 0.0,
+    "best_osrc_at_10": 0.025,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.215781192945145,
+        "train_acc": 0.5803795202291443,
+        "auroc": 0.700135,
+        "aupr": 0.22844321360719372,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.04
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.6054831356012902,
+        "train_acc": 0.8102398854278553,
+        "auroc": 0.751815,
+        "aupr": 0.27043619364222293,
+        "fpr_at_tpr95": 0.99,
+        "osrc_at_05": 0.01,
+        "osrc_at_10": 0.125
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3655925749574688,
+        "train_acc": 0.8922305764411027,
+        "auroc": 0.758335,
+        "aupr": 0.26522909255388505,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.025
+      }
+    ]
+  },
+  "CNN__LOCO_Neck_Blast__seed242": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Neck_Blast",
+    "seed": 242,
+    "best_epoch": 3,
+    "best_auroc": 0.741595,
+    "best_aupr": 0.25557212339259827,
+    "best_fpr_at_tpr95": 0.985,
+    "best_osrc_at_05": 0.015,
+    "best_osrc_at_10": 0.065,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.2050339733875657,
+        "train_acc": 0.6036519871106337,
+        "auroc": 0.7172149999999999,
+        "aupr": 0.24395609777292224,
+        "fpr_at_tpr95": 0.995,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.06
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.6171459241383741,
+        "train_acc": 0.8002148227712137,
+        "auroc": 0.696245,
+        "aupr": 0.23119629983892628,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.015
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.356363643885107,
+        "train_acc": 0.899391335481561,
+        "auroc": 0.741595,
+        "aupr": 0.25557212339259827,
+        "fpr_at_tpr95": 0.985,
+        "osrc_at_05": 0.015,
+        "osrc_at_10": 0.065
+      }
+    ]
+  },
+  "CNN__LOCO_Tungro__seed42": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Tungro",
+    "seed": 42,
+    "best_epoch": 2,
+    "best_auroc": 0.88893,
+    "best_aupr": 0.48826062818507104,
+    "best_fpr_at_tpr95": 0.75,
+    "best_osrc_at_05": 0.005,
+    "best_osrc_at_10": 0.575,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.1320577224256376,
+        "train_acc": 0.6552072800808898,
+        "auroc": 0.873925,
+        "aupr": 0.4742068321346768,
+        "fpr_at_tpr95": 0.75,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.61
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5068094694819321,
+        "train_acc": 0.8405797101449275,
+        "auroc": 0.88893,
+        "aupr": 0.48826062818507104,
+        "fpr_at_tpr95": 0.75,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.575
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.30935969852466033,
+        "train_acc": 0.9059656218402427,
+        "auroc": 0.88554,
+        "aupr": 0.48444286720075613,
+        "fpr_at_tpr95": 0.75,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.6
+      }
+    ]
+  },
+  "CNN__LOCO_Tungro__seed142": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Tungro",
+    "seed": 142,
+    "best_epoch": 3,
+    "best_auroc": 0.8869500000000001,
+    "best_aupr": 0.4846704368896141,
+    "best_fpr_at_tpr95": 0.75,
+    "best_osrc_at_05": 0.005,
+    "best_osrc_at_10": 0.595,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.155304277087849,
+        "train_acc": 0.6518368722615436,
+        "auroc": 0.882405,
+        "aupr": 0.4804016329439383,
+        "fpr_at_tpr95": 0.75,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.61
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.507226230371348,
+        "train_acc": 0.8432760364004045,
+        "auroc": 0.885885,
+        "aupr": 0.4853043566420868,
+        "fpr_at_tpr95": 0.75,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.715
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.32420712687454323,
+        "train_acc": 0.8998988877654196,
+        "auroc": 0.8869500000000001,
+        "aupr": 0.4846704368896141,
+        "fpr_at_tpr95": 0.75,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.595
+      }
+    ]
+  },
+  "CNN__LOCO_Tungro__seed242": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Tungro",
+    "seed": 242,
+    "best_epoch": 2,
+    "best_auroc": 0.88496,
+    "best_aupr": 0.4829343287349685,
+    "best_fpr_at_tpr95": 0.75,
+    "best_osrc_at_05": 0.005,
+    "best_osrc_at_10": 0.6,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.1596253868864166,
+        "train_acc": 0.6461071789686552,
+        "auroc": 0.8811149999999999,
+        "aupr": 0.47857614407064114,
+        "fpr_at_tpr95": 0.75,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.55
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5264023884020954,
+        "train_acc": 0.8328277721604315,
+        "auroc": 0.88496,
+        "aupr": 0.4829343287349685,
+        "fpr_at_tpr95": 0.75,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.6
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3295605589554372,
+        "train_acc": 0.9029322548028311,
+        "auroc": 0.881565,
+        "aupr": 0.47840281020774317,
+        "fpr_at_tpr95": 0.755,
+        "osrc_at_05": 0.14,
+        "osrc_at_10": 0.535
+      }
+    ]
+  },
+  "CNN__LOCO_Healthy__seed42": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Healthy",
+    "seed": 42,
+    "best_epoch": 3,
+    "best_auroc": 0.7499950000000001,
+    "best_aupr": 0.26269949054315145,
+    "best_fpr_at_tpr95": 0.99,
+    "best_osrc_at_05": 0.01,
+    "best_osrc_at_10": 0.03,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.184553253540841,
+        "train_acc": 0.6411222780569514,
+        "auroc": 0.5384800000000001,
+        "aupr": 0.16417379370851126,
+        "fpr_at_tpr95": 0.995,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.03
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5649233302803495,
+        "train_acc": 0.8283082077051926,
+        "auroc": 0.6872550000000001,
+        "aupr": 0.22317389519286182,
+        "fpr_at_tpr95": 0.995,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.03
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.35831196333470455,
+        "train_acc": 0.8919597989949749,
+        "auroc": 0.7499950000000001,
+        "aupr": 0.26269949054315145,
+        "fpr_at_tpr95": 0.99,
+        "osrc_at_05": 0.01,
+        "osrc_at_10": 0.03
+      }
+    ]
+  },
+  "CNN__LOCO_Healthy__seed142": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Healthy",
+    "seed": 142,
+    "best_epoch": 3,
+    "best_auroc": 0.81326,
+    "best_aupr": 0.3171831151492716,
+    "best_fpr_at_tpr95": 0.99,
+    "best_osrc_at_05": 0.005,
+    "best_osrc_at_10": 0.025,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.20909697521272,
+        "train_acc": 0.6256281407035176,
+        "auroc": 0.668495,
+        "aupr": 0.21844684388266608,
+        "fpr_at_tpr95": 0.995,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.015
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5836245457219019,
+        "train_acc": 0.8241206030150754,
+        "auroc": 0.69763,
+        "aupr": 0.2321383600756428,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.005
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3648071348436264,
+        "train_acc": 0.8911222780569514,
+        "auroc": 0.81326,
+        "aupr": 0.3171831151492716,
+        "fpr_at_tpr95": 0.99,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.025
+      }
+    ]
+  },
+  "CNN__LOCO_Healthy__seed242": {
+    "config": "cnn_resnet50_proto",
+    "unknown_class": "Healthy",
+    "seed": 242,
+    "best_epoch": 3,
+    "best_auroc": 0.735835,
+    "best_aupr": 0.24954700392760332,
+    "best_fpr_at_tpr95": 1.0,
+    "best_osrc_at_05": 0.0,
+    "best_osrc_at_10": 0.025,
+    "epoch_results": [
+      {
+        "epoch": 1,
+        "train_loss": 1.2025309888961127,
+        "train_acc": 0.6490787269681743,
+        "auroc": 0.580255,
+        "aupr": 0.17650505949250317,
+        "fpr_at_tpr95": 0.995,
+        "osrc_at_05": 0.005,
+        "osrc_at_10": 0.025
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5876114192470234,
+        "train_acc": 0.8245393634840871,
+        "auroc": 0.6411650000000001,
+        "aupr": 0.19902358575002324,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.01
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.365885620805711,
+        "train_acc": 0.8944723618090452,
+        "auroc": 0.735835,
+        "aupr": 0.24954700392760332,
+        "fpr_at_tpr95": 1.0,
+        "osrc_at_05": 0.0,
+        "osrc_at_10": 0.025
+      }
+    ]
+  },
+  "CLIP__LOCO_Bacterial_Blight": {
+    "config": "clip_vitb32_g2_frozen",
+    "unknown_class": "Bacterial_Blight",
+    "elapsed_seconds": 41,
+    "auroc": 0.706545,
+    "aupr": 0.30463880993416437,
+    "fpr_at_tpr95": 0.865,
+    "osrc_at_05": 0.135,
+    "osrc_at_10": 0.255
+  },
+  "CLIP__LOCO_Brown_Spot": {
+    "config": "clip_vitb32_g2_frozen",
+    "unknown_class": "Brown_Spot",
+    "elapsed_seconds": 42,
+    "auroc": 0.458765,
+    "aupr": 0.14071069009207837,
+    "fpr_at_tpr95": 0.985,
+    "osrc_at_05": 0.015,
+    "osrc_at_10": 0.03
+  },
+  "CLIP__LOCO_Leaf_Blast": {
+    "config": "clip_vitb32_g2_frozen",
+    "unknown_class": "Leaf_Blast",
+    "elapsed_seconds": 41,
+    "auroc": 0.40533,
+    "aupr": 0.1289742530989425,
+    "fpr_at_tpr95": 1.0,
+    "osrc_at_05": 0.0,
+    "osrc_at_10": 0.005
+  },
+  "CLIP__LOCO_Neck_Blast": {
+    "config": "clip_vitb32_g2_frozen",
+    "unknown_class": "Neck_Blast",
+    "elapsed_seconds": 41,
+    "auroc": 0.7547824999999999,
+    "aupr": 0.31036775776993375,
+    "fpr_at_tpr95": 0.865,
+    "osrc_at_05": 0.135,
+    "osrc_at_10": 0.255
+  },
+  "CLIP__LOCO_Tungro": {
+    "config": "clip_vitb32_g2_frozen",
+    "unknown_class": "Tungro",
+    "elapsed_seconds": 43,
+    "auroc": 0.64968,
+    "aupr": 0.21786395248751267,
+    "fpr_at_tpr95": 0.96,
+    "osrc_at_05": 0.04,
+    "osrc_at_10": 0.135
+  },
+  "CLIP__LOCO_Healthy": {
+    "config": "clip_vitb32_g2_frozen",
+    "unknown_class": "Healthy",
+    "elapsed_seconds": 42,
+    "auroc": 0.5211575,
+    "aupr": 0.1552632502951169,
+    "fpr_at_tpr95": 1.0,
+    "osrc_at_05": 0.0,
+    "osrc_at_10": 0.005
+  },
+  "SVM__LOCO_Bacterial_Blight": {
+    "config": "svm_rbf_handcrafted",
+    "unknown_class": "Bacterial_Blight",
+    "elapsed_seconds": 130,
+    "auroc": 0.635985,
+    "aupr": 0.1969414276527536,
+    "fpr_at_tpr95": 0.975,
+    "osrc_at_05": 0.02,
+    "osrc_at_10": 0.04
+  },
+  "SVM__LOCO_Brown_Spot": {
+    "config": "svm_rbf_handcrafted",
+    "unknown_class": "Brown_Spot",
+    "elapsed_seconds": 152,
+    "auroc": 0.69533,
+    "aupr": 0.23501373277374235,
+    "fpr_at_tpr95": 0.985,
+    "osrc_at_05": 0.015,
+    "osrc_at_10": 0.1
+  },
+  "SVM__LOCO_Leaf_Blast": {
+    "config": "svm_rbf_handcrafted",
+    "unknown_class": "Leaf_Blast",
+    "elapsed_seconds": 125,
+    "auroc": 0.77614,
+    "aupr": 0.3507124159229615,
+    "fpr_at_tpr95": 0.885,
+    "osrc_at_05": 0.115,
+    "osrc_at_10": 0.275
+  },
+  "SVM__LOCO_Neck_Blast": {
+    "config": "svm_rbf_handcrafted",
+    "unknown_class": "Neck_Blast",
+    "elapsed_seconds": 123,
+    "auroc": 0.978975,
+    "aupr": 0.8961700210297888,
+    "fpr_at_tpr95": 0.15,
+    "osrc_at_05": 0.85,
+    "osrc_at_10": 0.945
+  },
+  "SVM__LOCO_Tungro": {
+    "config": "svm_rbf_handcrafted",
+    "unknown_class": "Tungro",
+    "elapsed_seconds": 151,
+    "auroc": 0.9667899999999999,
+    "aupr": 0.8429523784135615,
+    "fpr_at_tpr95": 0.3,
+    "osrc_at_05": 0.7,
+    "osrc_at_10": 0.935
+  },
+  "SVM__LOCO_Healthy": {
+    "config": "svm_rbf_handcrafted",
+    "unknown_class": "Healthy",
+    "elapsed_seconds": 125,
+    "auroc": 0.45552,
+    "aupr": 0.14837463293678113,
+    "fpr_at_tpr95": 0.98,
+    "osrc_at_05": 0.02,
+    "osrc_at_10": 0.055
+  },
+  "DINO__LOCO_Bacterial_Blight__seed42": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Bacterial_Blight",
+    "seed": 42,
+    "auroc": 0.8568125,
+    "aupr": 0.490150341814702,
+    "fpr_at_tpr95": 0.75,
+    "osrc_at_05": 0.235,
+    "osrc_at_10": 0.445
+  },
+  "DINO__LOCO_Bacterial_Blight__seed142": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Bacterial_Blight",
+    "seed": 142,
+    "auroc": 0.8568125,
+    "aupr": 0.490150341814702,
+    "fpr_at_tpr95": 0.75,
+    "osrc_at_05": 0.235,
+    "osrc_at_10": 0.445
+  },
+  "DINO__LOCO_Bacterial_Blight__seed242": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Bacterial_Blight",
+    "seed": 242,
+    "auroc": 0.8568125,
+    "aupr": 0.490150341814702,
+    "fpr_at_tpr95": 0.75,
+    "osrc_at_05": 0.235,
+    "osrc_at_10": 0.445
+  },
+  "DINO__LOCO_Brown_Spot__seed42": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Brown_Spot",
+    "seed": 42,
+    "auroc": 0.7275950000000002,
+    "aupr": 0.3136209670534606,
+    "fpr_at_tpr95": 0.86,
+    "osrc_at_05": 0.14,
+    "osrc_at_10": 0.27
+  },
+  "DINO__LOCO_Brown_Spot__seed142": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Brown_Spot",
+    "seed": 142,
+    "auroc": 0.7275950000000002,
+    "aupr": 0.3136209670534606,
+    "fpr_at_tpr95": 0.86,
+    "osrc_at_05": 0.14,
+    "osrc_at_10": 0.27
+  },
+  "DINO__LOCO_Brown_Spot__seed242": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Brown_Spot",
+    "seed": 242,
+    "auroc": 0.7275950000000002,
+    "aupr": 0.3136209670534606,
+    "fpr_at_tpr95": 0.86,
+    "osrc_at_05": 0.14,
+    "osrc_at_10": 0.27
+  },
+  "DINO__LOCO_Leaf_Blast__seed42": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Leaf_Blast",
+    "seed": 42,
+    "auroc": 0.8013725,
+    "aupr": 0.5332701774588468,
+    "fpr_at_tpr95": 0.65,
+    "osrc_at_05": 0.35,
+    "osrc_at_10": 0.49
+  },
+  "DINO__LOCO_Leaf_Blast__seed142": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Leaf_Blast",
+    "seed": 142,
+    "auroc": 0.8013725,
+    "aupr": 0.5332701774588468,
+    "fpr_at_tpr95": 0.65,
+    "osrc_at_05": 0.35,
+    "osrc_at_10": 0.49
+  },
+  "DINO__LOCO_Leaf_Blast__seed242": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Leaf_Blast",
+    "seed": 242,
+    "auroc": 0.8013725,
+    "aupr": 0.5332701774588468,
+    "fpr_at_tpr95": 0.65,
+    "osrc_at_05": 0.35,
+    "osrc_at_10": 0.49
+  },
+  "DINO__LOCO_Neck_Blast__seed42": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Neck_Blast",
+    "seed": 42,
+    "auroc": 0.86897,
+    "aupr": 0.5247306713839912,
+    "fpr_at_tpr95": 0.72,
+    "osrc_at_05": 0.28,
+    "osrc_at_10": 0.485
+  },
+  "DINO__LOCO_Neck_Blast__seed142": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Neck_Blast",
+    "seed": 142,
+    "auroc": 0.86897,
+    "aupr": 0.5247306713839912,
+    "fpr_at_tpr95": 0.72,
+    "osrc_at_05": 0.28,
+    "osrc_at_10": 0.485
+  },
+  "DINO__LOCO_Neck_Blast__seed242": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Neck_Blast",
+    "seed": 242,
+    "auroc": 0.86897,
+    "aupr": 0.5247306713839912,
+    "fpr_at_tpr95": 0.72,
+    "osrc_at_05": 0.28,
+    "osrc_at_10": 0.485
+  },
+  "DINO__LOCO_Tungro__seed42": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Tungro",
+    "seed": 42,
+    "auroc": 0.8058375,
+    "aupr": 0.38824624262135654,
+    "fpr_at_tpr95": 0.855,
+    "osrc_at_05": 0.14,
+    "osrc_at_10": 0.28
+  },
+  "DINO__LOCO_Tungro__seed142": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Tungro",
+    "seed": 142,
+    "auroc": 0.8058375,
+    "aupr": 0.38824624262135654,
+    "fpr_at_tpr95": 0.855,
+    "osrc_at_05": 0.14,
+    "osrc_at_10": 0.28
+  },
+  "DINO__LOCO_Tungro__seed242": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Tungro",
+    "seed": 242,
+    "auroc": 0.8058375,
+    "aupr": 0.38824624262135654,
+    "fpr_at_tpr95": 0.855,
+    "osrc_at_05": 0.14,
+    "osrc_at_10": 0.28
+  },
+  "DINO__LOCO_Healthy__seed42": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Healthy",
+    "seed": 42,
+    "auroc": 0.88102,
+    "aupr": 0.5546363287765264,
+    "fpr_at_tpr95": 0.64,
+    "osrc_at_05": 0.36,
+    "osrc_at_10": 0.525
+  },
+  "DINO__LOCO_Healthy__seed142": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Healthy",
+    "seed": 142,
+    "auroc": 0.88102,
+    "aupr": 0.5546363287765264,
+    "fpr_at_tpr95": 0.64,
+    "osrc_at_05": 0.36,
+    "osrc_at_10": 0.525
+  },
+  "DINO__LOCO_Healthy__seed242": {
+    "config": "dinov2_vitb14_frozen",
+    "unknown_class": "Healthy",
+    "seed": 242,
+    "auroc": 0.88102,
+    "aupr": 0.5546363287765264,
+    "fpr_at_tpr95": 0.64,
+    "osrc_at_05": 0.36,
+    "osrc_at_10": 0.525
+  }
+}

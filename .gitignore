@@ -1,53 +1,90 @@
-# Model weights & cache
+# ── Model weights & cache ──────────────────────────────────────────────────
 model_cache/
 
-# Large log files
+# ── Large log files ────────────────────────────────────────────────────────
 experiment_log.txt
 *.log
+diagnose_log.txt
 
-# Python
+# ── Python ─────────────────────────────────────────────────────────────────
 __pycache__/
 *.pyc
 *.pyo
 *.egg-info/
 .ipynb_checkpoints/
 
-# Checkpoint backups
+# ── Checkpoint backups ─────────────────────────────────────────────────────
 *.bak
 *.bak2
 *_checkpoint.json
 
-# Scratch / internal scripts
+# ── LaTeX build artifacts ──────────────────────────────────────────────────
+*.aux
+*.bbl
+*.blg
+*.out
+*.spl
+*.toc
+*.lot
+*.lof
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+
+# ── Large data directories (regenerate from scripts) ───────────────────────
+experiment/output/cnn_checkpoints/
+experiment/output/cifar_data/
+
+# ── Temp / scratch / diagnostic scripts ────────────────────────────────────
 _*.py
 _*.txt
 _*.bat
+check_*.py
+fix_*.py
+scan_*.py
+explore_*.py
+install_*.py
+smoke_test_*.py
+debug_*.py
+far_distance_test*.py
+run_svm_fix*.py
+run_svm_optimized*.py
+diagnose_*.txt
+reeval_*.txt
+generate_doc.py
 
-# Planning documents (not for release)
+# ── Scratch notes (Chinese-named temp files) ──────────────────────────────
+1、选题.txt
+2.验证方向.txt
+3.思路.txt
+
+# ── Planning documents (not for release) ───────────────────────────────────
 *.docx
 *.zip
 
-# IDE
+# ── IDE ────────────────────────────────────────────────────────────────────
 .vscode/
 .idea/
 
-# OS
+# ── OS ─────────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
 Desktop.ini
 
-# Nested git repos
+# ── Nested git repos ──────────────────────────────────────────────────────
 code_release/.git/
 
-# Local data (never commit the image dataset)
+# ── Local data (never commit the image dataset) ────────────────────────────
 data/
 图片/
 *.jpg
 *.jpeg
 
-# Environments
+# ── Environments ───────────────────────────────────────────────────────────
 .venv/
 venv/
 env/
 
-# Data (governed separately)
+# ── Data governance ────────────────────────────────────────────────────────
 数据合规声明.html

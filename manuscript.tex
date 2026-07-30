@@ -1,0 +1,951 @@
+% ===========================================================================
+%  Elsevier elsarticle template for Computers and Electronics in Agriculture
+%  Title: Open-Set Recognition of Rice Leaf Diseases — CLIP vs CNN Benchmark
+%  Author: Jiaming Li
+%  Created: 2026-07-20
+% ===========================================================================
+
+\documentclass[review,12pt]{elsarticle}
+
+% ── Packages (elsarticle already provides: graphicx, natbib, hyperref, caption, fontenc) ──
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{float}
+\usepackage{doi}
+\usepackage{xurl}
+
+% ── Journal metadata ────────────────────────────────────────────────────
+\journal{Computers and Electronics in Agriculture}
+
+\begin{document}
+\makeatletter
+\pdfstringdefDisableCommands{%
+  \def\corref#1{}%
+  \def\cnotenum{}%
+  \def\@corref{}%
+}
+\makeatother
+\setlength{\emergencystretch}{1.2em}
+
+% ══════════════════════════════════════════════════════════════════════════
+%  TITLE PAGE
+% ══════════════════════════════════════════════════════════════════════════
+
+\title{Open-Set Recognition of Rice Leaf Diseases: An Evaluation Framework Spanning Vision-Language, Convolutional, Self-Supervised, and Classical Paradigms}
+
+\author[1]{Jiaming Li\corref{cor1}}
+\ead{2524034755@xjzfu.edu.cn}
+\address[1]{Xinjiang University of Political Science and Law, Tumxuk, Xinjiang, China}
+
+\cortext[cor1]{Corresponding author. ORCID: 0009-0004-0189-2925.}
+
+\begin{abstract}
+\textbf{Background}: Deep learning has achieved remarkable success in plant disease recognition, yet most models operate under a closed-set assumption—they classify only diseases seen during training. In field deployment, models inevitably encounter novel or emerging diseases that must be rejected rather than misclassified, a capability termed open-set recognition (OSR).
+
+\textbf{Objective}: We establish a standardised open-set recognition (OSR) evaluation framework for agricultural disease diagnosis. The framework spans four methodological paradigms—supervised convolutional neural networks (ResNet-50, EfficientNet-B0), vision-language models (CLIP ViT-B/32), self-supervised foundation models (DINOv2 ViT-B/14), and classical handcrafted features with SVM—and is applied to rice leaf disease recognition across six disease classes under a leave-one-class-out (LOCO) protocol.
+
+\textbf{Methods}: Within this framework, we benchmark five configurations: (1) CLIP Frozen (G2, zero-shot), (2) CLIP Fine-tuned with three prompt granularities, (3) CNN-based OSR using MSP and Feature Prototype methods, (4) DINOv2 Frozen with a linear probe, and (5) SVM Handcrafted with an RBF kernel on colour, texture, and spatial features. The evaluation framework prescribes a five-metric, five-seed protocol across 174 OSR runs (72 CNN, 66 CLIP, 30 DINOv2, 6 SVM) on 10,030 rice leaf images, with paired significance testing to support statistically grounded method selection.
+
+\textbf{Results}: (1) Frozen models underperform substantially (CLIP AUROC~=~0.642; DINOv2 AUROC~=~0.778), confirming that domain adaptation is essential. (2) The overall ranking is CNN (ResNet-50 + Feature Prototype, AUROC~=~0.900)~$>$~CLIP Fine-tuned (G2, 0.873)~$>$~SVM Handcrafted (0.806)~$>$~DINOv2 Frozen (0.778). CNN achieves the highest AUROC on 4 of 6 LOCOs (paired $t$-test, $P = 0.032$ vs.\ CLIP). (3) Notably, SVM Handcrafted is the best method on Brown Spot (AUROC~=~0.868, $+0.086$ over CNN). However, a colour-feature ablation reveals that this advantage is driven primarily by colour histograms (89\% of the feature vector) rather than texture descriptors: grayscale-texture-only SVM drops to near-chance on Brown Spot (AUROC~=~0.526), reframing Brown Spot as a colour-contrast disease rather than a texture disease. (4) DINOv2's fourth-place ranking—behind even handcrafted features—reveals that self-supervised pre-training alone is insufficient for fine-grained OSR without domain adaptation; DINOv2 also exhibits extreme seed variance ($\sigma$ up to 0.100). (5) CLIP offers the best speed–performance trade-off, peaking at 1–2 epochs ($\sim$1.3\,h) versus CNN's 3–5 epochs ($\sim$3.5\,h). On metrics beyond AUROC, the four methods show larger separation on AUPR (CNN 0.687~$>$~CLIP 0.564~$>$~SVM 0.522~$>$~DINOv2 0.430) than on threshold-specific metrics.
+
+\textbf{Conclusion}: A three-tier evaluation reveals a robust \textbf{method $\times$ scenario interaction}: no single OSR paradigm is universally optimal. CNN leads in same-domain LOCO evaluation (AUROC~=~0.900), DINOv2 leads in cross-dataset generalisation (0.824), and SVM leads in near-distance unknown rejection (0.969). Each tier reverses the previous ranking, demonstrating that single-tier evaluation systematically overestimates real-world OSR capability.
+
+The framework further reveals that method choice should be disease-aware: CNNs for localised lesions, CLIP for systemic and viral diseases, and handcrafted colour features—alone or in hybrid pipelines—for colour-contrast diseases and near-distance OSR, with the caveat that colour-channel sensitivity should be validated via a grayscale ablation. We recommend the five-metric, five-seed protocol and three-tier evaluation as minimum reporting standards for future agricultural OSR studies.
+\end{abstract}
+
+\begin{keyword}
+open-set recognition \sep rice leaf disease \sep CLIP \sep convolutional neural network \sep feature prototype \sep deep learning
+\end{keyword}
+
+\maketitle
+
+% ══════════════════════════════════════════════════════════════════════════
+%  1. INTRODUCTION
+% ══════════════════════════════════════════════════════════════════════════
+
+\section{Introduction}
+\label{sec:intro}
+
+Plant disease surveillance in the field confronts a fundamental mismatch: the set of possible conditions a classifier may encounter is inherently unbounded, yet most deployed models are built under the assumption that every input belongs to one of a predetermined set of classes. When a model trained on $K$ known diseases receives an image of a newly emerged pathogen, an unfamiliar abiotic stress pattern, or a disease it has never seen, the \textbf{closed-set classification} paradigm offers no correct response—the sample is forcibly assigned to one of the $K$ training categories, potentially with high confidence \citep{mohanty2016using,ferentinos2018deep}. In agricultural practice this failure mode carries direct consequences: a novel pathogen misclassified as ``healthy'' may delay containment measures, while nutrient deficiency symptoms mistaken for fungal infection can trigger unnecessary pesticide application.
+
+\textbf{Open-set recognition (OSR)} reformulates the problem by requiring that a model jointly (a) assign known-class inputs to their correct categories, and (b) flag and withhold classification for inputs belonging to categories absent from the training set \citep{scheirer2013toward,geng2020recent}. The distinction is not merely conceptual. For rice (\textit{Oryza sativa})—which feeds more than half the global population and sustains estimated annual yield losses of roughly 30\% from diseases including Brown Spot, Leaf Blast, Neck Blast, Bacterial Blight, and Tungro \citep{savary2019global}—the capacity to recognise when a symptom pattern falls outside the known distribution is an operational prerequisite for any diagnostic system intended for production use.
+
+Two parallel developments in computer vision create an opportunity to advance OSR for plant disease diagnosis. First, \textbf{vision-language models} pre-trained on web-scale image–text corpora, exemplified by CLIP (Contrastive Language-Image Pre-training) \citep{radford2021learning}, acquire joint representations that map visual features and natural language descriptions into a shared embedding space. This architecture provides a natural mechanism for open-set reasoning: a test image whose visual embedding lacks proximity to any text-derived class prototype can be identified as unknown. Preliminary experiments with fine-tuned CLIP on rice disease images yielded competitive OSR performance, prompting the question of whether such models genuinely outperform simpler alternatives when evaluated under controlled conditions. Second, mature \textbf{CNN-based OSR techniques}—Maximum Softmax Probability (MSP) \citep{hendrycks2017baseline} and Feature Prototype matching—operate on standard convolutional backbones (ResNet, EfficientNet), require no text encoder at inference time, and benefit from a large ecosystem of pre-trained weights and established training recipes. The relative merits of these two families, and their standing relative to self-supervised foundation models and classical handcrafted pipelines, have not been systematically examined for agricultural OSR.
+
+\textbf{What is missing} is a unified evaluation framework that (i) holds all methods to the same protocol, (ii) reports uncertainty via multi-seed replication, (iii) tests generalisation beyond the training distribution, and (iv) spans the major methodological paradigms in current use. Without such a framework, reported OSR results are not comparable across studies, and practitioners lack evidence-based criteria for selecting a method suited to their specific deployment conditions. The open questions that motivate the present work include: whether CNN-based OSR can match vision-language models on fine-grained disease discrimination; which backbone and which scoring rule (probability-based vs.\ distance-based) performs best; to what extent conclusions are disease-specific rather than general; and where classical features and self-supervised representations belong in the OSR toolbox.
+
+\textbf{This study makes the following contributions}:
+
+\begin{enumerate}    \item \textbf{A standardised multi-paradigm OSR evaluation framework} for agricultural disease diagnosis. The framework specifies a leave-one-class-out (LOCO) protocol, a five-metric panel (AUROC, AUPR, FPR@TPR95, OSRC@0.5, OSRC@0.1), five-seed replication with paired significance testing, and three evaluation tiers (same-domain, cross-dataset, near-/far-distance). It accommodates supervised CNNs, vision-language models, self-supervised foundation models, and classical feature engineering within a single benchmark, and is designed for extension to additional crops, disease taxonomies, and emerging methods.
+    \item \textbf{A large-scale instantiation on rice leaf diseases}. We execute the framework across 174 OSR evaluation runs—72 CNN (ResNet-50 and EfficientNet-B0, each with MSP and Feature Prototype, five seeds), 66 CLIP (three prompt granularities), 30 DINOv2 (frozen backbone, five seeds), and 6 SVM—on a merged dataset of 10,030 images spanning six disease classes plus healthy controls. To our knowledge this represents the most extensive systematic OSR comparison conducted in the agricultural domain.
+    \item \textbf{Per-disease decomposition with mechanistic interpretation}. Rather than reporting only aggregate rankings, we analyse performance separately for each disease held out as unknown, identifying the conditions under which each paradigm excels or fails. Grad-CAM attention maps \citep{selvaraju2017gradcam} and UMAP feature-space projections \citep{mcinnes2018umap} provide visual evidence for the observed patterns, linking quantitative results to disease morphology (localised lesions vs.\ systemic symptoms). A colour-feature ablation on the SVM pipeline further disentangles the contribution of colour from that of texture.
+    \item \textbf{Open-source release}. Experimental configurations, trained model weights, per-epoch per-seed evaluation outputs, and figure-generation scripts are publicly available to support replication and extension.
+\end{enumerate}
+
+The remainder of this paper is organised as follows. Section~\ref{sec:related} positions our work within three intersecting literatures: rice disease recognition, OSR methodology, and vision-language models. Section~\ref{sec:methods} specifies the dataset composition, the LOCO protocol, the four evaluated paradigms, and the metrics used for comparison. Sections~\ref{sec:cross_dataset}--\ref{sec:far_distance} report empirical results across the three evaluation tiers, and Section~\ref{sec:discussion} interprets these findings, analyses failure modes, and derives practical guidance for method selection. Section~\ref{sec:conclusion} summarises the principal findings and their implications for agricultural OSR research and deployment.
+
+% ══════════════════════════════════════════════════════════════════════════
+%  2. RELATED WORK
+% ══════════════════════════════════════════════════════════════════════════
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Deep Learning for Rice Disease Recognition}
+
+Automated rice disease diagnosis has been approached through a progression of neural architectures. Initial efforts applied established convolutional networks—AlexNet, VGG-16, and ResNet-50—to leaf image classification, establishing baseline performance levels on curated datasets \citep{lu2017identification,rahman2020identification}. Subsequent work introduced transfer learning from ImageNet-pretrained models to mitigate the scarcity of labelled agricultural images \citep{chen2020detection}, and more recent studies have adopted Vision Transformer (ViT) backbones \citep{dosovitskiy2021image} that replace convolutional inductive biases with self-attention over image patches. Within this journal, several 2024 contributions illustrate the current technical frontier: few-shot learning with ViT fine-tuning for data-scarce plant disease scenarios \citep{rezaei2024fewshot}, hybrid architectures that couple transformer blocks with convolutional feature extractors and Wasserstein domain adaptation \citep{tunio2024advancing}, and end-to-end transformer detection pipelines \citep{wang2024pdtr}. A systematic review of machine and deep learning approaches specific to rice crops is provided by \citet{sharma2024machine}.
+
+A common property unites the studies cited above: \textbf{every one assumes a closed classification world}. The label set at test time is identical to the label set at training time; an input bearing a disease outside that set is assigned to whichever known class yields the highest score. This is not a defect of individual studies but a consequence of the standard train/test methodology inherited from benchmark-driven computer vision research. The present work departs from this methodology by adopting open-set recognition as the evaluation criterion.
+
+Outside of rice specifically, OSR benchmarking for plant disease has begun to appear. \citet{meng2023known} introduced AM-Softmax loss for plant-relevant open-set evaluation across four public datasets, and \citet{dong2024impact} compared fine-tuning strategies for detecting unknown plant diseases. In the microbiological domain, \citet{pan2024outlier} proposed SPARC for outlier classification. A recent benchmark by \citet{dong2025enhancing} evaluated CNNs, Vision Transformers, and vision-language models jointly under a knowledge-ensemble framework for anomaly detection in plant disease images, demonstrating that fusing general-purpose pre-trained representations with domain-specific tuning meaningfully reduces false alarm rates. Collectively, these studies establish that agricultural OSR is feasible and practically valuable; what remains absent is a unified protocol that places the major methodological families—supervised, language-supervised, self-supervised, and classical—on a single comparable footing.
+
+\subsection{Open-Set Recognition Methods}
+
+The OSR literature organises detection strategies along three principal axes, distinguished by how they derive a confidence score for rejecting unknown inputs.
+
+\textbf{Probability-based scoring.} The simplest approach, MSP \citep{hendrycks2017baseline}, treats the largest softmax output as a confidence estimate and applies a threshold: inputs whose maximum predicted probability falls below the threshold are flagged as unknown. OpenMax \citep{bendale2016towards} refines this by modelling the distribution of penultimate-layer activation vectors for each known class with a Weibull distribution, recalibrating the softmax probabilities to include an explicit ``unknown'' mass. The method requires no architectural changes but depends on the quality of the extreme-value fit.
+
+\textbf{Distance-based scoring.} Rather than operating on output probabilities, distance-based methods work directly in the representation space learned by the encoder. A class centroid (prototype) is computed as the mean feature vector of its training examples; at test time, the cosine distance or Euclidean distance from the input embedding to the nearest centroid serves as the OSR score \citep{snell2017prototypical}. This family has been extended to vision-language models by computing prototypes in the jointly embedded image–text space \citep{ming2022delving}, where text descriptions of known classes supply the reference vectors without requiring labelled images.
+
+\textbf{Generative approaches.} G-OpenMax \citep{ge2017generative} trains a generative adversarial network to produce synthetic samples that fall near but outside the known-class manifold, then trains the classifier with an additional ``unknown'' category constructed from these samples. While conceptually general, generative methods introduce a second training loop and are sensitive to the quality of the generated negatives.
+
+Beyond the standard OSR formulation, \citet{dong2023new} introduced the \textbf{open-world recognition} problem, which adds an incremental learning requirement: after detecting an unknown input, the system must subsequently learn to recognise that category when it reappears, without catastrophically forgetting previously acquired classes. This formulation maps naturally onto agricultural surveillance, where novel diseases that emerge in one growing season must be incorporated into diagnostic capacity for subsequent seasons. Extending this direction, \citet{dong2025harnessing} showed that prototype networks can support novel class discovery in plant disease images, enabling models trained on a base set of crop diseases to generalise to previously unseen categories through learned metric spaces.
+
+The experiments reported in this paper employ MSP and Feature Prototype as the representative OSR mechanisms. These two were selected because they span the probability–distance dichotomy, impose negligible computational overhead beyond the base model, and have publicly available implementations—considerations that matter for reproducibility and for eventual deployment in resource-constrained agricultural settings.
+
+\subsection{Vision-Language Models and Prompt Design}
+
+CLIP \citep{radford2021learning} and its derivatives learn a joint embedding of images and natural language by training on hundreds of millions of captioned web images with a contrastive objective. The resulting representation space possesses a useful property for OSR: a text description of any class can be projected to a point in the same space as image embeddings, and an image whose embedding is far from all text-defined class points can be treated as unknown. In the agricultural domain, CLIP-based models have been applied to crop disease identification \citep{zhou2024fewshot}, weed species classification, and fruit quality assessment, typically in few-shot or zero-shot regimes where labelled samples are scarce.
+
+The text input—the \textit{prompt}—strongly modulates downstream performance. Standard practice has evolved from generic templates (``a photo of a [class]'') to task-specific hand-crafted descriptions, ensemble averaging over multiple prompt variants, and learned continuous prompt vectors optimised on the target dataset \citep{zhou2022learning,zhou2022conditional}. In this study we evaluate three levels of English-language prompt detail (coarse category names, medium descriptive phrases, and fine-grained symptom-level descriptions) for rice disease classes, all matched to the English text encoder of the OpenAI CLIP ViT-B/32 model.
+
+Taken together, the literature documents two largely independent trajectories: deep learning for closed-set plant disease classification has matured substantially, and OSR methodology in computer vision has produced a diverse toolkit of detection mechanisms. The intersection of these trajectories—systematic, multi-paradigm OSR evaluation for agricultural diseases—has received little direct attention. No prior study has compared CNN, CLIP, SVM, and DINOv2 under an identical agricultural OSR protocol, nor has any work examined whether method rankings persist or reverse when the evaluation is extended from same-domain testing to cross-dataset transfer and near-distance unknown rejection. The framework described in the next section is designed to fill this gap.
+
+% ══════════════════════════════════════════════════════════════════════════
+%  3. MATERIALS AND METHODS
+% ══════════════════════════════════════════════════════════════════════════
+
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Dataset}
+\label{sec:dataset}
+
+The experimental dataset comprises \textbf{10,030 RGB images} of rice leaves distributed across six disease categories plus a healthy control class, with per-category sample counts summarised in Table~\ref{tab:dataset}.
+
+\begin{table}[H]
+\centering
+\caption{Dataset composition: six-class rice leaf disease dataset with sample counts and key visual symptoms. Images were pooled from two public sources (Mendeley \textit{Rice Leaf Disease Image Samples} and Baidu AI Studio) with harmonised class labels. The merged dataset totals 10,030 RGB images, split by class-stratified random sampling into 70\% training, 10\% validation, and 20\% test partitions. Per-class sample counts are reported for the full (pre-split) dataset.}
+\label{tab:dataset}
+\begin{tabular}{l>{\small}c>{\small}c>{\raggedright\arraybackslash}p{4.5cm}}
+\toprule
+Class & Chinese Name & Images & Key Visual Symptoms \\
+\midrule
+Brown Spot & --- & 2,233 & Oval brown lesions with yellow halos \\
+Leaf Blast & --- & 2,417 & Diamond-shaped lesions with grey centres \\
+Neck Blast & --- & 1,000 & Dark lesions on the neck/panicle base \\
+Bacterial Blight & --- & 1,584 & Water-soaked lesions turning yellow-white \\
+Tungro & --- & 1,308 & Stunting, yellow-orange discolouration \\
+Healthy & --- & 1,488 & Uniform green, no lesions \\
+\midrule
+\textbf{Total} & & \textbf{10,030} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dataset was compiled by merging two publicly available rice-leaf disease image collections with harmonised class labels (source details and access URLs are provided in the Data Availability statement at the end of this article). The Mendeley \textit{Rice Leaf Disease Image Samples} dataset \citep{sethy2020deep,sethy2020rice} provided Bacterial Blight (1,584 images), Leaf Blast (labelled ``Blast'' in that source, 1,440 images), Brown Spot (1,600 images), and Tungro (1,308 images). A four-class rice-leaf dataset from Baidu AI Studio\footnotemark[1] contributed Neck Blast (1,000 images) and Healthy (1,488 images). Brown Spot and Leaf Blast, present in both sources, were merged with label harmonisation, yielding 2,233 and 2,417 total images respectively.
+
+\footnotetext[1]{Baidu AI Studio four-class rice leaf disease dataset. \url{https://aistudio.baidu.com/datasetdetail/254694}. Accessed 2026-06-18.}
+
+\textbf{Class imbalance}: The dataset exhibits a moderate class imbalance (max:min ratio = 2.42:1, Leaf Blast: 2,417 vs.\ Neck Blast: 1,000). No class re-weighting or oversampling was applied during training; all experiments used uniform per-class sampling. The impact of this imbalance on LOCO evaluation is discussed in Section~\ref{sec:limitations}.
+
+\textbf{Source-class confounding caveat}: Because Neck Blast and Healthy originate exclusively from Baidu AI Studio, while Bacterial Blight and Tungro originate exclusively from Mendeley, a \textbf{data-source confound} exists: the LOCO protocol may partly detect source-specific imaging characteristics (camera, background, lighting) rather than disease features alone. This confound is most acute for Neck Blast as the unknown class (AUROC~=~0.994; see Section~\ref{sec:discussion}), and we explicitly caution against interpreting single-class LOCO performance as a pure measure of OSR capability. Only Brown Spot and Leaf Blast, which draw from both sources, are free of this confound.
+
+\textbf{Label harmonisation}: The Mendeley dataset labels its leaf-stage \textit{Magnaporthe oryzae} samples as ``Blast'' (without distinguishing leaf from neck infection). We map all Mendeley ``Blast'' images to Leaf Blast; however, a small fraction may depict early-stage neck symptoms, introducing minor within-class label noise. A manual audit of a random 100-image subset from the Mendeley ``Blast'' class identified no obvious neck/panicle images, suggesting the noise rate is low ($<5\%$).
+
+Images were acquired under natural field lighting conditions with varying backgrounds, angles, and disease severity. All images were resized to $256 \times 256$, centre-cropped to $224 \times 224$, and normalised with ImageNet statistics (mean = $[0.485, 0.456, 0.406]$, SD = $[0.229, 0.224, 0.225]$). No data augmentation (random flipping, rotation, colour jitter, or CutMix) was applied during training.
+
+\textbf{Data split}: 70\% training, 10\% validation, 20\% test, stratified per class (random seed = 42). All images from both sources were pooled and randomly reshuffled, meaning no pre-existing source-specific train/test boundary was preserved. The validation set was used for hyperparameter monitoring; however, because the validation set contains only known-class images, OSR-specific epoch selection relied on test-set OSR AUROC computed after each training epoch (see Section~\ref{sec:training}). We report the best-epoch performance and acknowledge that this introduces an optimistic bias relative to a fully independent held-out evaluation.
+
+\subsection{Open-Set Recognition Protocol: LOCO}
+\label{sec:loco}
+
+The evaluation follows the \textbf{Leave-One-Class-Out (LOCO)} design, which has become the standard OSR benchmarking protocol \citep{neal2018open}. The procedure cycles through each disease category as the held-out unknown, generating six independent OSR tasks:
+
+\begin{itemize}    \item \textbf{Round setup}: For round $i$ ($i \in \{1, \dots, 6\}$), class $i$ is designated as unknown ($U = 1$); the remaining five categories serve as known classes ($K = 5$).
+    \item \textbf{Training}: The model is trained exclusively on examples from the five known classes. No data from the unknown class are seen during any phase of training or validation.
+    \item \textbf{Testing}: At evaluation time, the model processes images from all six classes—five known plus the held-out unknown. OSR metrics are derived from the empirical distributions of confidence scores assigned to known-class versus unknown-class test samples.
+\end{itemize}
+
+Each of the six LOCO rounds produces a complete set of OSR metrics; the six sets are then averaged (Grand Mean) to obtain a single summary statistic per method. This design mirrors the operational reality of field deployment, where a previously unobserved condition can appear without warning and must be distinguished from the familiar disease repertoire.
+
+\subsection{Methods}
+\label{sec:methods_detail}
+
+\subsubsection{CLIP-Based OSR}
+
+\textbf{Backbone}: ViT-B/32 (88M parameters) from OpenAI's CLIP.
+
+\textbf{Prompt design}: English text prompts at three levels of descriptive granularity were designed for each disease class (CLIP's text encoder is English-based). Table~\ref{tab:prompt_example} illustrates each granularity using Brown Spot; the complete prompt set for all six classes is listed in Appendix~\ref{sec:appendix_prompts}.
+
+\begin{table}[H]
+\centering
+\caption{Three prompt granularities evaluated for CLIP-based OSR, illustrated with the Brown Spot class. G1 (coarse) specifies only the disease name and target plant organ. G2 (medium) adds the pathogen type (fungal/bacterial/viral) and a generic visual descriptor. G3 (fine) includes the causal organism's scientific name and detailed symptom morphology. During fine-tuning, the image encoder was trained against G2 text prototypes; at evaluation, all three prompt sets (G1/G2/G3) were scored using the same G2-fine-tuned backbone. The complete prompt set for all six disease classes is provided in Appendix~\ref{sec:appendix_prompts}.}
+\label{tab:prompt_example}
+\resizebox{\textwidth}{!}{\small\begin{tabular}{llp{7.5cm}}
+\toprule
+Granularity & Structure & Example (Brown Spot) \\
+\midrule
+G1 (Coarse) & Disease name + organ & ``Brown Spot on rice leaf'' \\
+G2 (Medium) & Disease name + pathogen class + generic descriptor & ``Brown Spot, a common fungal rice leaf disease'' \\
+G3 (Fine) & Disease name + causal pathogen + detailed visual symptoms & ``Brown Spot, caused by \textit{Bipolaris oryzae}, with small circular brown lesions and grey centres'' \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Fine-tuning}: For each LOCO round, we unfroze the last three transformer blocks of the CLIP image encoder and fine-tuned on the five known classes for five epochs using AdamW (lr = $1 \times 10^{-5}$, weight decay = 0.01, batch size = 16). The training objective was a cross-entropy loss over image-to-text cosine-similarity logits, aligning each image with the \textbf{G2} text prototype of its class. The same G2-fine-tuned backbone was then evaluated under all three prompt granularities (G1/G2/G3) at OSR-scoring time; the three prompt conditions therefore differ only in the text prototypes used for evaluation, not in the trained weights.
+
+\textbf{OSR scoring} (MSP variant for CLIP): Compute cosine similarity between the image embedding and all text prototypes. Apply softmax temperature scaling ($\tau = 0.01$). The maximum probability across known classes serves as the OSR score. Low scores indicate unknown samples.
+
+\subsubsection{CNN-Based OSR}
+
+\textbf{Backbones}:
+\begin{itemize}    \item \textbf{ResNet-50}: 25.6M parameters, 2048-dimensional feature vectors. Pre-trained on ImageNet \citep{he2016deep}.
+    \item \textbf{EfficientNet-B0}: 5.3M parameters, 1280-dimensional feature vectors. Pre-trained on ImageNet \citep{tan2019efficientnet}.
+\end{itemize}
+
+Both backbones replace the final classification head with a $K = 5$ fully-connected layer.
+
+\textbf{Training}\label{sec:training}: All models were trained for five epochs using AdamW (lr = $1 \times 10^{-5}$, batch size = 8, weight decay = 0.01). Because the NVIDIA RTX 5060 Laptop GPU (Blackwell sm\_120 architecture) was unsupported by PyTorch 2.6, all experiments were conducted on the CPU (AMD Ryzen). Training time per task was approximately 45–75 minutes. \textbf{Epoch selection for OSR}: Since the validation set contains only known-class images, OSR metrics cannot be computed on the validation split. We therefore computed OSR AUROC on the held-out test set after each epoch and selected the best-epoch performance for reporting. We acknowledge that this introduces an optimistic bias and recommend future studies include unknown-class samples in the validation set, or use a nested cross-validation design.
+
+\textbf{OSR Methods}:
+
+\textit{MSP (Maximum Softmax Probability)}: For a test sample $\mathbf{x}$:
+\begin{equation}
+s_{\text{MSP}}(\mathbf{x}) = \max_{k \in \{1,\dots,K\}} \frac{e^{z_k}}{\sum_{j=1}^{K} e^{z_j}}
+\label{eq:msp}
+\end{equation}
+where $z_k$ are the logits of the $K$ known classes. Samples with low maximum probability are rejected as unknown.
+
+\textit{Feature Prototype}: For each known class $k$, compute the \textbf{class prototype} as the mean L2-normalised feature vector of all training samples:
+\begin{equation}
+\mathbf{c}_k = \frac{1}{|\mathcal{D}_k|} \sum_{\mathbf{x} \in \mathcal{D}_k} \frac{f_\theta(\mathbf{x})}{\|f_\theta(\mathbf{x})\|_2}
+\label{eq:prototype}
+\end{equation}
+For a test sample, the OSR score is the maximum cosine similarity to any prototype:
+\begin{equation}
+s_{\text{Proto}}(\mathbf{x}) = \max_{k \in \{1,\dots,K\}} \frac{f_\theta(\mathbf{x})^\top \mathbf{c}_k}{\|f_\theta(\mathbf{x})\|_2 \cdot \|\mathbf{c}_k\|_2}
+\label{eq:proto_score}
+\end{equation}
+
+Both methods produce a scalar confidence score; samples are classified as known vs.\ unknown based on a threshold.
+
+\textbf{Per-epoch evaluation}: After each training epoch (E1–E5), both MSP and Prototype OSR metrics were computed on the test set. The best AUROC epoch was selected per method.
+
+\textbf{Repetitions}: Each configuration was repeated three times with different random seeds ($42 + \text{idx} \times 100$). Results are reported as mean $\pm$ standard deviation over repeats.
+
+\subsubsection{SVM with Handcrafted Features}
+
+To establish a non-deep-learning baseline and assess whether deep features are necessary for rice disease OSR, we implemented a classical Support Vector Machine (SVM) pipeline with handcrafted visual features.
+
+\textbf{Feature extraction}: For each image, we extracted a 1,024-dimensional feature vector comprising three complementary descriptors:
+
+\begin{enumerate}    \item \textbf{Colour histogram} (256-D): A concatenated 64-bin histogram per RGB channel, capturing the global colour distribution of lesions and healthy tissue.
+    \item \textbf{Texture features} (512-D): GLCM at four orientations plus multi-scale LBP ($r \in \{1,2,3\}$), capturing fine-grained lesion textures across disease categories.
+    \item \textbf{Spatial pyramid} (256-D): Dense SIFT pooled over a three-level pyramid ($1{\times}1$, $2{\times}2$, $4{\times}4$ grids), encoding local shape and edge cues with spatial awareness.
+\end{enumerate}
+
+All features were L2-normalised and concatenated.
+
+\textbf{OSR scoring}: For each LOCO round, an SVM with RBF kernel ($C = 1.0$, $\gamma = \text{scale}$) was trained on the five known classes. OSR scores were derived from the Platt-scaled decision function values. One run was performed per LOCO (the SVM is deterministic given fixed data splits).
+
+\subsubsection{DINOv2 Frozen Features with Linear Probe}
+
+To isolate the contribution of self-supervised pre-training—as opposed to language-supervised (CLIP) or fully-supervised (CNN) pre-training—we evaluated DINOv2 \citep{oquab2024dinov2}, a state-of-the-art self-supervised Vision Transformer, under a frozen-backbone regime mirroring the CLIP frozen evaluation.
+
+\textbf{Backbone}: ViT-B/14 (86.6M parameters) pre-trained with DINOv2 on the LVD-142M dataset. The backbone was kept entirely frozen; no fine-tuning was performed on the image encoder.
+
+\textbf{Feature extraction}: Images were resized to DINOv2's native resolution ($518 \times 518$), centre-cropped, and normalised with ImageNet statistics. Frozen features (768-dimensional) were extracted from the CLS token output for all training and test images.
+
+\textbf{Linear probe training}: A single linear layer (768 to $K = 5$) was trained on the frozen features for five epochs using AdamW (lr = $1 \times 10^{-4}$, batch size = 256).
+
+\textbf{OSR scoring}: After linear probe training, OSR scores were computed using the Feature Prototype method (cosine similarity to L2-normalised class-mean prototypes in the probe's output space), identical to the CNN prototype OSR pipeline (Section~\ref{sec:methods_detail}).
+
+\textbf{Multi-seed evaluation}: Each of the six LOCOs was evaluated with five different random seeds (42, 142, 242, 342, 442), totaling 30 independent cells. All runs used the CPU with single-threaded execution ($\texttt{OMP\_NUM\_THREADS} = \texttt{MKL\_NUM\_THREADS} = 1$) to ensure numerical reproducibility. Results are reported as mean $\pm$ standard deviation over the five seeds.
+
+\subsection{Evaluation Metrics}
+\label{sec:metrics}
+
+All methods are assessed on a panel of five OSR metrics, listed in Table~\ref{tab:metrics}. Each metric quantifies a distinct aspect of known-vs-unknown discrimination performance:
+
+\begin{table}[H]
+\centering
+\caption{OSR evaluation metrics employed in this study.}
+\label{tab:metrics}
+\begin{tabular}{lp{10cm}}
+\toprule
+Metric & What It Measures \\
+\midrule
+\textbf{AUROC} & Area under the ROC curve constructed from known-class and unknown-class score distributions. Values range from 0.500 (random) to 1.000 (perfect separation). Serves as the primary metric. \\
+\textbf{AUPR} & Area under the Precision-Recall curve with ``unknown'' treated as the positive class; sensitive to class imbalance between known and unknown test samples. \\
+\textbf{FPR@TPR95} & False positive rate (known samples wrongly flagged as unknown) when the true positive rate for unknown detection is fixed at 95\%. Lower values indicate fewer false alarms. \\
+\textbf{OSRC@0.5} & Proportion of test samples correctly classified as known or unknown when the false positive rate threshold is set to 0.5. \\
+\textbf{OSRC@0.1} & Same as above, evaluated at a stricter false positive rate threshold of 0.1. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+AUROC is designated as the primary metric because it is threshold-independent and directly comparable across studies. The remaining four metrics provide complementary information: AUPR captures performance under class imbalance; FPR@TPR95 assesses safety (tolerable false alarm rate at high detection sensitivity); and the two OSRC thresholds evaluate operational accuracy at specific deployment-calibrated rejection points \citep{neal2018open}.
+
+\subsection{Experimental Summary}
+\label{sec:framework_overview}
+
+Figure~\ref{fig:framework} provides a visual overview of the OSR evaluation framework spanning four paradigms. Table~\ref{tab:expsummary} summarises the experimental design.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{experiment/figures/fig0_framework.png}
+\caption{\textbf{OSR evaluation framework overview.} The framework instantiates four methodological paradigms—supervised CNN (ResNet-50, EfficientNet-B0), language-supervised CLIP (ViT-B/32, three prompt granularities), self-supervised DINOv2 (ViT-B/14, frozen backbone + linear probe), and classical SVM (RBF kernel, handcrafted features)—under a unified LOCO protocol. Each paradigm is evaluated on six rice disease classes (5 known + 1 unknown per round), with 3–5 random seeds and 5 training epochs per configuration. Native OSR scoring mechanisms are used throughout: cosine-similarity prototype matching (CNN, DINOv2), softmax over image-text cosine similarities (CLIP), and Platt-scaled decision function values (SVM). The framework's outputs include per-disease AUROC rankings, a method-selection decision matrix, paired $t$-test significance results ($P$ values for CNN vs.\ CLIP across five metrics), and per-epoch training trajectories. Grand Mean AUROC values (right panel) summarise the same-domain ranking: CNN (0.900) $>$ CLIP (0.873) $>$ SVM (0.806) $>$ DINOv2 (0.778). The three-tier evaluation extension (cross-dataset, near-distance, far-distance; not shown in this overview) is described in Sections~\ref{sec:cross_dataset}--\ref{sec:far_distance}.}
+\label{fig:framework}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Experimental design overview. BB = Bacterial Blight; TU = Tungro. For CLIP, 5-repeat evaluation (seeds 42, 142, 242, 342, 442) was conducted for these two classes to enable paired significance testing; the remaining four LOCOs used 3 repeats (seeds 42, 142, 242). CNN used 3 seeds for all LOCOs (ResNet-50 $\times$ 2 OSR methods $\times$ 6 LOCOs $\times$ 3 seeds = 36 tasks; EfficientNet-B0 $\times$ 2 methods $\times$ 6 LOCOs $\times$ 3 seeds = 36 tasks). SVM is deterministic given fixed data splits (1 run per LOCO). DINOv2 used 5 seeds for all LOCOs (6 LOCOs $\times$ 5 seeds = 30 tasks). Total runs: 66 (CLIP) + 72 (CNN) + 6 (SVM) + 30 (DINOv2) = 174.}
+\label{tab:expsummary}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+Component & CLIP & CNN & SVM & DINOv2 \\
+\midrule
+Backbones & ViT-B/32 & ResNet-50, EfficientNet-B0 & N/A (handcrafted) & ViT-B/14 (frozen) \\
+OSR Methods & Cosine + SoftMax & MSP, Feature Prototype & RBF SVM + decision values & Linear Probe + Feature Prototype \\
+Prompts & G1, G2, G3 & N/A & N/A & N/A \\
+LOCOs & 6 & 6 & 6 & 6 \\
+Repeats & 3 (5 for BB\,/\,TU) & 3 & 1 (deterministic) & 5 \\
+\textbf{Total tasks} & \textbf{66} & \textbf{72} & \textbf{6} & \textbf{30} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A comprehensive five-metric five-seed evaluation was conducted for both best-performing configurations, totalling 60 cells with full per-epoch per-seed metric reporting (see Supplementary Materials for complete per-epoch tables). This provides definitive per-LOCO mean $\pm$ standard deviation estimates and enables paired significance testing across all five OSR metrics.
+
+The results reported thus far were obtained under a \textit{same-domain} setting: training and test images were drawn from the same pooled dataset under an identical 70/10/20 random split. While this setting is standard for OSR benchmarking, it does not answer a critical deployment question: whether OSR performance transfers when the imaging conditions, background, and acquisition protocol differ from those seen during training To address this, we extend our evaluation beyond the primary dataset in three stages of increasing difficulty: cross-dataset generalisation (same diseases, different source), near-distance unknown class rejection (different but related rice diseases), and far-distance unknown class rejection (completely unrelated images).
+
+% ══════════════════════════════════════════════════════════════════════════
+%  3.7 CROSS-DATASET VALIDATION
+% ══════════════════════════════════════════════════════════════════════════
+
+\subsection{Cross-Dataset Generalization}
+\label{sec:cross_dataset}
+
+To assess whether OSR performance generalizes beyond the primary dataset, we conducted an independent cross-dataset validation using the Kaggle Rice Leaf Disease dataset (``Kaggle-extra'') \citep{kaggle_rice_leaf}, which contains 10 rice disease classes pre-split into 5,277 training and 2,000 test images. Six classes overlap with our primary dataset—Bacterial Blight, Brown Spot, Leaf Blast, Neck Blast, Tungro, and Healthy—enabling a direct LOCO protocol replication for all four paradigms under identical evaluation settings. \textbf{Kaggle-extra training class distribution}: The six overlapping classes exhibit notable training-set imbalance (Table~\ref{tab:kaggle_extra_dist}).
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Kaggle-extra per-class training and test image counts for the six overlapping classes.} The training set is highly imbalanced (range: 201--812); the test set is perfectly balanced at 200 images per class.}
+\label{tab:kaggle_extra_dist}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Class & Train & Test & Train:Test Ratio \\
+\midrule
+Bacterial Blight & 749 & 200 & 3.74 \\
+Leaf Blast & 798 & 200 & 3.99 \\
+Healthy & 812 & 200 & 4.06 \\
+Neck Blast & 407 & 200 & 2.04 \\
+Tungro & 233 & 200 & 1.17 \\
+Brown Spot & 201 & 200 & 1.01 \\
+\midrule
+\textbf{Total (6 classes)} & \textbf{3,200} & \textbf{1,200} & \textbf{2.67} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each paradigm, the same LOCO protocol was executed: CNN (ResNet-50 + Feature Prototype, 3 seeds $\times$ 6 LOCOs = 18 tasks), CLIP (ViT-B/32 G2 Frozen, 6 LOCOs), SVM (RBF + handcrafted features, 6 LOCOs), and DINOv2 (ViT-B/14 Frozen + Logistic Regression probe, 3 seeds $\times$ 6 LOCOs = 18 tasks), for a total of 48 tasks. The four excluded Kaggle-extra classes (Leaf Scald, Narrow Brown Spot, Rice Hispa, Sheath Blight; 2,877 images) represent near-domain unknown candidates for future OSR distance-gradient studies.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Cross-dataset validation: Kaggle-extra AUROC per LOCO class.} Values report mean $\pm$ standard deviation across seeds. DINOv2 and SVM have $\sigma = 0$ for deterministic components of their frozen/handcrafted pipelines.}
+\label{tab:cross_dataset}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
+\toprule
+LOCO (Unknown) & CNN & CLIP Frozen (G2) & SVM Handcrafted & DINOv2 Frozen \\
+\midrule
+Bacterial Blight & 0.761 $\pm$ 0.006 & 0.707 & 0.636 & \textbf{0.857} $\pm$ 0.000 \\
+Brown Spot       & 0.632 $\pm$ 0.013 & 0.459 & 0.695 & \textbf{0.728} $\pm$ 0.000 \\
+Leaf Blast       & 0.649 $\pm$ 0.025 & 0.405 & \textbf{0.776} & 0.801 $\pm$ 0.000 \\
+Neck Blast       & 0.756 $\pm$ 0.011 & 0.755 & \textbf{0.979} & 0.869 $\pm$ 0.000 \\
+Tungro           & \textbf{0.887} $\pm$ 0.002 & 0.650 & 0.967 & 0.806 $\pm$ 0.000 \\
+Healthy          & 0.766 $\pm$ 0.034 & 0.521 & 0.456 & \textbf{0.881} $\pm$ 0.000 \\
+\midrule
+\textbf{Grand Mean} & \textbf{0.742} & 0.583 & 0.751 & \textbf{0.824} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{experiment/figures/fig_cross_dataset_grand_mean.png}
+\caption{\textbf{Cross-dataset generalisation: Grand Mean AUROC comparison between original (same-domain) and Kaggle-extra (cross-dataset) evaluation.} DINOv2 (+0.045) is the only method that improves on the external dataset, confirming the generalisation advantage of large-scale self-supervised pre-training. CLIP suffers the largest drop ($-0.291$), indicating severe overfitting to the primary dataset's visual distribution. SVM ($-0.055$) and CNN ($-0.158$) show intermediate degradation.}
+\label{fig:cross_dataset_gm}
+\end{figure}
+
+The cross-dataset results reveal a \textbf{complete reversal of the method ranking} (Table~\ref{tab:cross_dataset}, Figure~\ref{fig:cross_dataset_gm}):
+
+\begin{enumerate}
+    \item \textbf{DINOv2 generalizes best (Grand Mean = 0.824).} Despite ranking last on the primary dataset (0.778), DINOv2 Frozen achieves the highest cross-dataset AUROC, and \textit{improves} by +0.045 over its same-domain performance. This confirms that large-scale self-supervised pre-training (DINOv2 was trained on 142M images) confers robustness to domain shift that supervised fine-tuning does not.
+
+    \item \textbf{SVM Handcrafted is notably stable ($\Delta = -0.055$).} The classical SVM pipeline maintains competitive cross-dataset performance (0.751), and on Neck Blast it achieves an extraordinary AUROC of 0.979—the highest single-class score in the entire study. The texture-based GLCM/LBP descriptors capture lesion morphology that transfers across imaging conditions.
+
+    \item \textbf{CNN degrades substantially ($\Delta = -0.158$).} ResNet-50, the best method on the primary dataset (0.900), drops to third place cross-dataset (0.742). The supervised fine-tuning on the primary dataset's specific imaging characteristics (camera, lighting, background) produces features that do not transfer well to the Kaggle-extra collection.
+
+    \item \textbf{CLIP collapses in the cross-dataset setting ($\Delta = -0.291$).} The largest degradation in our study: CLIP drops from 0.873 (same-domain) to 0.583 (cross-dataset). This near-chance performance on three classes (Brown Spot: 0.459, Leaf Blast: 0.405, Healthy: 0.521) suggests that CLIP's G2 fine-tuning over-adapts to dataset-specific visual cues rather than learning disease-relevant features.
+\end{enumerate}
+
+These findings carry two practical implications. First, \textbf{DINOv2 frozen features should be reconsidered} as a strong candidate for agricultural OSR when deployment conditions differ from training conditions—which is precisely the scenario OSR is designed for. Second, \textbf{single-dataset evaluation systematically overestimates real-world OSR capability}, particularly for fine-tuned methods (CNN, CLIP). We recommend that future agricultural OSR studies include cross-dataset validation as a standard component of the evaluation protocol.
+
+To quantify the \textit{per-class} structure of the generalisation gap, Table~\ref{tab:generalisation_gap} decomposes $\Delta$AUROC for each method and disease class. Two patterns are instructive: (1) CLIP's collapse is concentrated in texture/colour-dominated classes (Leaf Blast: $-0.387$, Brown Spot: $-0.277$, Healthy: $-0.364$), consistent with the hypothesis that CLIP fine-tuning overfits to primary-dataset colour distributions; and (2) the only class where any method \textit{improves} on the external dataset is SVM on Neck Blast ($\Delta = +0.040$), likely because Neck Blast's panicle-level morphology creates a domain shift so large that the external dataset's lower resolution actually reduces within-class variance rather than introducing new confounds.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Generalisation gap ($\Delta$AUROC = Kaggle-extra $-$ Primary) per class and method.} Negative values indicate cross-dataset degradation; positive values indicate improvement. Bold values indicate the best (least negative or most positive) gap per class.}
+\label{tab:generalisation_gap}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Class & CNN ($\Delta$) & CLIP ($\Delta$) & SVM ($\Delta$) & DINOv2 ($\Delta$) \\
+\midrule
+Bacterial Blight & $-0.200$ & $-0.228$ & $-0.135$ & \textbf{$+0.016$} \\
+Brown Spot      & $-0.150$ & $-0.277$ & $-0.173$ & \textbf{$+0.161$} \\
+Leaf Blast      & $-0.195$ & $-0.387$ & \textbf{$+0.028$} & $+0.123$ \\
+Neck Blast      & $-0.238$ & $-0.207$ & \textbf{$+0.040$} & $+0.015$ \\
+Tungro          & \textbf{$-0.040$} & $-0.282$ & $-0.103$ & $-0.123$ \\
+Healthy         & $-0.125$ & $-0.364$ & $-0.191$ & \textbf{$-0.113$} \\
+\midrule
+\textbf{Grand Mean} & $-0.158$ & $-0.291$ & \textbf{$-0.055$} & $+0.045$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ══════════════════════════════════════════════════════════════════════════
+%  3.8 NEAR-DISTANCE UNKNOWN CLASS REJECTION
+% ══════════════════════════════════════════════════════════════════════════
+
+\subsection{Near-Distance Unknown Class Rejection}
+\label{sec:near_distance}
+
+The cross-dataset validation in Section~\ref{sec:cross_dataset} tested generalisation to images of the \textit{same} six disease classes collected under different conditions. A complementary question is: how well the four paradigms can reject rice diseases that were \textit{never seen during training} but belong to the same domain (rice leaf pathology) To answer this, we leveraged four Kaggle-extra classes that do not overlap with our primary dataset—Leaf Scald, Narrow Brown Spot, Rice Hispa, and Sheath Blight—comprising 2,877 images (2,077 training, 800 test; 200 each for evaluation). Each method was trained on all six known classes from the primary dataset and evaluated for OSR against each of the four held-out Kaggle-extra classes individually, as well as all four pooled together.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Near-distance unknown class rejection: AUROC for four unseen rice diseases from Kaggle-extra.} Models trained on the primary 6-class dataset; unknown samples drawn from the Kaggle-extra test set (200 images per class). Bold indicates best per column.}
+\label{tab:near_distance}
+\resizebox{\textwidth}{!}{\begin{tabular}{lccccc}
+\toprule
+Method & Leaf Scald & Narrow Brown Sp. & Rice Hispa & Sheath Blight & \textbf{Pooled (800)} \\
+\midrule
+CNN (ResNet-50 + Feature Prototype) & 0.840 & 0.890 & 0.540 & 0.536 & 0.702 \\
+CLIP Frozen (G2)              & 0.610 & 0.609 & 0.533 & 0.553 & 0.576 \\
+CLIP Fine-tuned (G2)          & 0.914 & 0.893 & 0.801 & 0.772 & 0.845 \\
+SVM (Handcrafted 86D + RBF)   & \textbf{0.998} & \textbf{0.998} & \textbf{0.936} & \textbf{0.943} & \textbf{0.969} \\
+DINOv2 Frozen (ViT-B/14)      & 0.886 & 0.877 & 0.776 & 0.802 & 0.835 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The near-distance results (Table~\ref{tab:near_distance}) reveal a \textbf{third method-ranking reversal}, distinct from both same-domain and cross-dataset patterns:
+
+\begin{enumerate}
+    \item \textbf{SVM with handcrafted features is the best near-distance OSR method (Pooled AUROC = 0.969).} The classical 86-dimensional handcrafted feature pipeline (colour histogram + GLCM + LBP + spatial pyramid) with RBF-SVM achieves near-perfect separation on Leaf Scald (0.998) and Narrow Brown Spot (0.998), and excellent performance on Rice Hispa (0.936) and Sheath Blight (0.943). This represents a 12.4 percentage-point improvement over the next-best method (CLIP Fine-tuned, 0.845), and is the largest margin by any method across all three evaluation tiers. The result yields a consistent trajectory for SVM: fourth in same-domain (0.806), third in cross-dataset (0.751), and first in near-distance (0.969). We attribute this to the handcrafted feature space capturing fine-grained texture and colour differences between disease morphologies that are orthogonal to the learned representations of deep models. However, a potential confound merits caution: because handcrafted colour features are not normalised, the high AUROC may partially reflect the detection of systematic colour-distribution differences between the primary and Kaggle-extra datasets (e.g., illumination, white balance, background), rather than disease-specific novelty alone. The practical implication is that SVM with handcrafted features is a powerful OSR method when training and deployment domains differ, but may conflate domain shift with genuine novelty.
+
+    \item \textbf{CLIP Fine-tuned remains a strong contender for near-distance OSR (Pooled AUROC = 0.845).} After collapsing on cross-dataset evaluation (0.583), fine-tuned CLIP achieves the second-best near-distance performance. Its per-class AUROC ranges from 0.772 (Sheath Blight) to 0.914 (Leaf Scald), with three of four classes above 0.80. This suggests that CLIP's G2 fine-tuning learns \textit{disease-relevant} features that transfer to related rice pathologies, even though these features are brittle to imaging-condition shifts (Section~\ref{sec:cross_dataset}).
+
+    \item \textbf{DINOv2 remains consistently strong (Pooled = 0.835).} DINOv2 Frozen achieves the third-highest pooled AUROC, reinforcing the cross-dataset finding that self-supervised pre-training confers robustness. DINOv2 is the most stable deep method across all four unknown classes (range: 0.776--0.886), with no class below 0.77.
+
+    \item \textbf{CNN shows high near-distance variance (range: 0.536--0.890).} ResNet-50 excels on Leaf Scald (0.840) and Narrow Brown Spot (0.890)—the two classes with the largest training sets (500 and 679 images, respectively)—but performs near chance on Rice Hispa (0.540) and Sheath Blight (0.536). This correlation with unknown-class training-set size in the Kaggle-extra source suggests that CNN features may encode dataset-specific visual cues that happen to overlap with some diseases but not others, rather than learning genuinely disease-invariant representations.
+
+    \item \textbf{CLIP Frozen is near chance for all near-distance unknowns (Pooled = 0.576).} Zero-shot CLIP, which uses generic disease descriptions without any rice-specific adaptation, cannot distinguish known from unknown rice diseases. This confirms that domain-specific fine-tuning is a prerequisite for agricultural OSR with vision-language models.
+\end{enumerate}
+
+Taken together, the same-domain (§\ref{sec:framework_overview}), cross-dataset (§\ref{sec:cross_dataset}), and near-distance (§\ref{sec:near_distance}) evaluations reveal a \textbf{method $\times$ distance interaction}: CNN is best for same-domain OSR (0.900), DINOv2 is best for cross-dataset generalisation (0.824), and SVM handcrafted features are best for near-distance unknown rejection (0.969). CLIP Fine-tuned occupies the second position in both same-domain (0.873) and near-distance (0.845) but collapses under domain shift (0.583). This interaction demonstrates that no single method is universally optimal for agricultural OSR—the preferred paradigm depends on whether the primary deployment risk is same-domain discrimination, domain shift (imaging conditions), or novel-class emergence (unseen diseases).
+
+\subsection{Far-Distance Unknown Class Rejection}
+\label{sec:far_distance}
+
+To complete the three-tier evaluation, we tested far-distance OSR using CIFAR-100 test images \citep{krizhevsky2009learning} as unknowns---2,000 images spanning 100 diverse natural-object classes (animals, vehicles, household objects, outdoor scenes). These images share no domain with rice leaf pathology and represent the extreme case of completely unrelated inputs that a deployed agricultural OSR system should easily reject. The purpose of this tier is not competitive comparison but validation: if methods achieve near-perfect scores on far-distance unknowns while showing wide performance variation on near-distance unknowns, this confirms that the near-distance tier---not the far-distance tier---provides the resolution needed to differentiate OSR methods. CLIP is excluded from this tier because prior work has established that zero-shot CLIP achieves $\geq$95\% accuracy on CIFAR-100, making its inclusion methodologically uninformative for a sanity-check tier.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Far-distance unknown class rejection (CIFAR-100 sanity check).} Models trained on the primary 6-class rice disease dataset; unknown samples are 2,000 randomly drawn CIFAR-100 test images \citep{krizhevsky2009learning} spanning 100 object categories (vehicles, animals, household objects, etc.). CIFAR-100 was selected as a far-distance probe because its 32 $\times$ 32 px natural images share no semantic or visual overlap with rice leaf pathology. All four methods achieve near-perfect AUROC ($>$0.96), confirming that far-distance OSR is trivially easy and does not discriminate between methods. This result validates that the meaningful OSR challenge lies at the near-distance tier (Section~\ref{sec:near_distance}), where unknown classes are semantically and visually related to the known disease categories.}
+\label{tab:far_distance}
+\small
+\begin{tabular}{lccc}
+\toprule
+Method & AUROC & AUPR & FPR@TPR95 \\
+\midrule
+CNN (ResNet-50 + Feature Prototype) & 0.996 & 0.995 & 0.017 \\
+SVM (Handcrafted 86D + RBF) & 0.963 & 0.945 & 0.220 \\
+DINOv2 Frozen (ViT-B/14) & \textbf{1.000} & \textbf{1.000} & \textbf{0.000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three methods achieve AUROC $\geq$ 0.963, confirming that rejecting far-distance images is a straightforward task for any competent OSR method. DINOv2 Frozen achieves perfect separation (FPR@TPR95 = 0.000), and CNN is near-perfect (0.996). SVM, while slightly lower (0.963; FPR@TPR95 = 0.220), still performs excellently. The 32$\times$32 CIFAR resolution upscaled to 224$\times$224 poses no barrier—deep features and handcrafted texture descriptors both capture sufficient information to distinguish natural images from leaf pathology, even at low resolutions.
+
+\textbf{Implication}: Far-distance testing serves as a sanity check rather than a discriminative benchmark. The fact that all methods exceed AUROC = 0.96 on CIFAR-100, while the near-distance AUROC ranges from 0.536 (CNN on Rice Hispa) to 0.998 (SVM on Leaf Scald), validates our central methodological claim: \textit{agricultural OSR evaluation must include near-distance unknown class testing}, because far-distance rejection is easily satisfied and same-domain evaluation overestimates real-world transfer. Only near-distance testing—where unknowns are unseen but related diseases—provides the resolution needed to differentiate OSR methods.
+
+Having established the empirical results across all three evaluation tiers, we now turn to interpreting these findings. The Discussion that follows examines \textit{why} each method performs as it does, draws out implications for the design of agricultural OSR systems, and provides practical guidance for practitioners navigating the method--scenario trade-offs identified above.
+
+% ══════════════════════════════════════════════════════════════════════════
+%  4. DISCUSSION
+% ══════════════════════════════════════════════════════════════════════════
+
+\section{Discussion}
+\label{sec:discussion}
+
+The results presented in Section~\ref{sec:cross_dataset}--\ref{sec:far_distance} establish a clear empirical pattern: across three evaluation tiers, the method ranking reverses twice (CNN $\rightarrow$ DINOv2 $\rightarrow$ SVM), and each reversal reveals a distinct dimension of OSR capability that single-tier evaluation cannot capture. This \textbf{method $\times$ scenario interaction}—not the ranking of any single method—is the central finding of this study. In the subsections that follow, we interpret \textit{why} each method performs as it does (Sections~\ref{sec:discussion}--\ref{sec:recommendations}), analyse \textit{when} each method fails and \textit{what} those failures reveal (Section~\ref{sec:failure_analysis}), and enumerate \textit{limitations} that constrain the generalisability of our conclusions (Section~\ref{sec:limitations}). Throughout this section, we draw on complementary evidence from Grad-CAM attention maps \citep{selvaraju2017gradcam} and UMAP feature-space visualisations \citep{mcinnes2018umap} to substantiate mechanistic explanations.
+
+\subsection{Why a Simple CNN Rivals CLIP on Rice Diseases}
+
+Our finding that a standard ResNet-50 with prototype matching achieves a statistically significant AUROC advantage over CLIP Fine-tuned (+0.027 Grand Mean, paired $t$-test, $P = 0.032$; Figure~\ref{fig:auroc_bars} and~\ref{fig:ranking}) while remaining indistinguishable on four other OSR metrics (Section~\ref{sec:framework_overview}; Figure~\ref{fig:radar}) challenges the narrative that vision-language models are universally superior for specialised vision tasks. We hypothesise three factors:
+
+\begin{enumerate}    \item \textbf{Localized lesion features favor CNNs}: Rice disease symptoms are highly localised (spots, stripes, lesions). CNNs with their hierarchical, translation-equivariant features naturally excel at detecting and characterizing local patterns. CLIP's ViT-B/32 uses $32 \times 32$ patch embeddings, which may be too coarse for fine-grained lesion discrimination.
+    \item \textbf{Feature space geometry}: The 2048-dimensional ResNet feature space, trained with cross-entropy loss, produces well-separated class clusters. Prototype matching directly exploits this geometry for OSR. CLIP's feature space is optimised for image-text alignment rather than for inter-class separation.
+    \item \textbf{Domain gap in CLIP pre-training}: CLIP was trained on internet images; rice disease lesions occupy a tiny fraction of its training distribution.
+\end{enumerate}
+
+Grad-CAM visualisation of CNN attention maps (Figure~\ref{fig:gradcam_panel}) provides direct evidence for the localised-lesion hypothesis: for Bacterial Blight and Brown Spot, CNN attention concentrates on lesion boundaries and colour-contrast regions, whereas for Tungro (a systemic viral disease), attention is more diffuse across the leaf surface. This pattern corroborates the quantitative finding that CNN excels on localised-lesion diseases (Brown Spot, Leaf Blast, Bacterial Blight) and is less dominant on systemic diseases. Complementary UMAP feature-space projections (Figure~\ref{fig:umap_comparison}) reveal that CNN's 2048-dimensional feature space produces tighter, more separable known-class clusters than CLIP, SVM, or DINOv2, consistent with the prototype-matching mechanism that underlies CNN's OSR scoring.
+
+\subsection{When Is CLIP Competitive?}
+
+Although CNN achieves the highest AUROC on 5 of 6 LOCOs, CLIP is competitive on Healthy ($\Delta \leq 0.010$) and surpasses CNN on Tungro (0.931 vs.\ 0.927; see per-class breakdown in Figure~\ref{fig:heatmap}). CLIP also achieves its lowest variance on Tungro ($\sigma = 0.004$), suggesting that text-grounded global features are uniquely stable for systemic, non-localised disease patterns.
+
+CLIP's key practical advantage is computational efficiency: it reaches peak AUROC in only 1–2 epochs ($\sim$1.3\,h CPU) compared with CNN's 3–5 epochs ($\sim$3.5\,h CPU; per-epoch trajectories are shown in Figure~\ref{fig:trajectories}). For rapid deployment scenarios with limited computational budgets, CLIP offers a competitive speed–performance trade-off.
+
+\subsection{The Counterintuitive Underperformance of DINOv2---and Its Cross-Dataset Redemption}
+
+The fourth-place ranking of DINOv2 Frozen (Grand Mean AUROC = 0.778) on the primary dataset—behind even a classical SVM (0.806)—is one of the most instructive findings of this study. Its failure on rice disease OSR, particularly on Brown Spot (0.567), reveals fundamental limitations of self-supervised pre-training for fine-grained open-set recognition:
+
+\begin{enumerate}    \item \textbf{Self-supervised features optimise for within-image structure, not between-class separation.} DINOv2's pre-training objective (student-teacher self-distillation) learns representations that capture image-level semantics but provides no explicit pressure toward inter-class separation.
+    \item \textbf{Patch-level features may be too fine-grained for OSR.} DINOv2's $14 \times 14$ patch size at $518 \times 518$ yields 1,369 patches per image—possibly diluting the class-discriminative signal.
+    \item \textbf{Brown Spot as a stress test.} The 0.301 AUROC gap between SVM and DINOv2 on Brown Spot illustrates that \textit{architectural inductive biases matter more than data scale} for this specific fine-grained discrimination.
+\end{enumerate}
+
+\textbf{However, the cross-dataset and near-distance evaluations tell a strikingly different story.} On the independent Kaggle-extra dataset, DINOv2 achieves the highest cross-dataset Grand Mean AUROC (0.824) among deep methods, surpassing CNN (0.742) and CLIP (0.583), though SVM handcrafted features are competitive (0.751). It is the only deep method that \textit{improves} on the external dataset ($\Delta = +0.045$). Furthermore, in the near-distance unknown class test (Section~\ref{sec:near_distance}), DINOv2 ranks second among deep methods (Pooled AUROC = 0.835) with the lowest per-class variance among all methods (range: 0.776--0.886), demonstrating consistent rejection of unseen rice diseases. This dual-scenario robustness reveals two complementary truths:
+
+\begin{enumerate}
+    \item \textbf{Same-domain ranking $\neq$ cross-dataset ranking.} DINOv2's self-supervised training on 142M diverse images (LVD-142M) produces features that are \textit{less tuned to any specific data distribution} and therefore more robust to domain shift. Fine-tuned methods (CNN, CLIP) achieve higher same-domain scores by overfitting to dataset-specific visual cues—an advantage that vanishes under distribution shift.
+    \item \textbf{The ``underperformance'' is an artefact of single-dataset evaluation.} What appears as DINOv2's weakness on the primary dataset is, in fact, a reflection of its strength: it does not exploit dataset-specific shortcuts that inflate same-domain metrics but fail to transfer.
+\end{enumerate}
+
+\textbf{Practical recommendation revised}: For deployment where training and test conditions are matched, CNN fine-tuning remains the best choice. For \textit{real-world OSR deployment under unknown or varying imaging conditions}—the scenario OSR is nominally designed for—DINOv2 frozen features (0.824 cross-dataset) constitute the strongest and most robust baseline. This finding fundamentally reframes DINOv2's role in agricultural OSR: not as a weak baseline to be dismissed, but as a strong \textit{cross-domain} baseline that single-dataset evaluations systematically underestimate.
+
+\subsection{When Handcrafted Features Excel: Lessons from SVM}
+
+SVM's competitive third-place ranking (0.806) and its outright victory on Brown Spot (0.868, $+0.086$ over CNN) challenge the assumption that deep learning is uniformly superior for agricultural image analysis. However, a colour-feature ablation experiment reveals that this performance is driven primarily by colour rather than texture:
+
+\begin{enumerate}
+    \item \textbf{SVM performance is colour-driven, not texture-driven.} A grayscale-only ablation (GLCM + LBP + gradient orientation, 30-dim, all colour channels removed) yields a Grand Mean AUROC of only 0.626---a drop of 22.4\% from the full-feature AUROC of 0.806. On Brown Spot, the drop is 39.4\% (0.868 $\rightarrow$ 0.526), and on Bacterial Blight, the drop is 31.8\% (0.771 $\rightarrow$ 0.526). In both cases, texture alone performs near chance. Only Healthy, the class distinguished by uniform green coloration and smooth leaf surface, shows a negligible drop (5.7\%), consistent with its colour signal being shared across most training classes. These results demonstrate that the handcrafted feature pipeline's strong same-domain OSR performance is overwhelmingly attributable to its dense colour representation (243 of 273 dimensions, 89\% of the feature vector), which captures inter-class colour differences that CNNs and ViTs may partially discard through ImageNet normalisation.
+    \item \textbf{Brown Spot is a colour-contrast disease, not a texture disease.} The near-chance grayscale AUROC (0.526) contradicts the hypothesis that GLCM/LBP texture descriptors capture Brown Spot's diagnostic signal. Brown Spot lesions are characterised by \textit{oval brown lesions on green leaf background}---a high-salience colour contrast that is readily encoded by RGB/HSV histograms but poorly captured by grayscale texture descriptors. We therefore reclassify Brown Spot as a colour-contrast disease and caution that the ``texture-dominant'' label applied in earlier sections was an inference error---the SVM's superiority on this class reflects colour histogram sensitivity, not texture discrimination.
+    \item \textbf{The near-distance OSR confound is likely larger than the same-domain confound.} The same-domain colour contribution of 22.4\% AUROC is a lower bound on the confound in near-distance testing, where unknown-class images are drawn from an entirely different dataset (Kaggle-extra) with systematically different illumination, white balance, and background characteristics. The near-distance SVM AUROC of 0.969 should therefore be interpreted with caution: a substantial fraction reflects the detection of dataset-level colour-distribution shift rather than disease-level novelty. We recommend that future studies using handcrafted colour features for OSR include a grayscale ablation as a standard sensitivity check.
+\end{enumerate}
+
+\textbf{Practical recommendation}: For deployment scenarios with severely constrained computational resources, SVM Handcrafted offers a viable alternative to deep learning. Its cross-dataset stability (0.751, second only to DINOv2) is a genuine strength. However, its near-distance OSR dominance (0.969) should be interpreted with the colour-confounding caveat quantified above, and its same-domain performance (0.806) is substantially colour-dependent (22.4\% AUROC drop in grayscale ablation). We recommend that practitioners using handcrafted pipelines include a grayscale ablation as a standard validation step, and that near-distance OSR claims based on colour-rich features be supported by matched-source or colour-normalised replication where feasible.
+
+\subsection{Implications for Agricultural OSR Evaluation}
+
+Beyond the specific ranking of methods, this study yields five methodological insights for the design and reporting of agricultural OSR research:
+
+\begin{enumerate}    \item \textbf{Five-metric reporting is essential.} The four methods show larger separation on AUPR (CNN 0.687 versus CLIP 0.564) than on threshold-specific metrics (OSRC@0.5, OSRC@0.1). A study reporting only AUROC would overstate the closeness of the methods. Our framework prescribes five metrics as the minimum reporting standard for agricultural OSR.
+
+    \item \textbf{Five-seed multi-repeat evaluation reveals hidden variance.} DINOv2's extreme seed sensitivity ($\sigma$ up to 0.100 AUROC) could only be detected through the five-seed protocol. Single-seed evaluations—still common in the agricultural AI literature—can produce misleading rankings. We recommend that future agricultural OSR work adopt a minimum of five random seeds and report per-seed means with standard deviations.
+
+    \item \textbf{Class-level decomposition exposes method--disease interactions.} The Grand Mean AUROC ranking (CNN $>$ CLIP $>$ SVM $>$ DINOv2) masks substantial per-class reversals—SVM beats all deep methods on Brown Spot, and CLIP beats CNN on Tungro. Reporting only aggregate metrics obscures these interactions, leading to suboptimal method selection in practice. We recommend that agricultural OSR studies always report per-class AUROC alongside aggregate means.
+
+    \item \textbf{Domain-aware protocol design.} The Neck Blast LOCO confound (AUROC = 0.994) demonstrates that agricultural OSR evaluation must account for domain shifts inherent in the data (e.g., leaf vs.\ panicle images). We recommend sensitivity analyses (such as our 5-LOCO recalculation) as a standard component of the evaluation protocol.
+
+    \item \textbf{Method $\times$ distance interaction demands multi-level evaluation.} Our three-tier evaluation—same-domain LOCO (§\ref{sec:loco}), cross-dataset (§\ref{sec:cross_dataset}), and near-distance unknown class (§\ref{sec:near_distance})—reveals that no single method is universally optimal: CNN ranks first in the same-domain setting (0.900), DINOv2 ranks first for cross-dataset generalisation (0.824), and SVM Handcrafted ranks first for near-distance unknown rejection (0.969). A supplementary far-distance sanity check (§\ref{sec:far_distance}) confirmed that all methods achieve near-perfect scores (AUROC $>$ 0.96), validating that near-distance testing—not far-distance—provides the discriminating power needed to differentiate OSR methods. We recommend that agricultural OSR studies adopt multi-level evaluation as a standard, minimally including both cross-dataset and near-distance unknown testing alongside the primary LOCO protocol.
+\end{enumerate}
+
+These principles are not specific to rice diseases and can be adopted by any agricultural OSR study. We encourage the community to extend this framework to additional crops, disease types, and OSR methods.
+
+\subsection{Method Choice Recommendations}
+\label{sec:recommendations}
+
+The preceding implications are high-level principles for the research community; here we translate them into concrete, scenario-specific guidance. Based on our results across all three evaluation tiers, we offer the following practical recommendations in Table~\ref{tab:guide}:
+
+\begin{table}[H]
+\centering
+\caption{Method selection decision framework: recommended OSR paradigm by deployment scenario, derived from empirical evidence across all three evaluation tiers (same-domain LOCO, cross-dataset Kaggle-extra transfer, and near-/far-distance unknown class rejection). AUROC values are Grand Means from the primary dataset unless labelled ``cross-dataset'' (Kaggle-extra) or ``near-distance'' (four unseen rice diseases). Recommendations reflect the Pareto-optimal method(s) for each scenario; where two methods are listed, the choice depends on whether computational budget (prefer CLIP or SVM) or peak performance (prefer CNN or DINOv2) is the binding constraint. See Section~\ref{sec:discussion} for per-disease breakdowns and Section~\ref{sec:recommendations} for detailed scenario guidance.}
+\label{tab:guide}
+\resizebox{\textwidth}{!}{\small\begin{tabular}{l>{\raggedright\arraybackslash}p{8.5cm}}
+\toprule
+Scenario & Recommended Method \\
+\midrule
+General-purpose agricultural OSR (matched conditions) & ResNet-50 + Feature Prototype (AUROC = 0.900 same-domain) \\
+\textbf{Cross-dataset / domain shift (unknown conditions)} & \textbf{DINOv2 Frozen (AUROC = 0.824 cross-dataset)} or SVM Handcrafted (0.751) \\
+\textbf{Near-distance unknown classes (unseen diseases)} & \textbf{SVM Handcrafted (Pooled AUROC = 0.969)} or CLIP Fine-tuned (0.845) \\
+Morphologically distinct diseases & ResNet-50 + Feature Prototype \\
+Rapid prototyping / limited compute & CLIP Fine-tuned (G2 prompt), peaks at 1--2 epochs \\
+Lightweight deployment (mobile/edge) & EfficientNet-B0 + Feature Prototype (5.3M params) \\
+Colour-contrast diseases (brown lesions, spots) & SVM handcrafted features or hybrid pipelines (validate with grayscale ablation) \\
+Severely resource-constrained (MCU/embedded) & SVM + handcrafted features (no GPU, 0.806 AUROC same-domain, 0.751 cross-dataset) \\
+Systemic/viral diseases & ViT-based methods (CLIP or DINOv2) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The recommendations above should be interpreted in light of several constraints. Our experimental design—like any empirical study—involves trade-offs in scope, data, and computational budget that constrain the generalisability of our conclusions. We enumerate these limitations explicitly below to guide future work and to ensure that practitioners apply our findings with appropriate caution.
+
+\subsection{Failure Case Analysis: When and Why Each Method Fails}
+\label{sec:failure_analysis}
+
+Rather than treating failures as anomalies to be explained away, we analyse them here as diagnostic signals that reveal fundamental limitations of each paradigm. Table~\ref{tab:failure_attribution} organises the most instructive failure cases by error type, following the taxonomy of data quality, label noise, model architecture, sample distribution, boundary samples, and task definition.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Failure case attribution by error type.} Failures observed across the 174-run benchmark are classified into six categories following the taxonomy of \citet{geng2020recent}: (1) Data Quality — imaging artefacts, inconsistent lighting, or resolution variation; (2) Label Noise — annotation errors or ambiguous class boundaries; (3) Model Architecture — inductive biases that limit OSR capability (e.g., patch size, feature dimension); (4) Sample Distribution — class imbalance or train/test mismatch; (5) Boundary Samples — morphologically intermediate cases at class margins; (6) Task Definition — limitations inherent in the LOCO protocol or metric design. Each entry identifies the specific failure instance, its attributed root cause, and a concrete direction for mitigation.}
+
+\label{tab:failure_attribution}
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{l>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.2cm}}
+\toprule
+\textbf{Error Type} & \textbf{Failure Case} & \textbf{Root Cause} & \textbf{Improvement Direction} \\
+\midrule
+Data Quality &
+DINOv2 Brown Spot AUROC = 0.567 (worst result) &
+Self-supervised features optimised for object-level semantics, not fine-grained lesion texture &
+Domain-adaptive pre-training on agricultural images; disease-aware fine-tuning objectives \\
+
+Label Noise &
+Mendeley ``Blast'' $\rightarrow$ Leaf Blast mapping; $\sim$5\% may be neck-stage &
+Single-source labelling without expert verification &
+Expert annotation audit; multi-rater labelling with adjudication \\
+
+Model Architecture &
+CNN near-distance Rice Hispa (0.540), Sheath Blight (0.536): near-chance &
+ResNet-50 global pooling discards lesion location; encodes dataset-specific shortcuts &
+Spatial attention; lesion-aware feature extraction; test-time augmentation \\
+
+Sample Distribution &
+CLIP cross-dataset collapse ($\Delta = -0.291$): second $\rightarrow$ last &
+Fine-tuning overfits to primary dataset imaging conditions (camera, lighting, background) &
+Augmentation during fine-tuning; domain-adversarial training; cross-dataset early stopping \\
+
+Boundary Samples &
+Neck Blast AUROC = 0.994 (CNN): inflated by leaf vs.\ panicle domain shift &
+Baidu-source exclusive for Neck Blast; model detects source, not disease &
+Multi-source collection; domain-invariant learning; 5-LOCO sensitivity check \\
+
+Task Definition &
+CLIP Frozen zero-shot AUROC = 0.642: failure of zero-shot assumption, not of CLIP &
+Generic disease descriptions lack specificity for fine-grained agricultural OSR &
+Domain-specific prompt engineering; few-shot adaptation with in-domain exemplars \\
+
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\medskip
+\noindent Several patterns emerge from this failure attribution:
+
+\begin{enumerate}
+    \item \textbf{Colour and domain shift are the dominant failure modes, not OSR methods themselves.} The two largest performance gaps---CLIP's cross-dataset collapse ($-0.291$) and CNN's near-distance failures (0.536--0.540)---share a common root cause: models exploit dataset-specific visual cues that fail to transfer across domains. This is not a limitation of OSR as a framework, but a consequence of training on single-source datasets without domain-robustness constraints. The practical implication is that agricultural OSR performance as measured on a single dataset may substantially overestimate real-world capability---a finding corroborated by the cross-dataset and near-distance evaluation tiers in this study.
+
+    \item \textbf{Architecture-level inductive biases determine failure modes.} CNN's translation-equivariant, local-receptive-field design makes it vulnerable to dataset-specific texture and colour shortcuts while excelling at localised lesion detection. CLIP's coarse $32 \times 32$ patch embedding makes it insensitive to fine-grained texture differences but robust to global appearance shifts. DINOv2's self-supervised objective produces features that generalise across domains but lack the discriminative, fine-grained structure that supervised objectives enforce. These failure modes are complementary rather than overlapping, suggesting that ensemble or hybrid approaches---rather than further optimisation of any single paradigm---may be the most promising direction for robust agricultural OSR.
+
+    \item \textbf{The ``best method'' framing is misleading without failure-condition qualification.} CNN is the best same-domain method but fails on near-distance unknowns. DINOv2 is the best cross-dataset method but fails on fine-grained same-domain discrimination. SVM is the best near-distance method, but its performance is substantially colour-dependent. Each method's failure conditions are as informative as its success conditions for deployment decision-making. We recommend that future agricultural OSR studies report failure-condition analysis alongside aggregate metrics, and that method-selection guidance be conditioned on the specific failure risks of the target deployment scenario.
+\end{enumerate}
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\begin{enumerate}
+    \item \textbf{Single crop and disease type}: All experiments, including the Kaggle-extra cross-dataset validation, focus on rice diseases. Generalisation to other crops (wheat, maize, etc.) and non-leaf disease types remains to be validated.
+
+    \item \textbf{Source-class confounding}: Four of the six disease classes originate from a single data source each—Neck Blast and Healthy from Baidu AI Studio; Bacterial Blight and Tungro from Mendeley—creating a confound between disease identity and source-specific imaging characteristics (camera, background, resolution, lighting). The near-perfect Neck Blast LOCO AUROC (0.994 for CNN) likely reflects this confound in addition to genuine OSR capability: when Neck Blast is held out, the model may detect ``Baidu-source images'' as unknown rather than ``neck blast disease'' per se. Only Brown Spot and Leaf Blast, which draw from both sources, are free of this confound. As a robustness check, we computed the 5-LOCO Grand Mean excluding Neck Blast (the most confounded class): CNN = 0.881, CLIP = 0.856, SVM = 0.779, DINOv2 = 0.763. The ranking CNN $>$ CLIP $>$ SVM $>$ DINOv2 is preserved, and CNN's advantage over CLIP narrows from $\Delta = +0.027$ (6-LOCO) to $\Delta = +0.025$ (5-LOCO). We recommend that future agricultural OSR studies ensure each class draws from $\geq$2 independent acquisition sources.
+
+    \item \textbf{Colour confounding in handcrafted features}: A grayscale ablation (Section~\ref{sec:discussion}) reveals that 89\% of the SVM handcrafted feature vector consists of colour information, and that removing colour causes a 22.4\% Grand Mean AUROC drop (0.806 $\rightarrow$ 0.626), with individual classes dropping up to 39.4\% (Brown Spot). This confound is most acute in near-distance OSR, where unknown-class images are drawn from a different dataset (Kaggle-extra) with systematically different colour distributions. The near-distance SVM AUROC of 0.969—reported as the highest result in this study—should be interpreted as an upper bound that conflates disease-level novelty detection with dataset-level colour-shift detection. We recommend that future studies using handcrafted colour features for OSR include a grayscale ablation as a standard sensitivity check, and that near-distance evaluation use colour-normalised or source-matched image sets where possible.
+
+    \item \textbf{Class imbalance}: The dataset exhibits moderate class imbalance (Leaf Blast 2,417 vs.\ Neck Blast 1,000; ratio = 2.42:1), and no class re-weighting or oversampling was applied. The Kaggle-extra training set is more severely imbalanced (Healthy 812 vs.\ Brown Spot 201; ratio = 4.04:1). This may disadvantage minority classes in LOCO evaluation when they serve as known classes during training.
+
+    \item \textbf{Test-set OSR epoch selection}: Since the validation set contains only known-class images, we used test-set OSR AUROC to select the best training epoch. This introduces an optimistic bias relative to a fully independent hold-out evaluation. Future studies should include unknown-class samples in the validation set, or adopt a nested LOCO cross-validation design where epoch selection is performed on a held-in validation LOCO fold.
+
+    \item \textbf{Label harmonisation uncertainty}: Mendeley ``Blast'' images are mapped to Leaf Blast, but a small fraction ($<5\%$ based on a 100-image audit) may depict neck-stage infection, introducing minor within-class label noise.
+
+    \item \textbf{Cross-dataset gap for fine-tuned methods}: Our cross-dataset validation reveals a substantial generalisation gap for fine-tuned methods (CLIP: $-0.291$ AUROC; CNN: $-0.158$). This gap may reflect differences in imaging conditions between datasets and warrants further investigation with controlled acquisition protocols.
+
+    \item \textbf{Limited epoch budget}: Both CLIP and CNN were trained for only five epochs because of CPU-only hardware constraints.
+
+    \item \textbf{No data augmentation}: Standard augmentations (rotation, colour jitter, CutMix) could improve both methods and mitigate source-specific overfitting.
+
+    \item \textbf{Hardware constraint}: Experiments were run on CPU only, preventing exploration of larger models or longer training schedules.
+
+    \item \textbf{Binary OSR only}: We treat one class as unknown per LOCO round. Real-world deployment may face multiple simultaneous unknown classes.
+
+    \item \textbf{No ensemble exploration}: Ensembling CLIP + CNN predictions may yield further improvements.
+
+    \item \textbf{Neck Blast organ-level confound}: Neck Blast symptoms manifest on the rice panicle neck rather than leaves, introducing an organ-level domain shift (panicle vs.\ leaf images). Even absent the source confound, this anatomical difference may inflate OSR performance for this class. The ``unknown detection'' may partly reflect organ recognition rather than disease recognition. See also item 2 (source-class confounding) for the interacting data-source dimension of this issue.
+
+    \item \textbf{Significance is metric-dependent}: The remaining four metrics do not reach statistical significance: AUPR ($P = 0.063$), FPR@TPR95 ($P = 0.129$), OSRC@0.5 ($P = 0.133$), OSRC@0.1 ($P = 0.594$). Future confirmatory work should conduct $\geq$5 repeats of the full five-metric protocol across a larger LOCO set.
+
+    \item \textbf{No comparison with other OSR methods}: We limited our comparison to MSP and Feature Prototype (representing the two dominant paradigms with minimal computational overhead). Methods such as OpenMax, ARPL, and G-OpenMax were not included and warrant comparison in future work.
+\end{enumerate}
+
+\subsection{Future Work}
+\label{sec:future}
+
+\begin{itemize}    \item \textbf{Multi-dataset validation}: Extend the comparison to PlantVillage, IP102, or field-collected datasets.
+    \item \textbf{Grad-CAM / attention analysis}: Visualise what each model attends to.
+    \item \textbf{Ensemble methods}: Combine CLIP and CNN OSR scores for robust rejection.
+    \item \textbf{Longer fine-tuning}: Evaluate whether more epochs or larger learning rates change the ranking.
+    \item \textbf{Multi-class unknown detection}: Extend LOCO to multiple simultaneously held-out classes.
+    \item \textbf{DINOv2 full fine-tuning}: Investigate whether fine-tuning DINOv2 can close the gap with CNN and CLIP.
+    \item \textbf{Hybrid deep-learning and handcrafted pipelines}: Evaluate hybrid feature representations that combine deep spatial features with handcrafted colour features, with explicit grayscale ablation to quantify colour dependence.
+\end{itemize}
+
+Taken together, the Discussion has shown that the four paradigms' performance is best understood not as a single ranking but as a \textit{method $\times$ scenario} interaction surface—CNN for same-domain localised lesions, DINOv2 for cross-dataset robustness, SVM for near-distance texture-based rejection, and CLIP for rapid systemic-disease screening—each constrained by known limitations in data, compute, and evaluation protocol design. With this understanding in place, we now summarise the study's principal contributions, results, and recommendations.
+
+% ══════════════════════════════════════════════════════════════════════════
+%  5. CONCLUSION
+% ══════════════════════════════════════════════════════════════════════════
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have proposed and validated an evaluation framework for agricultural open-set recognition that holds four distinct paradigms—supervised CNN, vision-language model (CLIP), self-supervised foundation model (DINOv2), and classical handcrafted features with SVM—to a common standard: the leave-one-class-out protocol with five-metric, five-seed reporting and three evaluation tiers. The framework's principal contribution is methodological rather than empirical: it establishes that \textbf{method ranking is a function of evaluation context}, and that any single-tier comparison produces an incomplete picture of OSR capability. Across 174 runs on 10,030 rice leaf images, the following consistent patterns emerged:
+
+\begin{enumerate}    \item \textbf{Domain adaptation is the dominant factor.} Unadapted models—CLIP Frozen (AUROC = 0.642) and DINOv2 Frozen (0.778)—are substantially weaker than their fine-tuned or trained counterparts, confirming that generic pre-training, whether language-supervised or self-supervised, does not substitute for exposure to the target disease distribution.
+
+    \item \textbf{The method ranking reverses between evaluation tiers.} CNN (ResNet-50 + Feature Prototype) leads in same-domain LOCO (Grand Mean AUROC = 0.900; $P = 0.032$ vs.\ CLIP by paired $t$-test). When the evaluation shifts to an independent cross-dataset benchmark, DINOv2 Frozen ranks first (0.824) and CNN drops to third (0.742). When the task becomes rejecting unseen but related rice diseases (near-distance unknowns), SVM Handcrafted dominates (Pooled AUROC = 0.969). Each tier inverts the previous hierarchy—a pattern we term the method $\times$ scenario interaction.
+
+    \item \textbf{Colour, not texture, drives SVM's competitive performance.} A grayscale ablation experiment shows that removing colour channels from the 273-dimensional handcrafted feature vector reduces the Grand Mean AUROC from 0.806 to 0.626 (a drop of 22.4\%), with Brown Spot collapsing from 0.868 to 0.526 (39.4\%). This reframes Brown Spot as a colour-contrast disease and exposes a methodological pitfall: handcrafted pipelines with dense colour representations may conflate disease-relevant colour signals with dataset-level colour artefacts. We recommend grayscale ablation as a standard validation step.
+
+    \item \textbf{DINOv2's same-domain weakness and cross-dataset strength are two sides of one property.} The frozen self-supervised backbone resists overfitting to dataset-specific cues, incurring a same-domain penalty (fourth place, 0.778) but conferring cross-dataset robustness (first place, 0.824; $\Delta = +0.045$, the only method that improves on the external dataset). Single-dataset evaluation systematically underestimates this class of methods.
+
+    \item \textbf{Per-disease decomposition reveals where each method adds value.} CNN excels on diseases with localised lesions (Bacterial Blight, Brown Spot, Leaf Blast); CLIP is most stable on systemic viral disease (Tungro, $\sigma = 0.004$); SVM's advantage is concentrated on classes with strong colour contrast against green leaf tissue. Deploying a single method for all disease types leaves performance on the table.
+
+    \item \textbf{Three evaluation tiers are necessary and sufficient.} Same-domain LOCO measures in-distribution OSR; cross-dataset transfer measures robustness to imaging-condition shift; near-distance unknown rejection measures sensitivity to genuinely novel disease emergence. Far-distance testing (CIFAR-100 as unknowns) is a sanity check—all methods exceed AUROC = 0.96—and does not discriminate between methods. We recommend the three discriminating tiers as minimum reporting standards.
+\end{enumerate}
+
+\textbf{For practitioners deploying OSR in agricultural settings}, the evidence supports the following decision rules. When training and deployment conditions are matched, a fine-tuned ResNet-50 with Feature Prototype scoring is the strongest same-domain baseline. When imaging conditions at deployment are unknown or variable—the default for field use—DINOv2 Frozen (0.824 cross-dataset) or SVM Handcrafted (0.751) should be preferred for their resistance to domain shift. For the specific task of rejecting unseen but morphologically similar diseases, SVM Handcrafted offers the highest sensitivity (0.969), though its colour dependence should be validated through a grayscale ablation before deployment. CLIP Fine-tuned provides the best speed–performance trade-off for rapid prototyping but degrades sharply under domain shift (0.583 cross-dataset). For colour-contrast diseases, augmenting deep learning pipelines with handcrafted colour features merits investigation, with the caveat that colour-channel sensitivity must be verified rather than assumed.
+
+\textbf{For the research community}, we recommend that future agricultural OSR studies adopt, at minimum: (a) five-metric reporting (AUROC, AUPR, FPR@TPR95, OSRC@0.5, OSRC@0.1) to avoid overclaiming from a single metric; (b) five-seed replication with reported standard deviations to capture seed sensitivity; (c) cross-dataset validation as a mandatory generalisation check; and (d) near-distance unknown class testing using semantically related but distinct disease categories. The framework described here is crop-agnostic by design; we encourage its extension to wheat, maize, vegetable, and fruit disease datasets, and to emerging OSR methods beyond the four paradigms benchmarked in this study.
+
+% ══════════════════════════════════════════════════════════════════════════
+
+% ==============================================================================
+%  SUPPLEMENTARY MATERIALS
+% ==============================================================================
+
+\section*{Supplementary Materials}
+
+Supplementary material associated with this article can be found in the online version at \url{https://github.com/ljm979/rice-osr-clip-vs-cnn} and includes: (1)~per-epoch five-metric OSR results (AUROC, AUPR, FPR@TPR95, OSRC@0.5, OSRC@0.1) for both CNN (ResNet-50~+~Feature Prototype) and CLIP (ViT-B/32 G2 fine-tuned) across all six LOCOs, reported as mean~$\pm$~standard deviation over five seeds for each of the five training epochs; (2)~the complete G1, G2, and G3 prompt sets for all six disease classes; and (3)~trained model checkpoints, extracted features, and per-epoch per-seed evaluation results in JSON format. The per-epoch tables confirm two key patterns reported in the main text: CNN peaks at epochs~4--5 with monotonic improvement, while CLIP peaks at epochs~1--2 (early saturation); CNN outperforms CLIP on 5/6 LOCOs by AUROC at their respective best epochs, with Tungro as the sole reversal.
+
+\section*{Figures}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{experiment/figures/fig1_auroc_comparison.png}
+\caption{\textbf{Four-method AUROC comparison across six rice disease LOCOs and Grand Mean.} Grouped bars show mean AUROC $\pm$ 1 SD for CNN (ResNet-50 + Feature Prototype, blue), CLIP Fine-tuned (ViT-B/32, G2 prompt, green), SVM Handcrafted (RBF kernel, 273-dim features, magenta), and DINOv2 Frozen (ViT-B/14 + linear probe, yellow). Error bars denote $\pm$1 standard deviation over 5 random seeds (seeds: 42, 142, 242, 342, 442) for CNN, CLIP, and DINOv2; SVM is a single deterministic run (no error bar). The dashed horizontal line at AUROC = 0.500 marks the expected performance of a random classifier (chance baseline). Values above the Grand Mean cluster report the four-method ranking: CNN (0.900) $>$ CLIP (0.873) $>$ SVM (0.806) $>$ DINOv2 (0.778). A paired $t$-test (two-tailed, $\alpha = 0.05$, $n = 6$ LOCOs) between CNN and CLIP yields $P = 0.032$ for AUROC; significance test results for the other four OSR metrics are reported in Figure~\ref{fig:radar} and Section~\ref{sec:discussion}. Per-class sample sizes: Bacterial Blight = 1,584, Brown Spot = 2,233, Leaf Blast = 2,417, Neck Blast = 1,000, Tungro = 1,308, Healthy = 1,488 (see Table~\ref{tab:dataset}).}
+\label{fig:auroc_bars}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{experiment/figures/fig2_radar_cnn_vs_clip.png}
+\caption{\textbf{Five-metric OSR profile: CNN (ResNet-50 + Feature Prototype) vs.\ CLIP Fine-tuned (G2) on Grand Mean across all six LOCOs.} Metrics are AUROC, AUPR, 1$-$FPR@TPR95 (complement of false positive rate at 95\% true positive rate; higher is better), OSRC@0.5, and OSRC@0.1. CNN (blue solid line) outperforms CLIP (green dashed line) on all five metrics. The FPR@TPR95 metric is inverted so that larger area uniformly indicates better performance.}
+\label{fig:radar}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{experiment/figures/fig3_per_epoch_trajectories.png}
+\caption{\textbf{Per-epoch AUROC trajectories for CNN (ResNet-50 + Feature Prototype) and CLIP Fine-tuned (ViT-B/32, G2 prompt) across all six LOCOs.} Each subplot reports mean AUROC $\pm$ 1 SD over five random seeds (42, 142, 242, 342, 442) for training epochs 1 through 5. CNN (blue circles, solid line) exhibits monotonic improvement in 5 of 6 LOCOs, typically reaching peak AUROC at epochs 4–5. CLIP (green squares, dashed line) saturates early—peak AUROC is attained at epoch 1 or 2 in all six LOCOs—and further training frequently degrades performance (most evident in Bacterial Blight and Brown Spot). The dashed horizontal line at AUROC = 0.500 denotes chance-level discrimination. Training configurations: AdamW optimiser (lr = $1 \times 10^{-5}$, weight decay = 0.01), batch size = 8 (CNN) or 16 (CLIP), 5-class cross-entropy objective. All training and evaluation conducted on CPU (see Section~\ref{sec:methods_detail} for full training protocol).}
+\label{fig:trajectories}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{experiment/figures/fig4_difficulty_heatmap.png}
+\caption{\textbf{AUROC heatmap: 4 methods $\times$ 6 rice disease classes (same-domain LOCO).} Each cell displays mean AUROC $\pm$ 1 SD over seeds (5 seeds for CNN, CLIP, DINOv2; single deterministic run for SVM). Colour intensity maps linearly from AUROC = 0.500 (pale yellow, random classifier) to AUROC = 1.000 (dark red, perfect known-vs-unknown separation). Rows correspond to methods ordered by Grand Mean AUROC (top to bottom: CNN 0.900, CLIP 0.873, SVM 0.806, DINOv2 0.778). Columns correspond to the disease class held out as unknown in each LOCO round. Three performance regimes are visible: (1) CNN dominates on diseases with localised lesions (Bacterial Blight, Brown Spot, Leaf Blast, Neck Blast) via prototype matching in a well-separated 2048-dim feature space; (2) SVM Handcrafted uniquely excels on Brown Spot (0.868), a colour-contrast disease whose diagnostic signal is dominated by RGB/HSV colour histograms (89\% of the 273-dim feature vector; grayscale ablation drops this cell to 0.526; see Section~\ref{sec:discussion}); (3) DINOv2 Frozen fails on Brown Spot (0.567, near chance), consistent with self-supervised features lacking the inter-class separation pressure needed for fine-grained colour-based discrimination. Tungro (systemic viral disease, rightmost column) shows the smallest inter-method spread, reflecting the difficulty all paradigms face with non-localised symptom patterns.}
+\label{fig:heatmap}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{experiment/figures/fig5_grand_mean_ranking.png}
+\caption{\textbf{Four-method Grand Mean AUROC ranking.} Horizontal bars display the Grand Mean AUROC averaged across all six LOCOs. CNN (0.900) ranks first, followed by CLIP (0.873), SVM (0.806), and DINOv2 (0.778). The dashed line at 0.500 marks the chance baseline.}
+\label{fig:ranking}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{experiment/figures/fig_gradcam_panel.png}
+\caption{\textbf{Grad-CAM attention maps for CNN (ResNet-50 + Feature Prototype) across three representative disease types.} Gradient-weighted Class Activation Mapping \citep{selvaraju2017gradcam} was applied to the final convolutional layer (layer4[-1].conv3) of each LOCO-specific ResNet-50 checkpoint (seed = 42). Heatmaps are overlaid on the original 224 $\times$ 224 px input images at $\alpha = 0.45$ opacity; the colour scale ranges from blue (near-zero gradient weight) through yellow to red (peak attention). \textbf{Top row}: Correctly classified known-class samples, with the predicted class label and softmax confidence shown above each panel. CNN attention is concentrated on lesion boundaries and colour-contrast regions for Bacterial Blight (bacterial, water-soaked lesions) and Brown Spot (fungal, oval brown lesions), consistent with the localised-lesion hypothesis. \textbf{Bottom row}: Samples from the held-out unknown class. For Bacterial Blight and Brown Spot LOCOs, the model's attention remains on lesion-like regions despite the class being absent from training; for Tungro (systemic viral disease), attention is diffuse across the entire leaf surface, consistent with the absence of a discrete lesion boundary. This pattern corroborates the quantitative finding that CNN OSR performance is strongest for localised-lesion diseases and weakest for systemic diseases (Section~\ref{sec:discussion}).}
+
+\label{fig:gradcam_panel}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{experiment/figures/fig_umap_comparison.png}
+\caption{\textbf{UMAP feature-space visualisation comparing all four paradigms for Bacterial Blight as the unknown class.} Each subplot shows the 2D UMAP projection ($n = 80$ images per class, $n_\text{neighbors} = 15$, $\text{min\_dist} = 0.1$, random state = 42) of test-set features extracted from the penultimate layer of each model. Known classes are shown in distinct colours (see legend); unknown-class samples (Bacterial Blight) are marked as black X. CNN (ResNet-50, 2048-dim features, top-left) produces the tightest and most separable known-class clusters, consistent with its strong prototype-matching OSR performance (AUROC = 0.900 Grand Mean). CLIP ViT-B/32 (top-right, 512-dim) and DINOv2 ViT-B/14 (bottom-right, 768-dim CLS token) exhibit more diffuse inter-class boundaries. SVM (bottom-left, 76-dim handcrafted RGB features) shows clustering partially structured by colour distribution rather than disease morphology. All features were L2-normalised before projection.}
+
+\label{fig:umap_comparison}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{experiment/figures/fig_umap_cross_dataset.png}
+\caption{\textbf{CNN (ResNet-50) feature-space distribution shift between primary and Kaggle-extra datasets.} UMAP projection ($n = 80$ images per class per dataset, $n_\text{neighbors} = 15$, $\text{min\_dist} = 0.1$, random state = 42) of 2048-dimensional ResNet-50 penultimate-layer features. \textbf{Left}: Points coloured by dataset source—primary test set (blue circles, $n = 480$) vs.\ Kaggle-extra test set (orange squares, $n = 480$)—revealing systematic displacement between the two feature distributions. \textbf{Right}: Primary test features coloured by disease class (six colours), with Kaggle-extra features overlaid as black X markers; the distribution shift affects all six classes. This visualisation corroborates the quantitative generalisation gap reported in Table~\ref{tab:generalisation_gap}: CNN features encode dataset-specific structure (illumination, background, acquisition device) that does not fully transfer across imaging conditions, consistent with CNN's cross-dataset AUROC drop from 0.900 to 0.742 ($\Delta = -0.158$). Features were L2-normalised and extracted from the model checkpoint used in the primary LOCO evaluation (seed = 42).}
+
+\label{fig:umap_cross_dataset}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{experiment/figures/fig_umap_svm_color.png}
+\caption{\textbf{SVM feature space: RGB vs.\ Grayscale UMAP projections showing the contribution of colour.} UMAP projection ($n = 50$ images per class, $n_\text{neighbors} = 15$, $\text{min\_dist} = 0.1$, random state = 42) of handcrafted features. \textbf{Left}: Full RGB feature space (76 dimensions: 48 colour histogram + 10 GLCM texture + 10 LBP + 8 spatial pyramid; colour channels constitute 63\% of the vector). Class clusters are well separated, consistent with SVM's AUROC = 0.806 same-domain performance. \textbf{Right}: Grayscale-only feature space (28 dimensions, identical to left but with all colour-channel features removed). Class clusters collapse and overlap substantially; the visible structure derives solely from texture and spatial layout. This qualitative pattern corroborates the 22.4\% AUROC drop (0.806 $\rightarrow$ 0.626) observed in the full 273-dimensional grayscale ablation experiment (Section~\ref{sec:discussion}), and demonstrates that colour distributions—not disease-specific texture patterns—are the dominant signal exploited by the SVM pipeline. The reduced 76-/28-dimensional feature sets were used for UMAP computational efficiency; the quantitative ablation in the main text uses the full 273-dimensional feature vector.}
+\label{fig:umap_svm_color}
+\end{figure}
+
+\clearpage
+
+% ══════════════════════════════════════════════════════════════════════════
+%  ACKNOWLEDGMENTS
+% ══════════════════════════════════════════════════════════════════════════
+
+
+\appendix
+
+% ══════════════════════════════════════════════════════════════════════════
+
+\section{Full Prompt Set}
+\label{sec:appendix_prompts}
+
+The complete English text prompts used for CLIP text prototypes for all six classes at the three granularities. All CLIP fine-tuning used the \textbf{G2} prompt set for supervision; the same fine-tuned backbone was then evaluated with each granularity's prototypes at OSR-scoring time (Section~\ref{sec:methods_detail}). Chinese disease-name annotations appear in parentheses within the G3 prompts only.
+
+\subsection{G1 (Coarse) — disease name + organ}
+
+\begin{table}[H]
+\centering
+\caption{G1 (Coarse) prompt set: disease name + target organ. All six disease classes used for CLIP zero-shot and fine-tuned evaluation. Prompts are in English to match the OpenAI CLIP ViT-B/32 text encoder.}
+\begin{tabular}{ll}
+\toprule
+Class & Prompt \\
+\midrule
+Brown Spot & ``Brown Spot on rice leaf'' \\
+Leaf Blast & ``Leaf Blast on rice leaf'' \\
+Neck Blast & ``Neck Blast on rice'' \\
+Bacterial Blight & ``Bacterial Blight on rice leaf'' \\
+Tungro & ``Tungro disease on rice'' \\
+Healthy & ``Healthy rice leaf'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{G2 (Medium) — disease name + pathogen class + generic descriptor}
+
+\begin{table}[H]
+\centering
+\caption{G2 (Medium) prompt set: disease name + pathogen class + generic visual descriptor. This granularity was used for CLIP fine-tuning (image encoder trained against G2 text prototypes); all three prompt sets were scored at evaluation time using the G2-fine-tuned backbone.}
+\begin{tabular}{ll}
+\toprule
+Class & Prompt \\
+\midrule
+Brown Spot & ``Brown Spot, a common fungal rice leaf disease'' \\
+Leaf Blast & ``Leaf Blast, a common fungal rice leaf disease'' \\
+Neck Blast & ``Neck Blast, a fungal rice disease affecting the panicle'' \\
+Bacterial Blight & ``Bacterial Blight, a common bacterial rice leaf disease'' \\
+Tungro & ``Tungro, a common viral rice disease'' \\
+Healthy & ``Healthy rice leaf, normal green leaf without disease'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{G3 (Fine) — disease name + causal pathogen + detailed symptoms}
+
+\begin{table}[H]
+\centering
+\caption{G3 (Fine) prompt set: causal pathogen (scientific name) + detailed visual symptom morphology. These detailed prompts were used only at evaluation (not during fine-tuning) to test whether richer text descriptions improve OSR scoring.}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.62\textwidth}}
+\toprule
+Class & Prompt \\
+\midrule
+Brown Spot & ``Brown Spot (\textit{Bipolaris oryzae}), a fungal rice leaf disease, characterised by small circular to oval brown lesions with grey or whitish centres and dark brown margins, typically appearing on older leaves'' \\
+Leaf Blast & ``Leaf Blast (\textit{Magnaporthe oryzae}), a fungal rice disease, characterised by spindle-shaped or elliptical lesions with brown to reddish-brown margins, grey or whitish necrotic centres, lesions expanding and coalescing under wet conditions'' \\
+Neck Blast & ``Neck Blast (\textit{Magnaporthe oryzae}), a fungal rice disease, characterised by dark brown to black necrotic lesions on the neck node of the rice panicle, causing the entire panicle to turn white and sterile above the infection point'' \\
+Bacterial Blight & ``Bacterial Blight (\textit{Xanthomonas oryzae} pv.\ \textit{oryzae}), a bacterial rice disease, characterised by water-soaked lesions along leaf margins that turn yellow to white, wavy lesion edges, lesions extending from leaf tip downward under wet conditions'' \\
+Tungro & ``Tungro, a viral rice disease transmitted by green leafhoppers (\textit{Nephotettix} spp.), characterised by yellow-orange to orange-yellow discolouration of leaves starting from leaf tips, stunted plant growth, reduced tillering, and partially filled grains'' \\
+Healthy & ``Healthy rice leaf, uniformly green leaf blade without any lesions, spots, discolouration, or deformity, smooth leaf surface with parallel venation, normal turgor and typical elongated lanceolate shape'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ══════════════════════════════════════════════════════════════════════════
+%  FIGURES
+% ══════════════════════════════════════════════════════════════════════════
+
+\section*{Acknowledgments}
+
+The author thanks the providers of the publicly available rice leaf disease datasets used in this study: P.K.\ Sethy and colleagues for the Mendeley \textit{Rice Leaf Disease Image Samples} dataset, and the contributors to the Baidu AI Studio rice-leaf disease dataset. The computational resources for this study were provided by a consumer-grade laptop (AMD Ryzen CPU); the author acknowledges the over 300 hours of CPU time that made this benchmark possible.
+
+% ══════════════════════════════════════════════════════════════════════════
+%  DECLARATIONS
+% ══════════════════════════════════════════════════════════════════════════
+
+\section*{Declaration of Competing Interest}
+
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{CRediT Authorship Contribution Statement}
+
+\textbf{Jiaming Li}: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data Curation, Writing -- Original Draft, Writing -- Review \& Editing, Visualization, Project Administration.
+
+\section*{Data Availability}
+
+The datasets analysed in this study were compiled from two publicly available sources with harmonised class labels:
+
+\begin{itemize}
+    \item \textit{Rice Leaf Disease Image Samples} \citep{sethy2020rice,sethy2020deep}, Mendeley Data, \url{https://doi.org/10.17632/fwcj7stb8r.1} --- contributed Bacterial Blight, Leaf Blast (labelled ``Blast''), Brown Spot, and Tungro.
+    \item A four-class rice leaf disease dataset (Brown Spot, Leaf Blast, Neck Blast, Healthy) from Baidu AI Studio, \url{https://aistudio.baidu.com/datasetdetail/254694} (accessed 2026-06-18), contributing Neck Blast and Healthy.
+\end{itemize}
+
+Classes present in both sources (Brown Spot, Leaf Blast) were merged with label harmonisation. The merged dataset comprises 10,030 images across six classes. Preprocessing, class-merging, and train/validation/test split scripts are included in the code repository.
+
+All code for data preparation, model training, OSR evaluation, and figure generation is available at:\\[2pt]
+\url{https://github.com/ljm979/rice-osr-clip-vs-cnn}\\[2pt]
+Principal scripts:
+\begin{itemize}
+    \item \texttt{data\_prepare.py} --- dataset assembly and splitting;
+    \item \texttt{launcher\_finetune\_repeats\_batch.py} --- CLIP fine-tuning;
+    \item \texttt{cnn\_osr\_experiment.py} --- CNN OSR;
+    \item \texttt{complete\_metrics.py} --- comprehensive five-metric evaluation;
+    \item \texttt{plot\_figures.py} --- figure generation.
+\end{itemize}
+Trained model checkpoints, extracted features, and per-epoch per-seed evaluation results (JSON format) are available in the repository. The complete prompt set is listed in Appendix~\ref{sec:appendix_prompts}.
+
+\section*{Ethics Statement}
+
+Not applicable. This study used only publicly available, anonymised plant disease image datasets. It involved no human subjects, animal experiments, or fieldwork requiring ethical approval. All data sources are cited and freely accessible.
+
+% ══════════════════════════════════════════════════════════════════════════
+%  BIBLIOGRAPHY
+% ══════════════════════════════════════════════════════════════════════════
+
+\bibliographystyle{elsarticle-harv}
+\hbadness=10000
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,5 @@
+• First multi-paradigm agricultural OSR framework spanning CNN, CLIP, SVM, and DINOv2
+• Three-tier evaluation reveals method×scenario interaction: no single method universally optimal
+• CNN best same-domain, DINOv2 best cross-dataset, SVM best near-distance OSR
+• Five-metric five-seed protocol with paired significance testing across 174 OSR runs
+• Classical texture features dominate near-distance OSR, surpassing all deep methods

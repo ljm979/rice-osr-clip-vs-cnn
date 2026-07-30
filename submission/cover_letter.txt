@@ -1,0 +1,52 @@
+Date: July 30, 2026
+
+The Editor-in-Chief
+Computers and Electronics in Agriculture
+Elsevier
+
+Dear Editor,
+
+I submit for consideration the manuscript "Open-Set Recognition of Rice Leaf Diseases: An Evaluation Framework Spanning Vision-Language, Convolutional, Self-Supervised, and Classical Paradigms."
+
+**Research Problem**
+
+Plant disease classifiers deployed in the field inevitably encounter inputs from categories not represented in training: emerging pathogens, unfamiliar symptom presentations, and abiotic stress conditions that resemble disease. Standard closed-set classifiers lack a mechanism to handle such inputs—they assign every sample to a known class regardless of confidence. Open-set recognition (OSR) addresses this by requiring models to jointly classify known diseases and reject unknown ones. While the computer vision community has developed a range of OSR methods over the past decade, agricultural applications have received comparatively little systematic study. Existing agricultural OSR work typically evaluates a single method under a single protocol on a single dataset, precluding comparison across paradigms and offering no guidance on how method choice should vary with deployment conditions.
+
+**Contribution**
+
+This study establishes a unified evaluation framework that holds four OSR paradigms to a common standard: supervised CNN (ResNet-50, EfficientNet-B0 with MSP and Feature Prototype scoring), vision-language model (CLIP ViT-B/32, fine-tuned, three prompt granularities), self-supervised foundation model (DINOv2 ViT-B/14, frozen backbone with linear probe), and classical handcrafted features with RBF-SVM. All methods are evaluated under a leave-one-class-out protocol with five-metric reporting, five-seed replication, and paired significance testing, totalling 174 evaluation runs on 10,030 rice leaf images across six disease classes.
+
+The evaluation is conducted across three tiers. In same-domain testing, CNN (ResNet-50 + Feature Prototype) produces the highest Grand Mean AUROC (0.900), followed by CLIP (0.873), SVM (0.806), and DINOv2 (0.778). In cross-dataset transfer to an independent Kaggle-sourced rice disease dataset, the ranking inverts: DINOv2 ranks first (0.824) and CLIP last (0.583). In near-distance unknown-class rejection using four unseen rice diseases from the same external source, SVM ranks first (0.969). A colour-feature ablation on the SVM pipeline reveals that its competitive performance is driven primarily by colour histograms (89% of the 273-dimensional feature vector); grayscale-texture-only SVM yields a Grand Mean of 0.626, with Brown Spot dropping from 0.868 to 0.526. Grad-CAM attention maps and UMAP feature-space projections provide qualitative evidence consistent with the quantitative patterns. All code, checkpoints, and evaluation outputs are publicly available.
+
+**Fit for Computers and Electronics in Agriculture**
+
+CEA has published several recent studies applying deep learning to plant disease recognition (Meng et al., 2023; Rezaei et al., 2024; Tunio et al., 2024; Wang et al., 2024; Pan et al., 2024). The present study extends this line of inquiry by introducing open-set evaluation—a problem formulation that has received limited attention in the agricultural engineering literature relative to its practical significance for field deployment. Beyond the empirical findings, the study offers two reusable methodological components: (1) a three-tier evaluation protocol (same-domain, cross-dataset, near-distance) that can be adopted directly by future agricultural OSR studies, and (2) a grayscale-ablation procedure for diagnosing colour confounding in handcrafted feature pipelines, which may be relevant to other agricultural image analysis contexts where colour distributions vary across data sources.
+
+**Declarations**
+
+This manuscript presents original work. It has not been published previously and is not under consideration elsewhere. The author declares no competing interests. All data sources are publicly available and cited. Code, model weights, and raw evaluation outputs are released at https://github.com/ljm979/rice-osr-clip-vs-cnn.
+
+**Scope**
+
+The study is instantiated on a single crop species (rice). The evaluation protocol and method configurations are crop-agnostic by design. Experiments were conducted on CPU hardware, which constrained hyperparameter search and precluded larger model variants; fixed random seeds and publicly released code ensure reproducibility within this constraint. CLIP experiments used English-language prompts matched to the pre-trained text encoder. This is a single-author study; all procedures, code, and data are publicly documented.
+
+**Suggested Reviewers**
+
+1. Dr. Jiuqing Dong — Jeonbuk National University, South Korea. Research on open-world plant disease recognition and anomaly detection in agricultural imaging. Email: dongjiuqing@jbnu.ac.kr
+
+2. Dr. Konstantinos P. Ferentinos — Hellenic Agricultural Organization, Greece. Published on deep learning for plant disease diagnosis in CEA. Email: kpf3@cornell.edu
+
+3. Dr. Chuanxing Geng — Nanjing University of Aeronautics and Astronautics, China. Authored a survey of open-set recognition methods (IEEE TPAMI, 2021). Email: gengchuanxing@nuaa.edu.cn
+
+4. Dr. Prabira Kumar Sethy — Sambalpur University, India. Published on rice leaf disease classification with handcrafted and deep features in CEA. Email: prabirsethy@suniv.ac.in
+
+5. Dr. Yifei Ming — University of Wisconsin–Madison, USA. Research on out-of-distribution detection with vision-language representations (NeurIPS, 2022). Email: yifei.ming@wisc.edu
+
+Thank you for your consideration.
+
+Sincerely,
+
+Jiaming Li (ORCID: 0009-0004-0189-2925)
+Xinjiang University of Political Science and Law
+Tumxuk, Xinjiang, China
+Email: 2524034755@xjzfu.edu.cn

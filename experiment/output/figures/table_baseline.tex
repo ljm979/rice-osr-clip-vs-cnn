@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{OSR performance of frozen CLIP (ViT-B/32) across 3 prompt granularities and 6 LOCO configurations.}
+\label{tab:baseline_full}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{3}{c}{AUROC (Mean $\pm$ SD)} \\
+\cmidrule(lr){2-4}
+Held-out Class & G1 (Coarse) & G2 (Medium) & G3 (Fine) \\
+\midrule
+Brown Spot & 0.3645 $\pm$ 0.0000 & 0.3414 $\pm$ 0.0000 & 0.5569 $\pm$ 0.0000 \\
+Leaf Blast & 0.4257 $\pm$ 0.0000 & 0.4400 $\pm$ 0.0000 & 0.5705 $\pm$ 0.0000 \\
+Neck Blast & 0.6076 $\pm$ 0.0000 & 0.7335 $\pm$ 0.0000 & 0.6447 $\pm$ 0.0000 \\
+Bacterial Blight & 0.7075 $\pm$ 0.0000 & 0.5667 $\pm$ 0.0000 & 0.6673 $\pm$ 0.0000 \\
+Tungro & 0.5178 $\pm$ 0.0000 & 0.7235 $\pm$ 0.0000 & 0.4894 $\pm$ 0.0000 \\
+Healthy & --- & --- & --- \\
+\midrule
+\textbf{Mean} & \textbf{0.5246} $\pm$ \textbf{0.1231} & \textbf{0.5610} $\pm$ \textbf{0.1543} & \textbf{0.5858} $\pm$ \textbf{0.0640} \\
+\bottomrule
+\end{tabular}
+\end{table}
